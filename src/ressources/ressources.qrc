@@ -1,0 +1,16 @@
+<RCC>
+  <qresource prefix="images" >
+    <file>images/22x22/lc_deletecolumns.png</file>
+    <file>images/22x22/lc_deleterows.png</file>
+    <file>images/22x22/lc_insertcolumns.png</file>
+    <file>images/22x22/lc_insertrows.png</file>
+    <file>images/22x22/view-choose.png</file>
+    <file>images/16x16/application-vnd.sun.xml.calc.png</file>
+    <file>images/16x16/application-xml.png</file>
+    <file>images/22x22/document-open.png</file>
+    <file>images/22x22/document-save-as.png</file>
+    <file>images/22x22/document-save.png</file>
+    <file>images/22x22/insert-table.png</file>
+    <file>images/22x22/svn-update.png</file>
+  </qresource>
+</RCC>
