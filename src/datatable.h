@@ -31,11 +31,26 @@ class DataTable {
 public:
     DataTable(QString name);
     ~DataTable();
+
+    enum InsertMode {
+        INSERT_BEFORE_ACTUAL,
+        INSERT_AFTER_ACTUAL
+    };
+
     QString name();
+
     void appendRow(QList<QString> values);
+    void insertRow(QList<QString> values, int row, InsertMode mode = DataTable::INSERT_BEFORE_ACTUAL);
+    void deleteRow(int row);
     QList<QString> fetchRow(int row);
+
+    void appendColumn(QString name);
+    void insertColumn(QString name, int column, InsertMode mode = DataTable::INSERT_BEFORE_ACTUAL);
+    void deleteColumn(int column);
+
     void setColumnNames(QList<QString> names);
     QList<QString> columnNames();
+
     int columnCount();
     int rowCount();
     QStandardItemModel * model();

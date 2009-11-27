@@ -41,6 +41,40 @@ void DataTable::appendRow(QList<QString> values) {
     this->_model->appendRow(items);
 }
 
+void DataTable::insertRow(QList<QString> values, int row, InsertMode mode) {
+    QList<QStandardItem*> items;
+    foreach (QString value, values) {
+        items.append(new QStandardItem(value));
+    }
+
+    if (mode == DataTable::INSERT_AFTER_ACTUAL) row++;
+
+    this->_model->insertRow(row,items);
+}
+
+void DataTable::deleteRow(int row) {
+    this->_model->takeRow(row);
+}
+
+void DataTable::appendColumn(QString name) {
+    QList<QStandardItem*> items;
+    this->_model->appendColumn(items);
+    this->_columnNames.append(name);
+}
+
+void DataTable::insertColumn(QString name,int column, InsertMode mode) {
+    QList<QStandardItem*> items;
+    if (mode == DataTable::INSERT_AFTER_ACTUAL) column++;
+    this->_model->insertColumn(column,items);
+    this->_columnNames.insert(column,name);
+    this->setColumnNames(this->_columnNames);
+}
+
+void DataTable::deleteColumn(int column) {
+    this->_model->takeColumn(column);
+    this->_columnNames.removeAt(column);
+}
+
 void DataTable::setColumnNames(QList<QString> names) {
     this->_columnNames = names;
     this->_model->setHorizontalHeaderLabels(names);
