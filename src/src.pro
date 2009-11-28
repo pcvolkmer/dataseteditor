@@ -3,8 +3,8 @@ SOURCES += main.cpp \
  datatable.cpp \
  xmlreader.cpp \
  ui/mainwindow.cpp \
- ui/newelementdialog.cpp \
- ui/infodialog.cpp
+ ui/infodialog.cpp \
+ ui/elementnamedialog.cpp
 TEMPLATE = app
 CONFIG += warn_on \
 	  thread \
@@ -15,13 +15,13 @@ HEADERS += dataset.h \
 datatable.h \
  xmlreader.h \
  ui/mainwindow.h \
- ui/newelementdialog.h \
- ui/infodialog.h
+ ui/infodialog.h \
+ ui/elementnamedialog.h
 QT += xml
 
 FORMS += ui/mainWindow.ui \
- ui/newElementDialog.ui \
- ui/infoDialog.ui
+ ui/infoDialog.ui \
+ ui/elementNameDialog.ui
 
 RESOURCES += ressources/ressources.qrc
 

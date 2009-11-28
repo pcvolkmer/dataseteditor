@@ -1,6 +1,7 @@
 <RCC>
   <qresource prefix="images" >
     <file>images/gplv3-88x31.png</file>
+    <file>images/22x22/lc_editcolumns.png</file>
     <file>images/22x22/remove-table.png</file>
     <file>images/22x22/lc_deletecolumns.png</file>
     <file>images/22x22/lc_deleterows.png</file>

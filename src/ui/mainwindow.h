@@ -24,7 +24,7 @@
 #include <QMainWindow>
 #include <QtGui>
 #include "ui_mainWindow.h"
-#include "newelementdialog.h"
+#include "elementnamedialog.h"
 #include "infodialog.h"
 #include "xmlreader.h"
 #include "dataset.h"
@@ -49,15 +49,19 @@ protected slots:
     void on_actionRemoveTable_triggered();
     void on_actionTableSelect_triggered(bool active);
     void on_actionDeleteColumn_triggered();
+    void on_actionEditColumn_triggered();
     void on_actionInsertColumn_triggered();
     void on_actionDeleteRow_triggered();
     void on_actionInsertRow_triggered();
     void on_actionAbout_triggered();
+    void on_tableNameButton_clicked();
 
 private:
     DataSet * ds;
     QString _activeTableName;
+    QAbstractItemModel * _emptyModel;
     void updateTreeWidget();
+    void setTableSelected(bool selected);
 };
 
 #endif

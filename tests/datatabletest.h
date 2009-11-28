@@ -182,6 +182,25 @@ private slots:
         delete dt;
     }
 
+    void testShouldRenameColumn() {
+        DataTable *dt = new DataTable("Test1");
+
+        QList<QString> columnNames;
+        columnNames.append("Test1");
+        columnNames.append("Test3");
+        dt->setColumnNames(columnNames);
+        dt->renameColumn("Test2",1);
+
+        QList<QString> expected;
+        expected.append("Test1");
+        expected.append("Test2");
+        QList<QString> actual = dt->columnNames();
+
+        QCOMPARE(actual, expected);
+
+        delete dt;
+    }
+
     void testShouldReturnInsertedRow() {
         DataTable *dt = new DataTable("Test1");
 

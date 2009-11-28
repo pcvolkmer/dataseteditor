@@ -39,6 +39,7 @@ public:
     };
 
     QString name();
+    void rename(QString name);
 
     void appendRow(QList<QString> values);
     void insertRow(QList<QString> values, int row, InsertMode mode = DataTable::INSERT_BEFORE_ACTUAL);
@@ -50,6 +51,7 @@ public:
     void deleteColumn(int column);
 
     void setColumnNames(QList<QString> names);
+    void renameColumn(QString name, int column);
     QList<QString> columnNames();
 
     int columnCount();

@@ -34,6 +34,10 @@ QString DataTable::name() {
     return this->_name;
 }
 
+void DataTable::rename(QString name) {
+    this->_name = name;
+}
+
 void DataTable::appendRow(QList<QString> values) {
     QList<QStandardItem*> items;
     foreach (QString value, values) {
@@ -80,6 +84,11 @@ void DataTable::deleteColumn(int column) {
 void DataTable::setColumnNames(QList<QString> names) {
     this->_columnNames = names;
     this->_model->setHorizontalHeaderLabels(names);
+}
+
+void DataTable::renameColumn(QString name, int column) {
+    this->_columnNames.replace(column, name);
+    this->_model->setHorizontalHeaderLabels(this->_columnNames);
 }
 
 QList<QString> DataTable::columnNames() {

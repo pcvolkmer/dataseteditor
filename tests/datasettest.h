@@ -113,6 +113,29 @@ private slots:
         delete dtB;
     }
 
+    void testShouldRenameTable() {
+        DataSet * ds = new DataSet();
+
+        DataTable * dtA = new DataTable("Test1");
+        ds->add(dtA);
+        DataTable * dtB = new DataTable("Test3");
+        ds->add(dtB);
+
+        ds->table("Test3")->rename("Test2");
+
+        QList<QString> expected;
+        expected.append("Test1");
+        expected.append("Test2");
+
+        QList<QString> actual = ds->tableNames();
+
+        QCOMPARE(actual, expected);
+
+        delete ds;
+        delete dtA;
+        delete dtB;
+    }
+
     void testShouldCreateXMLString() {
         DataSet * ds = new DataSet();
 

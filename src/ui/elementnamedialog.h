@@ -18,30 +18,38 @@
  *   along with DataSetEditor.  If not, see <http://www.gnu.org/licenses/>.
  ***************************************************************************/
 
-#ifndef NEWELEMENTDIALOG_H
-#define NEWELEMENTDIALOG_H
+#ifndef ELEMENTNAMEDIALOG_H
+#define ELEMENTNAMEDIALOG_H
 
 #include <QtCore>
 #include <QDialog>
-#include "ui_newElementDialog.h"
+#include "ui_elementNameDialog.h"
 
-class NewElementDialog : public QDialog, private Ui::NewElementDialog {
+class ElementNameDialog : public QDialog, private Ui::ElementNameDialog {
     Q_OBJECT
 
 public:
-    static QString getNewElementName();
+    static QString getCreatedElementName();
+    static QString getRenamedElementName();
+
+    enum DialogElement {
+        DIALOG_TITLE,
+        DIALOG_TEXT,
+        DIALOG_ACCEPT_LABEL
+    };
 
 public slots:
 
 protected:
 
 protected slots:
-    void on_createButton_clicked();
+    void on_okButton_clicked();
     void on_abortButton_clicked();
 
 private:
-    NewElementDialog(QString * elementName, QWidget* parent = 0, Qt::WFlags fl = 0 );
-    ~NewElementDialog();
+    ElementNameDialog(QMap<DialogElement,QString> content , QString * elementName, QWidget* parent = 0, Qt::WFlags fl = 0 );
+    ~ElementNameDialog();
+    void setContents(QMap<DialogElement,QString> content);
 
     QString * _elementName;
 };
