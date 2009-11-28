@@ -44,7 +44,7 @@ private slots:
         QCOMPARE(actual, expected);
 
         delete ds;
-	delete dt;
+        delete dt;
     }
 
     void testShouldReturnNameOfTables() {
@@ -84,6 +84,32 @@ private slots:
 
         delete ds;
         delete dtA;
+        delete dtB;
+    }
+
+    void testShouldDeleteTable() {
+        DataSet * ds = new DataSet();
+
+        DataTable * dtA = new DataTable("Test1");
+        ds->add(dtA);
+
+        DataTable * dtB = new DataTable("Test2");
+        ds->add(dtB);
+
+        ds->remove(ds->table("Test1"));
+
+        QList<QString> expected;
+        expected.append("Test2");
+        QList<QString> actual = ds->tableNames();
+
+        QCOMPARE(actual, expected);
+
+        int expectedCount = 1;
+        int actualCount = ds->countTables();
+
+        QCOMPARE(actualCount, expectedCount);
+
+        delete ds;
         delete dtB;
     }
 

@@ -24,6 +24,8 @@
 #include <QMainWindow>
 #include <QtGui>
 #include "ui_mainWindow.h"
+#include "newelementdialog.h"
+#include "infodialog.h"
 #include "xmlreader.h"
 #include "dataset.h"
 #include "datatable.h"
@@ -31,26 +33,31 @@
 class MainWindow : public QMainWindow, private Ui::MainWindow {
     Q_OBJECT
 
-private:
-    DataSet * ds;
-
 public:
     MainWindow(QWidget* parent = 0, Qt::WFlags fl = 0 );
     ~MainWindow();
-    /*$PUBLIC_FUNCTIONS$*/
 
 public slots:
-    /*$PUBLIC_SLOTS$*/
 
 protected:
-    /*$PROTECTED_FUNCTIONS$*/
 
 protected slots:
     void onTableSelect(QTreeWidgetItem * item, int column);
     void on_actionLoad_triggered();
     void on_actionSave_triggered();
+    void on_actionInsertTable_triggered();
+    void on_actionRemoveTable_triggered();
     void on_actionTableSelect_triggered(bool active);
+    void on_actionDeleteColumn_triggered();
+    void on_actionInsertColumn_triggered();
+    void on_actionDeleteRow_triggered();
+    void on_actionInsertRow_triggered();
+    void on_actionAbout_triggered();
 
+private:
+    DataSet * ds;
+    QString _activeTableName;
+    void updateTreeWidget();
 };
 
 #endif

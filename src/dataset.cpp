@@ -17,6 +17,7 @@
  *   You should have received a copy of the GNU General Public License
  *   along with DataSetEditor.  If not, see <http://www.gnu.org/licenses/>.
  ***************************************************************************/
+
 #include "dataset.h"
 
 DataSet::DataSet() {
@@ -27,6 +28,11 @@ DataSet::~DataSet() {
 
 void DataSet::add(DataTable * table) {
     this->_tables.append(table);
+}
+
+void DataSet::remove(DataTable * table) {
+    this->_tables.removeOne(table);
+    delete table;
 }
 
 DataTable* DataSet::table(QString name) {

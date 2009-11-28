@@ -17,6 +17,7 @@
  *   You should have received a copy of the GNU General Public License
  *   along with DataSetEditor.  If not, see <http://www.gnu.org/licenses/>.
  ***************************************************************************/
+
 #include "datatable.h"
 
 DataTable::DataTable(QString name) {
@@ -60,6 +61,7 @@ void DataTable::appendColumn(QString name) {
     QList<QStandardItem*> items;
     this->_model->appendColumn(items);
     this->_columnNames.append(name);
+    this->setColumnNames(this->_columnNames);
 }
 
 void DataTable::insertColumn(QString name,int column, InsertMode mode) {
@@ -90,6 +92,10 @@ int DataTable::columnCount() {
 
 int DataTable::rowCount() {
     return this->_model->rowCount();
+}
+
+bool DataTable::isEmpty() {
+    return (this->_model->rowCount() == 0) ? true : false;
 }
 
 QList<QString> DataTable::fetchRow(int row) {

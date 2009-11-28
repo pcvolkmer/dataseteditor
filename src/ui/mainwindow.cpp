@@ -24,16 +24,51 @@ MainWindow::MainWindow(QWidget* parent, Qt::WFlags fl)
         : QMainWindow( parent, fl ), Ui::MainWindow() {
     setupUi(this);
 
-    connect(this->treeWidget, SIGNAL(itemClicked(QTreeWidgetItem *, int)), this, SLOT(onTableSelect(QTreeWidgetItem *, int)));
+    connect(
+        this->treeWidget,
+        SIGNAL(itemClicked(QTreeWidgetItem *, int)),
+        this,
+        SLOT(onTableSelect(QTreeWidgetItem *, int))
+    );
+
     this->ds = new DataSet();
 }
 
 MainWindow::~MainWindow() {
+    delete ds;
+}
+
+void MainWindow::updateTreeWidget() {
+    this->treeWidget->clear();
+
+    QList<QString> names = ds->tableNames();
+
+    QTreeWidgetItem * top = new QTreeWidgetItem();
+    top->setText(0,"dataset");
+    top->setIcon(0,QIcon(":/images/images/16x16/application-xml.png"));
+    this->treeWidget->insertTopLevelItem(0,top);
+
+    foreach (QString name, names) {
+        QTreeWidgetItem * i = new QTreeWidgetItem(0);
+        i->setText(0,name);
+        i->setIcon(0,QIcon(":/images/images/16x16/application-vnd.sun.xml.calc.png"));
+        top->addChild(i);
+    }
+
+    this->treeWidget->expandAll();
 }
 
 void MainWindow::onTableSelect(QTreeWidgetItem * item, int column) {
-    if (! this->ds->isTable(item->text(column))) return;
+    if (! this->ds->isTable(item->text(column))) {
+        this->tablesToolBar->setEnabled(false);
+        this->_activeTableName.clear();
+        this->actionRemoveTable->setEnabled(false);
+        return;
+    }
     this->tableView->setModel( this->ds->table( item->text(column) )->model());
+    this->tablesToolBar->setEnabled(true);
+    this->_activeTableName = item->text(column);
+    this->actionRemoveTable->setEnabled(true);
 }
 
 void MainWindow::on_actionLoad_triggered() {
@@ -48,23 +83,11 @@ void MainWindow::on_actionLoad_triggered() {
     file.open(QIODevice::ReadOnly);
     XmlReader xml(file.readAll());
     file.close();
-    this->treeWidget->clear();
     this->tableView->clearSpans();
     try {
+        delete ds;
         ds = xml.parse();
-        QList<QString> names = ds->tableNames();
-
-        QTreeWidgetItem * top = new QTreeWidgetItem();
-        top->setText(0,"dataset");
-        top->setIcon(0,QIcon(":/images/images/16x16/application-xml.png"));
-        this->treeWidget->insertTopLevelItem(0,top);
-
-        foreach (QString name, names) {
-            QTreeWidgetItem * i = new QTreeWidgetItem(0);
-            i->setText(0,name);
-            i->setIcon(0,QIcon(":/images/images/16x16/application-vnd.sun.xml.calc.png"));
-            top->addChild(i);
-        }
+        this->updateTreeWidget();
     } catch (XmlReaderException e) {
         QMessageBox::warning(0,"File-Error","Unable to parse file!");
         return;
@@ -83,11 +106,71 @@ void MainWindow::on_actionSave_triggered() {
     file.close();
 }
 
+void MainWindow::on_actionInsertTable_triggered() {
+    QString tableName = NewElementDialog::getNewElementName();
+    if (! tableName.isEmpty()) {
+        this->ds->add(new DataTable(tableName));
+        this->updateTreeWidget();
+    }
+}
+
+void MainWindow::on_actionRemoveTable_triggered() {
+    if (! this->ds->isTable(this->_activeTableName)) return;
+    this->ds->remove(this->ds->table(this->_activeTableName));
+
+    this->tablesToolBar->setEnabled(false);
+    this->actionRemoveTable->setEnabled(false);
+    this->updateTreeWidget();
+}
+
 void MainWindow::on_actionTableSelect_triggered(bool active) {
     if (active) {
         this->treeWidget->setVisible(true);
     } else {
         this->treeWidget->setVisible(false);
     }
+}
 
+void MainWindow::on_actionDeleteColumn_triggered() {
+    if (! this->ds->isTable(this->_activeTableName)) return;
+
+    int column = this->tableView->currentIndex().column();
+    this->ds->table(this->_activeTableName)->deleteColumn(column);
+}
+
+void MainWindow::on_actionInsertColumn_triggered() {
+    QString columnName = NewElementDialog::getNewElementName();
+    if ((! this->ds->isTable(this->_activeTableName))||(columnName.isEmpty()))
+        return;
+
+    int column = this->tableView->currentIndex().column();
+    if (column == -1) {
+        this->ds->table(this->_activeTableName)->appendColumn(columnName);
+        return;
+    }
+    this->ds->table(this->_activeTableName)->insertColumn(columnName,column);
+}
+
+void MainWindow::on_actionDeleteRow_triggered() {
+    if (! this->ds->isTable(this->_activeTableName)) return;
+
+    int row = this->tableView->currentIndex().row();
+    this->ds->table(this->_activeTableName)->deleteRow(row);
+}
+
+void MainWindow::on_actionInsertRow_triggered() {
+    if (! this->ds->isTable(this->_activeTableName)) return;
+
+    int row = (this->tableView->currentIndex().row());
+    QList<QString> values;
+    if (row == -1) {
+        this->ds->table(this->_activeTableName)->appendRow(values);
+        return;
+    }
+    this->ds->table(this->_activeTableName)->insertRow(values,row);
+}
+
+void MainWindow::on_actionAbout_triggered() {
+    InfoDialog infoDialog;
+    infoDialog.exec();
 }

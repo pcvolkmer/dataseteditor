@@ -17,6 +17,7 @@
  *   You should have received a copy of the GNU General Public License
  *   along with DataSetEditor.  If not, see <http://www.gnu.org/licenses/>.
  ***************************************************************************/
+
 #ifndef DATASET_H
 #define DATASET_H
 
@@ -36,6 +37,7 @@ public:
     ~DataSet();
 
     void add(DataTable * table);
+    void remove(DataTable * table);
     DataTable * table(QString name);
     bool isTable(QString name);
     int countTables();

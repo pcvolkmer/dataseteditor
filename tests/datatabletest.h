@@ -132,6 +132,31 @@ private slots:
         delete dt;
     }
 
+    void testShouldAppendedColumn() {
+        DataTable *dt = new DataTable("Test1");
+
+        QList<QString> columnNames;
+        columnNames.append("Test1");
+        columnNames.append("Test3");
+        dt->setColumnNames(columnNames);
+        dt->appendColumn("Test2");
+
+        QList<QString> expected;
+        expected.append("Test1");
+        expected.append("Test3");
+        expected.append("Test2");
+        QList<QString> actual = dt->columnNames();
+
+        QCOMPARE(actual, expected);
+
+        int expectedCount = 3;
+        int actualCount = dt->columnCount();
+
+        QCOMPARE(actualCount, expectedCount);
+
+        delete dt;
+    }
+
     void testShouldDeleteColumn() {
         DataTable *dt = new DataTable("Test1");
 

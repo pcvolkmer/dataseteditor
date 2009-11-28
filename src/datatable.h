@@ -17,6 +17,7 @@
  *   You should have received a copy of the GNU General Public License
  *   along with DataSetEditor.  If not, see <http://www.gnu.org/licenses/>.
  ***************************************************************************/
+
 #ifndef DATATABLE_H
 #define DATATABLE_H
 
@@ -53,6 +54,7 @@ public:
 
     int columnCount();
     int rowCount();
+    bool isEmpty();
     QStandardItemModel * model();
     QDomDocument domDocument();
     QByteArray xml();

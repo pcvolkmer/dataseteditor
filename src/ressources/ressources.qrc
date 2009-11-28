@@ -1,5 +1,7 @@
 <RCC>
   <qresource prefix="images" >
+    <file>images/gplv3-88x31.png</file>
+    <file>images/22x22/remove-table.png</file>
     <file>images/22x22/lc_deletecolumns.png</file>
     <file>images/22x22/lc_deleterows.png</file>
     <file>images/22x22/lc_insertcolumns.png</file>
@@ -12,5 +14,8 @@
     <file>images/22x22/document-save.png</file>
     <file>images/22x22/insert-table.png</file>
     <file>images/22x22/svn-update.png</file>
+  </qresource>
+  <qresource prefix="others" >
+    <file>others/license</file>
   </qresource>
 </RCC>
