@@ -24,13 +24,6 @@ MainWindow::MainWindow(QWidget* parent, Qt::WFlags fl)
         : QMainWindow( parent, fl ), Ui::MainWindow() {
     setupUi(this);
 
-    connect(
-        this->treeWidget,
-        SIGNAL(itemClicked(QTreeWidgetItem *, int)),
-        this,
-        SLOT(onTableSelect(QTreeWidgetItem *, int))
-    );
-
     this->_emptyModel = new QStandardItemModel();
     this->ds = new DataSet();
 }
@@ -60,6 +53,25 @@ void MainWindow::updateTreeWidget() {
     this->treeWidget->expandAll();
 }
 
+void MainWindow::updateTableToolBar() {
+    if (this->ds->isTable(this->_activeTableName)) {
+
+        if (
+            (this->tableView->currentIndex().column() == -1)
+            && (this->tableView->currentIndex().row() == -1)
+        ) {
+            this->actionDeleteColumn->setEnabled(false);
+            this->actionEditColumn->setEnabled(false);
+            this->actionDeleteRow->setEnabled(false);
+            return;
+        }
+
+        this->actionDeleteColumn->setEnabled(true);
+        this->actionEditColumn->setEnabled(true);
+        this->actionDeleteRow->setEnabled(true);
+    }
+}
+
 void MainWindow::setTableSelected(bool selected) {
     this->tablesToolBar->setEnabled(selected);
     this->actionRemoveTable->setEnabled(selected);
@@ -70,7 +82,7 @@ void MainWindow::setTableSelected(bool selected) {
         this->tableView->setModel( this->_emptyModel );
 }
 
-void MainWindow::onTableSelect(QTreeWidgetItem * item, int column) {
+void MainWindow::on_treeWidget_itemClicked( QTreeWidgetItem * item, int column) {
     if (! this->ds->isTable(item->text(column))) {
         this->tableView->setModel( this->_emptyModel );
         this->setTableSelected(false);
@@ -82,6 +94,21 @@ void MainWindow::onTableSelect(QTreeWidgetItem * item, int column) {
     this->setTableSelected(true);
     this->_activeTableName = item->text(column);
     this->tableNameEdit->setText(_activeTableName);
+    this->updateTableToolBar();
+}
+
+void MainWindow::on_tableNameButton_clicked() {
+    if (! this->ds->isTable(this->_activeTableName)) return;
+    QString newTableName = this->tableNameEdit->text();
+    this->ds->table(this->_activeTableName)->rename(newTableName);
+    this->_activeTableName.clear();
+    this->tableNameEdit->clear();
+    this->setTableSelected(false);
+    this->updateTreeWidget();
+}
+
+void MainWindow::on_tableView_clicked() {
+    this->updateTableToolBar();
 }
 
 void MainWindow::on_actionLoad_triggered() {
@@ -151,6 +178,7 @@ void MainWindow::on_actionDeleteColumn_triggered() {
 
     int column = this->tableView->currentIndex().column();
     this->ds->table(this->_activeTableName)->deleteColumn(column);
+    this->updateTableToolBar();
 }
 
 void MainWindow::on_actionEditColumn_triggered() {
@@ -172,9 +200,11 @@ void MainWindow::on_actionInsertColumn_triggered() {
     int column = this->tableView->currentIndex().column();
     if (column == -1) {
         this->ds->table(this->_activeTableName)->appendColumn(columnName);
+        this->updateTableToolBar();
         return;
     }
     this->ds->table(this->_activeTableName)->insertColumn(columnName,column);
+    this->updateTableToolBar();
 }
 
 void MainWindow::on_actionDeleteRow_triggered() {
@@ -182,6 +212,7 @@ void MainWindow::on_actionDeleteRow_triggered() {
 
     int row = this->tableView->currentIndex().row();
     this->ds->table(this->_activeTableName)->deleteRow(row);
+    this->updateTableToolBar();
 }
 
 void MainWindow::on_actionInsertRow_triggered() {
@@ -191,22 +222,14 @@ void MainWindow::on_actionInsertRow_triggered() {
     QList<QString> values;
     if (row == -1) {
         this->ds->table(this->_activeTableName)->appendRow(values);
+        this->updateTableToolBar();
         return;
     }
     this->ds->table(this->_activeTableName)->insertRow(values,row);
+    this->updateTableToolBar();
 }
 
 void MainWindow::on_actionAbout_triggered() {
     InfoDialog infoDialog;
     infoDialog.exec();
-}
-
-void MainWindow::on_tableNameButton_clicked() {
-    if (! this->ds->isTable(this->_activeTableName)) return;
-    QString newTableName = this->tableNameEdit->text();
-    this->ds->table(this->_activeTableName)->rename(newTableName);
-    this->_activeTableName.clear();
-    this->tableNameEdit->clear();
-    this->setTableSelected(false);
-    this->updateTreeWidget();
 }

@@ -42,7 +42,10 @@ public slots:
 protected:
 
 protected slots:
-    void onTableSelect(QTreeWidgetItem * item, int column);
+    void on_treeWidget_itemClicked(QTreeWidgetItem * item, int column);
+    void on_tableView_clicked();
+    void on_tableNameButton_clicked();
+
     void on_actionLoad_triggered();
     void on_actionSave_triggered();
     void on_actionInsertTable_triggered();
@@ -54,13 +57,13 @@ protected slots:
     void on_actionDeleteRow_triggered();
     void on_actionInsertRow_triggered();
     void on_actionAbout_triggered();
-    void on_tableNameButton_clicked();
 
 private:
     DataSet * ds;
     QString _activeTableName;
     QAbstractItemModel * _emptyModel;
     void updateTreeWidget();
+    void updateTableToolBar();
     void setTableSelected(bool selected);
 };
 
