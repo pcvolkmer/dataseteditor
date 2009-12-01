@@ -37,6 +37,7 @@ public:
     ~XmlReader();
 
     DataSet * parse();
+    static DataSet * readFromFile(QString fileName);
 
 private:
     QDomDocument * _doc;

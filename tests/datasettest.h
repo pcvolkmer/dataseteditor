@@ -135,50 +135,6 @@ private slots:
         delete dtA;
         delete dtB;
     }
-
-    void testShouldCreateXMLString() {
-        DataSet * ds = new DataSet();
-
-        DataTable * dt = new DataTable("Test1");
-        ds->add(dt);
-
-        QList<QString> columns;
-        columns.append("A");
-        columns.append("B");
-        dt->setColumnNames(columns);
-
-        QList<QString> row;
-        row.append("Test1");
-        row.append("Test2");
-        dt->appendRow(row);
-
-        row.clear();
-        row.append("Test3");
-        row.append("Test4");
-        dt->appendRow(row);
-
-        QString expected = QString("<dataset>\n")
-                           + QString(" <table name=\"Test1\" >\n")
-                           + QString("  <column>A</column>\n")
-                           + QString("  <column>B</column>\n")
-                           + QString("  <row>\n")
-                           + QString("   <value>Test1</value>\n")
-                           + QString("   <value>Test2</value>\n")
-                           + QString("  </row>\n")
-                           + QString("  <row>\n")
-                           + QString("   <value>Test3</value>\n")
-                           + QString("   <value>Test4</value>\n")
-                           + QString("  </row>\n")
-                           + QString(" </table>\n")
-                           + QString("</dataset>\n");
-
-        QString actual = ds->xml();
-
-        QCOMPARE(actual, expected);
-
-        delete ds;
-        delete dt;
-    }
 };
 
 #endif

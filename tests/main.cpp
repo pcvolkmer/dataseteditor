@@ -21,6 +21,7 @@
 #include "datasettest.h"
 #include "datatabletest.h"
 #include "xmlreadertest.h"
+#include "xmlwritertest.h"
 
 int main(int argc, char** argv) {
     DataSetTest dst;
@@ -31,4 +32,7 @@ int main(int argc, char** argv) {
 
     XmlReaderTest xrt;
     QTest::qExec(&xrt,argc,argv);
+
+    XmlWriterTest xwt;
+    QTest::qExec(&xwt,argc,argv);
 }

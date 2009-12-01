@@ -29,6 +29,19 @@ XmlReader::~XmlReader() {
     delete this->_doc;
 }
 
+DataSet * XmlReader::readFromFile(QString fileName) {
+    if (fileName.isEmpty()) throw XmlReaderException();
+
+    QFile file(fileName);
+    if (file.open(QIODevice::ReadOnly)) {
+        XmlReader xmlReader(file.readAll());
+        file.close();
+        return xmlReader.parse();
+    }
+    throw XmlReaderException();
+    return new DataSet();
+}
+
 DataSet * XmlReader::parse() {
     QDomElement docElem = this->_doc->documentElement();
 

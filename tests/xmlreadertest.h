@@ -115,6 +115,16 @@ private slots:
         delete ds;
     }
 
+    void testShouldFailOnEmptyFilename() {
+        DataSet * ds;
+        try {
+            ds = XmlReader::readFromFile("");
+            QFAIL("XmlReader should throw exception if filename is empty!");
+        } catch (XmlReaderException e) {
+            //nop
+        }
+    }
+
 };
 
 #endif

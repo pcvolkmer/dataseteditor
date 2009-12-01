@@ -39,10 +39,10 @@ public:
     void add(DataTable * table);
     void remove(DataTable * table);
     DataTable * table(QString name);
+    QList<DataTable *> tables();
     bool isTable(QString name);
     int countTables();
     QList<QString> tableNames();
-    QByteArray xml();
 };
 
 #endif

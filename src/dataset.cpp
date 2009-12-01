@@ -43,6 +43,10 @@ DataTable* DataSet::table(QString name) {
     return 0;
 }
 
+QList<DataTable *> DataSet::tables() {
+    return this->_tables;
+}
+
 bool DataSet::isTable(QString name) {
     foreach (DataTable * dt, this->_tables) {
         if (dt->name() == name) return true;
@@ -60,16 +64,4 @@ QList<QString> DataSet::tableNames() {
         result.append(dt->name());
     }
     return result;
-}
-
-QByteArray DataSet::xml() {
-    QDomDocument doc;
-    QDomNode dataset = doc.createElement("dataset");
-
-    foreach(DataTable * dt, this->_tables) {
-        dataset.appendChild( dt->domDocument() );
-    }
-
-    doc.appendChild(dataset);
-    return doc.toByteArray();
 }

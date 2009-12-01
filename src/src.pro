@@ -4,7 +4,8 @@ SOURCES += main.cpp \
  xmlreader.cpp \
  ui/mainwindow.cpp \
  ui/infodialog.cpp \
- ui/elementnamedialog.cpp
+ ui/elementnamedialog.cpp \
+ xmlwriter.cpp
 TEMPLATE = app
 CONFIG += warn_on \
 	  thread \
@@ -16,7 +17,8 @@ datatable.h \
  xmlreader.h \
  ui/mainwindow.h \
  ui/infodialog.h \
- ui/elementnamedialog.h
+ ui/elementnamedialog.h \
+ xmlwriter.h
 QT += xml
 
 FORMS += ui/mainWindow.ui \

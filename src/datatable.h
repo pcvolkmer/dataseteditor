@@ -58,8 +58,6 @@ public:
     int rowCount();
     bool isEmpty();
     QStandardItemModel * model();
-    QDomDocument domDocument();
-    QByteArray xml();
 
 private:
     QString _name;

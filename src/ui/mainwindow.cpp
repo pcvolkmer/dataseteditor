@@ -112,21 +112,14 @@ void MainWindow::on_tableView_clicked() {
 }
 
 void MainWindow::on_actionLoad_triggered() {
-    QString filename = QFileDialog::getOpenFileName(this,
+    QString fileName = QFileDialog::getOpenFileName(this,
                        tr("Open Dataset"),
                        "./",
                        tr("XML Dataset (*.xml);;All Files (*.*)"));
-
-    if (filename.isEmpty()) return;
-
-    QFile file(filename);
-    file.open(QIODevice::ReadOnly);
-    XmlReader xml(file.readAll());
-    file.close();
     this->tableView->clearSpans();
     try {
         delete ds;
-        ds = xml.parse();
+        ds = XmlReader::readFromFile(fileName);
         this->updateTreeWidget();
     } catch (XmlReaderException e) {
         QMessageBox::warning(0,"File-Error","Unable to parse file!");
@@ -135,15 +128,17 @@ void MainWindow::on_actionLoad_triggered() {
 }
 
 void MainWindow::on_actionSave_triggered() {
-    QString filename = QFileDialog::getSaveFileName(this,
+    QString fileName = QFileDialog::getSaveFileName(this,
                        tr("Save Dataset"),
                        "./",
                        tr("XML Dataset (*.xml)"));
 
-    QFile file(filename);
-    file.open(QIODevice::WriteOnly);
-    file.write(this->ds->xml());
-    file.close();
+    try {
+        XmlWriter::saveToFile(fileName, this->ds);
+    } catch (XmlWriterException e) {
+        QMessageBox::warning(0,"File-Error","Unable to write file!");
+        return;
+    }
 }
 
 void MainWindow::on_actionInsertTable_triggered() {

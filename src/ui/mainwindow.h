@@ -27,6 +27,7 @@
 #include "elementnamedialog.h"
 #include "infodialog.h"
 #include "xmlreader.h"
+#include "xmlwriter.h"
 #include "dataset.h"
 #include "datatable.h"
 

@@ -112,44 +112,11 @@ QList<QString> DataTable::fetchRow(int row) {
     QList<QStandardItem*> items = this->_model->takeRow(row);
     this->_model->insertRow(row,items);
     foreach (QStandardItem *item, items) {
-        values.append(item->text());
+        if (item != NULL) values.append(item->text());
     }
     return values;
 }
 
 QStandardItemModel * DataTable::model() {
     return this->_model;
-}
-
-QDomDocument DataTable::domDocument() {
-    QDomDocument doc;
-    QDomElement table = doc.createElement("table");
-    table.setAttribute("name",this->name());
-    doc.appendChild(table);
-    foreach(QString columnName, this->_columnNames) {
-        QDomElement column = doc.createElement("column");
-        QDomText name = doc.createTextNode(columnName);
-        column.appendChild(name);
-        table.appendChild(column);
-    }
-
-    int count = this->rowCount();
-    for (int i = 0; i < count; i++) {
-        QDomElement row = doc.createElement("row");
-        foreach(QString val, this->fetchRow(i)) {
-            QDomElement value = doc.createElement("value");
-            QDomText text = doc.createTextNode(val);
-            value.appendChild(text);
-            row.appendChild(value);
-        }
-        table.appendChild(row);
-    }
-
-    doc.appendChild(table);
-
-    return doc;
-}
-
-QByteArray DataTable::xml() {
-    return this->domDocument().toByteArray();
 }
