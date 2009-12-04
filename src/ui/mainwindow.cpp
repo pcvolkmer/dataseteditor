@@ -123,6 +123,7 @@ void MainWindow::on_actionLoad_triggered() {
         this->updateTreeWidget();
     } catch (XmlReaderException e) {
         QMessageBox::warning(0,"File-Error","Unable to parse file!");
+        this->ds = new DataSet();
         return;
     }
 }

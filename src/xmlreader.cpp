@@ -39,7 +39,7 @@ DataSet * XmlReader::readFromFile(QString fileName) {
         return xmlReader.parse();
     }
     throw XmlReaderException();
-    return new DataSet();
+    return NULL;
 }
 
 DataSet * XmlReader::parse() {
