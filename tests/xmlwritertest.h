@@ -55,7 +55,7 @@ private slots:
         dt->appendRow(row);
 
         QString expected = QString("<dataset>\n")
-                           + QString(" <table name=\"Test1\" >\n")
+                           + QString(" <table name=\"Test1\">\n")
                            + QString("  <column>A</column>\n")
                            + QString("  <column>B</column>\n")
                            + QString("  <row>\n")
