@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2009  Paul-Christian Volkmer
+ *   Copyright (C) 2010  Paul-Christian Volkmer
  *   paul-christian.volkmer@mni.fh-giessen.de
  *
  *   This file is part of DataSetEditor.
@@ -32,53 +32,8 @@ class FlatXmlWriterTest : public QObject {
     Q_OBJECT
 
 private slots:
-
-    void testShouldCreateXMLString() {
-        DataSet * ds = new DataSet();
-
-        DataTable * dt = new DataTable("Test1");
-        ds->add(dt);
-
-        QList<QString> columns;
-        columns.append("A");
-        columns.append("B");
-        dt->setColumnNames(columns);
-
-        QList<QString> row;
-        row.append("Test1");
-        row.append("Test2");
-        dt->appendRow(row);
-
-        row.clear();
-        row.append("Test3");
-        row.append("Test4");
-        dt->appendRow(row);
-
-        QString expected = QString("<dataset>\n")
-                           + QString(" <Test1 A=\"Test1\" B=\"Test2\"/>\n")
-                           + QString(" <Test1 A=\"Test3\" B=\"Test4\"/>\n")
-                           + QString("</dataset>\n");
-
-        FlatXmlWriter * xmlWriter = new FlatXmlWriter(ds);
-
-        QString actual = xmlWriter->xml();
-
-        QCOMPARE(actual, expected);
-
-        delete ds;
-        delete dt;
-        delete xmlWriter;
-    }
-
-    void testShouldFailOnEmptyFilename() {
-        DataSet * ds = new DataSet();
-        try {
-            FlatXmlWriter::saveToFile("", ds);
-            QFAIL("XmlWriter should throw exception if filename is empty!");
-        } catch (FlatXmlWriterException e) {
-            //nop
-        }
-    }
+    void testShouldCreateXMLString();
+    void testShouldFailOnEmptyFilename();
 };
 
 #endif

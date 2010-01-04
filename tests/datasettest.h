@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2009  Paul-Christian Volkmer
+ *   Copyright (C) 2010  Paul-Christian Volkmer
  *   paul-christian.volkmer@mni.fh-giessen.de
  *
  *   This file is part of DataSetEditor.
@@ -32,109 +32,11 @@ class DataSetTest : public QObject {
     Q_OBJECT
 
 private slots:
-
-    void testShouldReturnTableCount() {
-        DataSet * ds = new DataSet();
-
-        DataTable * dt = new DataTable("Test1");
-        ds->add(dt);
-
-        int expected = 1;
-        int actual = ds->countTables();
-        QCOMPARE(actual, expected);
-
-        delete ds;
-        delete dt;
-    }
-
-    void testShouldReturnNameOfTables() {
-        DataSet * ds = new DataSet();
-
-        DataTable * dtA = new DataTable("Test1");
-        ds->add(dtA);
-
-        DataTable * dtB = new DataTable("Test2");
-        ds->add(dtB);
-
-        QList<QString> expected;
-        expected.append("Test1");
-        expected.append("Test2");
-
-        QList<QString> actual = ds->tableNames();
-
-        QCOMPARE(actual, expected);
-
-        delete ds;
-        delete dtA;
-        delete dtB;
-    }
-
-    void testShouldReturnTable() {
-        DataSet * ds = new DataSet();
-
-        DataTable * dtA = new DataTable("Test1");
-        ds->add(dtA);
-
-        DataTable * dtB = new DataTable("Test2");
-        ds->add(dtB);
-
-        QString expected = dtB->name();
-        QString actual = ds->table("Test2")->name();
-        QCOMPARE(actual, expected);
-
-        delete ds;
-        delete dtA;
-        delete dtB;
-    }
-
-    void testShouldDeleteTable() {
-        DataSet * ds = new DataSet();
-
-        DataTable * dtA = new DataTable("Test1");
-        ds->add(dtA);
-
-        DataTable * dtB = new DataTable("Test2");
-        ds->add(dtB);
-
-        ds->remove(ds->table("Test1"));
-
-        QList<QString> expected;
-        expected.append("Test2");
-        QList<QString> actual = ds->tableNames();
-
-        QCOMPARE(actual, expected);
-
-        int expectedCount = 1;
-        int actualCount = ds->countTables();
-
-        QCOMPARE(actualCount, expectedCount);
-
-        delete ds;
-        delete dtB;
-    }
-
-    void testShouldRenameTable() {
-        DataSet * ds = new DataSet();
-
-        DataTable * dtA = new DataTable("Test1");
-        ds->add(dtA);
-        DataTable * dtB = new DataTable("Test3");
-        ds->add(dtB);
-
-        ds->table("Test3")->rename("Test2");
-
-        QList<QString> expected;
-        expected.append("Test1");
-        expected.append("Test2");
-
-        QList<QString> actual = ds->tableNames();
-
-        QCOMPARE(actual, expected);
-
-        delete ds;
-        delete dtA;
-        delete dtB;
-    }
+    void testShouldReturnTableCount();
+    void testShouldReturnNameOfTables();
+    void testShouldReturnTable();
+    void testShouldDeleteTable();
+    void testShouldRenameTable();
 };
 
 #endif

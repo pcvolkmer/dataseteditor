@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2009  Paul-Christian Volkmer
+ *   Copyright (C) 2010  Paul-Christian Volkmer
  *   paul-christian.volkmer@mni.fh-giessen.de
  *
  *   This file is part of DataSetEditor.
@@ -32,99 +32,13 @@ class XmlReaderTest : public QObject {
     Q_OBJECT
 
 private:
-
-    QString xmlDataString() {
-        return QString("<dataset>\n")
-               + QString(" <table name=\"Test1\">\n")
-               + QString("  <column>A</column>\n")
-               + QString("  <column>B</column>\n")
-               + QString("  <row>\n")
-               + QString("   <value>Test1</value>\n")
-               + QString("   <value>Test2</value>\n")
-               + QString("  </row>\n")
-               + QString("  <row>\n")
-               + QString("   <value>Test3</value>\n")
-               + QString("   <value>Test4</value>\n")
-               + QString("  </row>\n")
-               + QString(" </table>\n")
-               + QString(" <table name=\"Test2\">\n")
-               + QString("  <column>C</column>\n")
-               + QString("  <column>D</column>\n")
-               + QString("  <row>\n")
-               + QString("   <value>Test5</value>\n")
-               + QString("   <value>Test6</value>\n")
-               + QString("  </row>\n")
-               + QString("  <row>\n")
-               + QString("   <value>Test7</value>\n")
-               + QString("   <value>Test8</value>\n")
-               + QString("  </row>\n")
-               + QString(" </table>\n")
-               + QString("</dataset>\n");
-    }
+    QString xmlDataString();
 
 private slots:
-
-    void testShouldReturnTableNames() {
-        QString data = this->xmlDataString();
-        XmlReader * xmlReader = new XmlReader(data.toUtf8());
-        DataSet * ds = xmlReader->parse();
-
-        QList<QString> expected;
-        expected.append("Test1");
-        expected.append("Test2");
-
-        QList<QString> actual = ds->tableNames();
-
-        QCOMPARE(actual, expected);
-
-        delete xmlReader;
-        delete ds;
-    }
-
-    void testShouldReturnTableColumnNames() {
-        QString data = this->xmlDataString();
-        XmlReader * xmlReader = new XmlReader(data.toUtf8());
-        DataSet * ds = xmlReader->parse();
-
-        QList<QString> expected;
-        expected.append("A");
-        expected.append("B");
-
-        QList<QString> actual = ds->table("Test1")->columnNames();
-
-        QCOMPARE(actual, expected);
-
-        delete xmlReader;
-        delete ds;
-    }
-
-    void testShouldReturnTableRow() {
-        QString data = this->xmlDataString();
-        XmlReader * xmlReader = new XmlReader(data.toUtf8());
-        DataSet * ds = xmlReader->parse();
-
-        QList<QString> expected;
-        expected.append("Test5");
-        expected.append("Test6");
-
-        QList<QString> actual = ds->table("Test2")->fetchRow(0);
-
-        QCOMPARE(actual, expected);
-
-        delete xmlReader;
-        delete ds;
-    }
-
-    void testShouldFailOnEmptyFilename() {
-        DataSet * ds;
-        try {
-            ds = XmlReader::readFromFile("");
-            QFAIL("XmlReader should throw exception if filename is empty!");
-        } catch (XmlReaderException e) {
-            //nop
-        }
-    }
-
+    void testShouldReturnTableNames();
+    void testShouldReturnTableColumnNames();
+    void testShouldReturnTableRow();
+    void testShouldFailOnEmptyFilename();
 };
 
 #endif
