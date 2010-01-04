@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2009 by Paul-Christian Volkmer
+ *   Copyright (C) 2010 by Paul-Christian Volkmer
  *   paul-christian.volkmer@mni.fh-giessen.de
  *
  *   This file is part of DataSetEditor.
@@ -22,6 +22,7 @@
 #include "datatabletest.h"
 #include "xmlreadertest.h"
 #include "xmlwritertest.h"
+#include "flatxmlwritertest.h"
 
 int main(int argc, char** argv) {
     DataSetTest dst;
@@ -35,4 +36,7 @@ int main(int argc, char** argv) {
 
     XmlWriterTest xwt;
     QTest::qExec(&xwt,argc,argv);
+
+    FlatXmlWriterTest fxwt;
+    QTest::qExec(&fxwt,argc,argv);
 }

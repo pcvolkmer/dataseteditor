@@ -6,11 +6,15 @@ SOURCES += main.cpp \
 ../src/dataset.cpp \
 ../src/datatable.cpp \
  ../src/xmlreader.cpp \
- ../src/xmlwriter.cpp
+ ../src/xmlwriter.cpp \
+ ../src/flatxmlreader.cpp \
+ ../src/flatxmlwriter.cpp
 HEADERS += datasettest.h \
  datatabletest.h \
  xmlreadertest.h \
- xmlwritertest.h
+ xmlwritertest.h \
+ flatxmlreadertest.h \
+ flatxmlwritertest.h
 INCLUDEPATH += ../src
 
 TARGETDEPS += ../bin/dataseteditor
