@@ -23,8 +23,6 @@ HEADERS += datasettest.h \
  flatxmlwritertest.h
 INCLUDEPATH += ../src
 
-TARGETDEPS += ../bin/dataseteditor
-
 QT += sql \
  xml
 
