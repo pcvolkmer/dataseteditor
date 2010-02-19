@@ -1,0 +1,48 @@
+include(${QT_USE_FILE})
+
+set(dataseteditor_SRCS
+  ui/elementnamedialog.cpp
+  ui/infodialog.cpp
+  ui/mainwindow.cpp
+  dataset.cpp 
+  datatable.cpp 
+  flatxmlreader.cpp 
+  flatxmlwriter.cpp
+  xmlreader.cpp 
+  xmlwriter.cpp
+  main.cpp
+)
+
+set(dataseteditor_MOC_SRCS
+  ui/elementnamedialog.h
+  ui/infodialog.h
+  ui/mainwindow.h
+)
+
+set(dataseteditor_UIS 
+  ui/elementNameDialog.ui
+  ui/infoDialog.ui
+  ui/mainWindow.ui
+)
+
+SET(dataseteditor_RCCS 
+  ressources/ressources.qrc
+)
+
+
+qt4_wrap_ui(dataseteditor_UIS_H ${dataseteditor_UIS})
+qt4_add_resources(dataseteditor_RCC_SRCS ${dataseteditor_RCCS})
+qt4_wrap_cpp(dataseteditor_SRCS ${dataseteditor_MOC_SRCS})
+include_directories(${CMAKE_CURRENT_BINARY_DIR})
+
+add_executable(../dataseteditor 
+  ${dataseteditor_SRCS} 
+  ${dataseteditor_UIS_H} 
+  ${dataseteditor_RCC_SRCS}
+)
+
+target_link_libraries(../dataseteditor 
+  ${QT_QTCORE_LIBRARY} 
+  ${QT_QTGUI_LIBRARY} 
+  ${QT_QTXML_LIBRARY}
+)

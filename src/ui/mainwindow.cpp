@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2009 by Paul-Christian Volkmer
+ *   Copyright (C) 2010  Paul-Christian Volkmer
  *   paul-christian.volkmer@mni.fh-giessen.de
  *
  *   This file is part of DataSetEditor.
@@ -116,6 +116,7 @@ void MainWindow::on_actionLoad_triggered() {
                        tr("Open Dataset"),
                        "./",
                        tr("XML Dataset (*.xml);;All Files (*.*)"));
+    if (fileName.isEmpty()) return;
     this->tableView->clearSpans();
     try {
         delete ds;
@@ -134,8 +135,24 @@ void MainWindow::on_actionSave_triggered() {
                        "./",
                        tr("XML Dataset (*.xml)"));
 
+    if (fileName.isEmpty()) return;
     try {
         XmlWriter::saveToFile(fileName, this->ds);
+    } catch (XmlWriterException e) {
+        QMessageBox::warning(0,"File-Error","Unable to write file!");
+        return;
+    }
+}
+
+void MainWindow::on_actionExportFlatXML_triggered() {
+    QString fileName = QFileDialog::getSaveFileName(this,
+                       tr("Save Dataset"),
+                       "./",
+                       tr("Flat XML Dataset (*.xml)"));
+
+    if (fileName.isEmpty()) return;
+    try {
+        FlatXmlWriter::saveToFile(fileName, this->ds);
     } catch (XmlWriterException e) {
         QMessageBox::warning(0,"File-Error","Unable to write file!");
         return;
@@ -228,4 +245,8 @@ void MainWindow::on_actionInsertRow_triggered() {
 void MainWindow::on_actionAbout_triggered() {
     InfoDialog infoDialog;
     infoDialog.exec();
+}
+
+void MainWindow::on_actionQuit_triggered() {
+    this->close();
 }

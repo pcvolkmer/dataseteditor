@@ -22,7 +22,8 @@ datatable.h \
  ui/elementnamedialog.h \
  xmlwriter.h \
  flatxmlreader.h \
- flatxmlwriter.h
+ flatxmlwriter.h \
+ version.h
 QT += xml
 
 FORMS += ui/mainWindow.ui \

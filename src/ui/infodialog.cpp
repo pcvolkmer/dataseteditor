@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2009  Paul-Christian Volkmer
+ *   Copyright (C) 2010  Paul-Christian Volkmer
  *   paul-christian.volkmer@mni.fh-giessen.de
  *
  *   This file is part of DataSetEditor.
@@ -28,6 +28,11 @@ InfoDialog::InfoDialog(QWidget* parent, Qt::WFlags fl)
     license.open(QIODevice::ReadOnly);
 
     this->licenseBrowser->setText(license.readAll());
+    this->versionLabel->setText("DataSetEditor "
+                                + QString::number(VERSION_MAJOR,10)
+                                + "." + QString::number(VERSION_MINOR,10)
+                                + "-" + QString::number(VERSION_RELEASE,10)
+                               );
 }
 
 InfoDialog::~InfoDialog() {

@@ -108,9 +108,15 @@
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>21</height>
+     <height>20</height>
     </rect>
    </property>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title">
+     <string>Help</string>
+    </property>
+    <addaction name="actionAbout"/>
+   </widget>
    <widget class="QMenu" name="menuSave">
     <property name="title">
      <string>File</string>
@@ -118,13 +124,8 @@
     <addaction name="actionLoad"/>
     <addaction name="actionSave"/>
     <addaction name="separator"/>
+    <addaction name="actionExportFlatXML"/>
     <addaction name="actionQuit"/>
-   </widget>
-   <widget class="QMenu" name="menuHelp">
-    <property name="title">
-     <string>Help</string>
-    </property>
-    <addaction name="actionAbout"/>
    </widget>
    <addaction name="menuSave"/>
    <addaction name="menuHelp"/>
@@ -349,6 +350,15 @@
    </property>
    <property name="toolTip">
     <string>Edit column</string>
+   </property>
+  </action>
+  <action name="actionExportFlatXML">
+   <property name="icon">
+    <iconset resource="../ressources/ressources.qrc">
+     <normaloff>:/images/images/22x22/document-save.png</normaloff>:/images/images/22x22/document-save.png</iconset>
+   </property>
+   <property name="text">
+    <string>Export as flat XML</string>
    </property>
   </action>
  </widget>

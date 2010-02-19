@@ -36,7 +36,7 @@
     <number>2</number>
    </property>
    <item row="0" column="0">
-    <widget class="QLabel" name="label_2">
+    <widget class="QLabel" name="versionLabel">
      <property name="font">
       <font>
        <weight>75</weight>
@@ -44,7 +44,7 @@
       </font>
      </property>
      <property name="text">
-      <string>DataSetEditor 0.1-20091129</string>
+      <string>DataSetEditor</string>
      </property>
      <property name="margin">
       <number>10</number>
@@ -67,7 +67,7 @@
           <string>DataSetEditor is a graphical editor for XML based dataset files
 used by phpUnit and others.
 
-Copyright (c) 2009  Paul-Christian Volkmer</string>
+Copyright (c) 2010  Paul-Christian Volkmer</string>
          </property>
          <property name="alignment">
           <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>

@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2009  Paul-Christian Volkmer
+ *   Copyright (C) 2010  Paul-Christian Volkmer
  *   paul-christian.volkmer@mni.fh-giessen.de
  *
  *   This file is part of DataSetEditor.
@@ -24,6 +24,7 @@
 #include <QDialog>
 #include <QtCore>
 #include "ui_infoDialog.h"
+#include "version.h"
 
 class InfoDialog : public QDialog, private Ui::InfoDialog {
     Q_OBJECT
