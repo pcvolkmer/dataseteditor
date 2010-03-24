@@ -25,13 +25,14 @@
 #include <QtXml>
 #include "dataset.h"
 #include "datatable.h"
+#include "abstractxmlwriter.h"
 
 class FlatXmlWriterException {};
 
 /**
  * @author Paul-Christian Volkmer <paul-christian.volkmer@mni.fh-giessen.de>
  */
-class FlatXmlWriter {
+class FlatXmlWriter : public AbstractXmlWriter {
 public:
     FlatXmlWriter(DataSet * ds);
     ~FlatXmlWriter();
@@ -40,9 +41,6 @@ public:
     static void saveToFile(QString fileName, DataSet * ds);
 
 private:
-    QDomDocument * _doc;
-    DataSet * _ds;
-
     QDomDocument tableDocument( DataTable * dt );
 };
 

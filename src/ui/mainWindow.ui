@@ -136,7 +136,7 @@
     <string>Main toolbar</string>
    </property>
    <property name="autoFillBackground">
-    <bool>true</bool>
+    <bool>false</bool>
    </property>
    <property name="movable">
     <bool>true</bool>
@@ -177,7 +177,7 @@
     <string>Table toolbar</string>
    </property>
    <property name="autoFillBackground">
-    <bool>true</bool>
+    <bool>false</bool>
    </property>
    <property name="movable">
     <bool>true</bool>

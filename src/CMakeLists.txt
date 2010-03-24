@@ -4,13 +4,17 @@ set(dataseteditor_SRCS
   ui/elementnamedialog.cpp
   ui/infodialog.cpp
   ui/mainwindow.cpp
+  main.cpp
+)
+
+set(dataseteditor_LIBSRCS
   dataset.cpp 
   datatable.cpp 
+  abstractxmlwriter.cpp
   flatxmlreader.cpp 
   flatxmlwriter.cpp
   xmlreader.cpp 
   xmlwriter.cpp
-  main.cpp
 )
 
 set(dataseteditor_MOC_SRCS
@@ -35,14 +39,28 @@ qt4_add_resources(dataseteditor_RCC_SRCS ${dataseteditor_RCCS})
 qt4_wrap_cpp(dataseteditor_SRCS ${dataseteditor_MOC_SRCS})
 include_directories(${CMAKE_CURRENT_BINARY_DIR})
 
-add_executable(../dataseteditor 
+add_executable(dataseteditor 
   ${dataseteditor_SRCS} 
   ${dataseteditor_UIS_H} 
   ${dataseteditor_RCC_SRCS}
 )
 
-target_link_libraries(../dataseteditor 
+add_library(xmldataset SHARED
+  ${dataseteditor_LIBSRCS}
+)
+
+target_link_libraries(dataseteditor 
   ${QT_QTCORE_LIBRARY} 
-  ${QT_QTGUI_LIBRARY} 
+  ${QT_QTGUI_LIBRARY}
+  xmldataset
+)
+
+target_link_libraries(xmldataset
   ${QT_QTXML_LIBRARY}
+)
+
+install(TARGETS dataseteditor xmldataset
+  RUNTIME DESTINATION /opt/dataseteditor
+  LIBRARY DESTINATION /usr/lib
+  ARCHIVE DESTINATION /usr/lib
 )

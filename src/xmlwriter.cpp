@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2009  Paul-Christian Volkmer
+ *   Copyright (C) 2010  Paul-Christian Volkmer
  *   paul-christian.volkmer@mni.fh-giessen.de
  *
  *   This file is part of DataSetEditor.
@@ -34,13 +34,8 @@ void XmlWriter::saveToFile(QString fileName, DataSet * ds) {
 
     XmlWriter xmlWriter(ds);
 
-    QFile file(fileName);
-    if (file.open(QIODevice::WriteOnly)) {
-        file.write("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
-        file.write(xmlWriter.xml());
-        file.close();
-        return;
-    }
+    if (AbstractXmlWriter::storeFile(fileName, xmlWriter.xml())) return;
+    
     throw XmlWriterException();
 }
 

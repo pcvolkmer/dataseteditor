@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2009  Paul-Christian Volkmer
+ *   Copyright (C) 2010  Paul-Christian Volkmer
  *   paul-christian.volkmer@mni.fh-giessen.de
  *
  *   This file is part of DataSetEditor.
@@ -25,13 +25,14 @@
 #include <QtXml>
 #include "dataset.h"
 #include "datatable.h"
+#include "abstractxmlwriter.h"
 
 class XmlWriterException {};
 
 /**
  * @author Paul-Christian Volkmer <paul-christian.volkmer@mni.fh-giessen.de>
  */
-class XmlWriter {
+class XmlWriter : public AbstractXmlWriter {
 public:
     XmlWriter(DataSet * ds);
     ~XmlWriter();
@@ -40,9 +41,6 @@ public:
     static void saveToFile(QString fileName, DataSet * ds);
 
 private:
-    QDomDocument * _doc;
-    DataSet * _ds;
-
     QDomDocument tableDocument( DataTable * dt );
 };
 
