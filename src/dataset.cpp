@@ -26,18 +26,18 @@ DataSet::DataSet() {
 DataSet::~DataSet() {
 }
 
-void DataSet::add(DataTable * table) {
-    this->_tables.append(table);
+void DataSet::add ( DataTable * table ) {
+    this->_tables.append ( table );
 }
 
-void DataSet::remove(DataTable * table) {
-    this->_tables.removeOne(table);
+void DataSet::remove ( DataTable * table ) {
+    this->_tables.removeOne ( table );
     delete table;
 }
 
-DataTable* DataSet::table(QString name) {
-    foreach (DataTable * dt, this->_tables) {
-        if (dt->name() == name) return dt;
+DataTable* DataSet::table ( QString name ) {
+    foreach ( DataTable * dt, this->_tables ) {
+        if ( dt->name() == name ) return dt;
     }
 
     return 0;
@@ -47,9 +47,9 @@ QList<DataTable *> DataSet::tables() {
     return this->_tables;
 }
 
-bool DataSet::isTable(QString name) {
-    foreach (DataTable * dt, this->_tables) {
-        if (dt->name() == name) return true;
+bool DataSet::isTable ( QString name ) {
+    foreach ( DataTable * dt, this->_tables ) {
+        if ( dt->name() == name ) return true;
     }
     return false;
 }
@@ -60,8 +60,8 @@ int DataSet::countTables() {
 
 QList<QString> DataSet::tableNames() {
     QList<QString> result;
-    foreach (DataTable * dt, this->_tables) {
-        result.append(dt->name());
+    foreach ( DataTable * dt, this->_tables ) {
+        result.append ( dt->name() );
     }
     return result;
 }

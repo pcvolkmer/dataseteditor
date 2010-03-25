@@ -34,14 +34,11 @@ class XmlWriterException {};
  */
 class XmlWriter : public AbstractXmlWriter {
 public:
-    XmlWriter(DataSet * ds);
-    ~XmlWriter();
-
-    QByteArray xml();
-    static void saveToFile(QString fileName, DataSet * ds);
+    XmlWriter ( DataSet * ds );
+    static void saveToFile ( QString fileName, DataSet * ds );
 
 private:
-    QDomDocument tableDocument( DataTable * dt );
+    QDomDocument tableDocument ( DataTable * dt );
 };
 
 #endif

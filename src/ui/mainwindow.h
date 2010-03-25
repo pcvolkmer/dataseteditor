@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2009 by Paul-Christian Volkmer
+ *   Copyright (C) 2010 by Paul-Christian Volkmer
  *   paul-christian.volkmer@mni.fh-giessen.de
  *
  *   This file is part of DataSetEditor.
@@ -36,24 +36,19 @@ class MainWindow : public QMainWindow, private Ui::MainWindow {
     Q_OBJECT
 
 public:
-    MainWindow(QWidget* parent = 0, Qt::WFlags fl = 0 );
+    MainWindow ( QWidget* parent = 0, Qt::WFlags fl = 0 );
     ~MainWindow();
 
-public slots:
-
-protected:
-
 protected slots:
-    void on_treeWidget_itemClicked(QTreeWidgetItem * item, int column);
+    void on_treeWidget_itemClicked ( QTreeWidgetItem * item, int column );
     void on_tableView_clicked();
     void on_tableNameButton_clicked();
-
     void on_actionLoad_triggered();
     void on_actionSave_triggered();
     void on_actionExportFlatXML_triggered();
     void on_actionInsertTable_triggered();
     void on_actionRemoveTable_triggered();
-    void on_actionTableSelect_triggered(bool active);
+    void on_actionTableSelect_triggered ( bool active );
     void on_actionDeleteColumn_triggered();
     void on_actionEditColumn_triggered();
     void on_actionInsertColumn_triggered();
@@ -68,8 +63,7 @@ private:
     QAbstractItemModel * _emptyModel;
     void updateTreeWidget();
     void updateTableToolBar();
-    void setTableSelected(bool selected);
+    void setTableSelected ( bool selected );
 };
 
 #endif
-

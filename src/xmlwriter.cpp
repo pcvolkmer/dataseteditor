@@ -20,61 +20,44 @@
 
 #include "xmlwriter.h"
 
-XmlWriter::XmlWriter(DataSet * ds) {
-    this->_doc = new QDomDocument();
-    this->_ds = ds;
+XmlWriter::XmlWriter ( DataSet * ds ) : AbstractXmlWriter ( ds ) {
 }
 
-XmlWriter::~XmlWriter() {
-    delete this->_doc;
-}
+void XmlWriter::saveToFile ( QString fileName, DataSet * ds ) {
+    if ( fileName.isEmpty() ) throw XmlWriterException();
 
-void XmlWriter::saveToFile(QString fileName, DataSet * ds) {
-    if (fileName.isEmpty()) throw XmlWriterException();
+    XmlWriter xmlWriter ( ds );
 
-    XmlWriter xmlWriter(ds);
+    if ( AbstractXmlWriter::storeFile ( fileName, xmlWriter.xml() ) ) return;
 
-    if (AbstractXmlWriter::storeFile(fileName, xmlWriter.xml())) return;
-    
     throw XmlWriterException();
 }
 
-QByteArray XmlWriter::xml() {
-    QDomNode dataset = this->_doc->createElement("dataset");
-
-    foreach(DataTable * dt, this->_ds->tables()) {
-        dataset.appendChild( this->tableDocument(dt) );
-    }
-
-    this->_doc->appendChild(dataset);
-    return this->_doc->toByteArray();
-}
-
-QDomDocument XmlWriter::tableDocument( DataTable * dt ) {
+QDomDocument XmlWriter::tableDocument ( DataTable * dt ) {
     QDomDocument doc;
-    QDomElement table = doc.createElement("table");
-    table.setAttribute("name",dt->name());
-    doc.appendChild(table);
-    foreach(QString columnName, dt->columnNames()) {
-        QDomElement column = doc.createElement("column");
-        QDomText name = doc.createTextNode(columnName);
-        column.appendChild(name);
-        table.appendChild(column);
+    QDomElement table = doc.createElement ( "table" );
+    table.setAttribute ( "name",dt->name() );
+    doc.appendChild ( table );
+    foreach ( QString columnName, dt->columnNames() ) {
+        QDomElement column = doc.createElement ( "column" );
+        QDomText name = doc.createTextNode ( columnName );
+        column.appendChild ( name );
+        table.appendChild ( column );
     }
 
     int count = dt->rowCount();
-    for (int i = 0; i < count; i++) {
-        QDomElement row = doc.createElement("row");
-        foreach(QString val, dt->fetchRow(i)) {
-            QDomElement value = doc.createElement("value");
-            QDomText text = doc.createTextNode(val);
-            value.appendChild(text);
-            row.appendChild(value);
+    for ( int i = 0; i < count; i++ ) {
+        QDomElement row = doc.createElement ( "row" );
+        foreach ( QString val, dt->fetchRow ( i ) ) {
+            QDomElement value = doc.createElement ( "value" );
+            QDomText text = doc.createTextNode ( val );
+            value.appendChild ( text );
+            row.appendChild ( value );
         }
-        table.appendChild(row);
+        table.appendChild ( row );
     }
 
-    doc.appendChild(table);
+    doc.appendChild ( table );
 
     return doc;
 }

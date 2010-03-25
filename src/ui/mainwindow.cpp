@@ -20,10 +20,9 @@
 
 #include "mainwindow.h"
 
-MainWindow::MainWindow(QWidget* parent, Qt::WFlags fl)
-        : QMainWindow( parent, fl ), Ui::MainWindow() {
-    setupUi(this);
-
+MainWindow::MainWindow ( QWidget* parent, Qt::WFlags fl )
+        : QMainWindow ( parent, fl ), Ui::MainWindow() {
+    setupUi ( this );
     this->_emptyModel = new QStandardItemModel();
     this->ds = new DataSet();
 }
@@ -35,75 +34,68 @@ MainWindow::~MainWindow() {
 
 void MainWindow::updateTreeWidget() {
     this->treeWidget->clear();
-
     QList<QString> names = ds->tableNames();
-
     QTreeWidgetItem * top = new QTreeWidgetItem();
-    top->setText(0,"dataset");
-    top->setIcon(0,QIcon(":/images/images/16x16/application-xml.png"));
-    this->treeWidget->insertTopLevelItem(0,top);
-
-    foreach (QString name, names) {
-        QTreeWidgetItem * i = new QTreeWidgetItem(0);
-        i->setText(0,name);
-        i->setIcon(0,QIcon(":/images/images/16x16/application-vnd.sun.xml.calc.png"));
-        top->addChild(i);
+    top->setText ( 0,"dataset" );
+    top->setIcon ( 0,QIcon ( ":/images/images/16x16/application-xml.png" ) );
+    this->treeWidget->insertTopLevelItem ( 0,top );
+    foreach ( QString name, names ) {
+        QTreeWidgetItem * i = new QTreeWidgetItem ( 0 );
+        i->setText ( 0,name );
+        i->setIcon ( 0,QIcon ( ":/images/images/16x16/application-vnd.sun.xml.calc.png" ) );
+        top->addChild ( i );
     }
-
     this->treeWidget->expandAll();
 }
 
 void MainWindow::updateTableToolBar() {
-    if (this->ds->isTable(this->_activeTableName)) {
-
+    if ( this->ds->isTable ( this->_activeTableName ) ) {
         if (
-            (this->tableView->currentIndex().column() == -1)
-            && (this->tableView->currentIndex().row() == -1)
+            ( this->tableView->currentIndex().column() == -1 )
+            && ( this->tableView->currentIndex().row() == -1 )
         ) {
-            this->actionDeleteColumn->setEnabled(false);
-            this->actionEditColumn->setEnabled(false);
-            this->actionDeleteRow->setEnabled(false);
+            this->actionDeleteColumn->setEnabled ( false );
+            this->actionEditColumn->setEnabled ( false );
+            this->actionDeleteRow->setEnabled ( false );
             return;
         }
 
-        this->actionDeleteColumn->setEnabled(true);
-        this->actionEditColumn->setEnabled(true);
-        this->actionDeleteRow->setEnabled(true);
+        this->actionDeleteColumn->setEnabled ( true );
+        this->actionEditColumn->setEnabled ( true );
+        this->actionDeleteRow->setEnabled ( true );
     }
 }
 
-void MainWindow::setTableSelected(bool selected) {
-    this->tablesToolBar->setEnabled(selected);
-    this->actionRemoveTable->setEnabled(selected);
-    this->tableNameButton->setEnabled(selected);
-    this->tableNameEdit->setEnabled(selected);
-
-    if (!selected)
-        this->tableView->setModel( this->_emptyModel );
+void MainWindow::setTableSelected ( bool selected ) {
+    this->tablesToolBar->setEnabled ( selected );
+    this->actionRemoveTable->setEnabled ( selected );
+    this->tableNameButton->setEnabled ( selected );
+    this->tableNameEdit->setEnabled ( selected );
+    if ( !selected ) this->tableView->setModel ( this->_emptyModel );
 }
 
-void MainWindow::on_treeWidget_itemClicked( QTreeWidgetItem * item, int column) {
-    if (! this->ds->isTable(item->text(column))) {
-        this->tableView->setModel( this->_emptyModel );
-        this->setTableSelected(false);
+void MainWindow::on_treeWidget_itemClicked ( QTreeWidgetItem * item, int column ) {
+    if ( ! this->ds->isTable ( item->text ( column ) ) ) {
+        this->tableView->setModel ( this->_emptyModel );
+        this->setTableSelected ( false );
         this->_activeTableName.clear();
         this->tableNameEdit->clear();
         return;
     }
-    this->tableView->setModel( this->ds->table( item->text(column) )->model());
-    this->setTableSelected(true);
-    this->_activeTableName = item->text(column);
-    this->tableNameEdit->setText(_activeTableName);
+    this->tableView->setModel ( this->ds->table ( item->text ( column ) )->model() );
+    this->setTableSelected ( true );
+    this->_activeTableName = item->text ( column );
+    this->tableNameEdit->setText ( _activeTableName );
     this->updateTableToolBar();
 }
 
 void MainWindow::on_tableNameButton_clicked() {
-    if (! this->ds->isTable(this->_activeTableName)) return;
+    if ( ! this->ds->isTable ( this->_activeTableName ) ) return;
     QString newTableName = this->tableNameEdit->text();
-    this->ds->table(this->_activeTableName)->rename(newTableName);
+    this->ds->table ( this->_activeTableName )->rename ( newTableName );
     this->_activeTableName.clear();
     this->tableNameEdit->clear();
-    this->setTableSelected(false);
+    this->setTableSelected ( false );
     this->updateTreeWidget();
 }
 
@@ -112,133 +104,124 @@ void MainWindow::on_tableView_clicked() {
 }
 
 void MainWindow::on_actionLoad_triggered() {
-    QString fileName = QFileDialog::getOpenFileName(this,
-                       tr("Open Dataset"),
+    QString fileName = QFileDialog::getOpenFileName ( this,
+                       tr ( "Open Dataset" ),
                        "./",
-                       tr("XML Dataset (*.xml);;All Files (*.*)"));
-    if (fileName.isEmpty()) return;
+                       tr ( "XML Dataset (*.xml);;All Files (*.*)" ) );
+    if ( fileName.isEmpty() ) return;
     this->tableView->clearSpans();
     try {
         delete ds;
-        ds = XmlReader::readFromFile(fileName);
+        ds = XmlReader::readFromFile ( fileName );
         this->updateTreeWidget();
-    } catch (XmlReaderException e) {
-        QMessageBox::warning(0,"File-Error","Unable to parse file!");
+    } catch ( XmlReaderException e ) {
+        QMessageBox::warning ( 0,"File-Error","Unable to parse file!" );
         this->ds = new DataSet();
         return;
     }
 }
 
 void MainWindow::on_actionSave_triggered() {
-    QString fileName = QFileDialog::getSaveFileName(this,
-                       tr("Save Dataset"),
+    QString fileName = QFileDialog::getSaveFileName ( this,
+                       tr ( "Save Dataset" ),
                        "./",
-                       tr("XML Dataset (*.xml)"));
+                       tr ( "XML Dataset (*.xml)" ) );
 
-    if (fileName.isEmpty()) return;
+    if ( fileName.isEmpty() ) return;
     try {
-        XmlWriter::saveToFile(fileName, this->ds);
-    } catch (XmlWriterException e) {
-        QMessageBox::warning(0,"File-Error","Unable to write file!");
+        XmlWriter::saveToFile ( fileName, this->ds );
+    } catch ( XmlWriterException e ) {
+        QMessageBox::warning ( 0,"File-Error","Unable to write file!" );
         return;
     }
 }
 
 void MainWindow::on_actionExportFlatXML_triggered() {
-    QString fileName = QFileDialog::getSaveFileName(this,
-                       tr("Save Dataset"),
+    QString fileName = QFileDialog::getSaveFileName ( this,
+                       tr ( "Save Dataset" ),
                        "./",
-                       tr("Flat XML Dataset (*.xml)"));
-
-    if (fileName.isEmpty()) return;
+                       tr ( "Flat XML Dataset (*.xml)" ) );
+    if ( fileName.isEmpty() ) return;
     try {
-        FlatXmlWriter::saveToFile(fileName, this->ds);
-    } catch (XmlWriterException e) {
-        QMessageBox::warning(0,"File-Error","Unable to write file!");
+        FlatXmlWriter::saveToFile ( fileName, this->ds );
+    } catch ( XmlWriterException e ) {
+        QMessageBox::warning ( 0,"File-Error","Unable to write file!" );
         return;
     }
 }
 
 void MainWindow::on_actionInsertTable_triggered() {
     QString tableName = ElementNameDialog::getCreatedElementName();
-    if (! tableName.isEmpty()) {
-        this->ds->add(new DataTable(tableName));
+    if ( ! tableName.isEmpty() ) {
+        this->ds->add ( new DataTable ( tableName ) );
         this->updateTreeWidget();
     }
 }
 
 void MainWindow::on_actionRemoveTable_triggered() {
-    if (! this->ds->isTable(this->_activeTableName)) return;
-    this->ds->remove(this->ds->table(this->_activeTableName));
-
-    this->tablesToolBar->setEnabled(false);
-    this->actionRemoveTable->setEnabled(false);
+    if ( ! this->ds->isTable ( this->_activeTableName ) ) return;
+    this->ds->remove ( this->ds->table ( this->_activeTableName ) );
+    this->tablesToolBar->setEnabled ( false );
+    this->actionRemoveTable->setEnabled ( false );
     this->updateTreeWidget();
     this->tableNameEdit->clear();
-    this->setTableSelected(false);
+    this->setTableSelected ( false );
 }
 
-void MainWindow::on_actionTableSelect_triggered(bool active) {
-    if (active) {
-        this->treeWidget->setVisible(true);
+void MainWindow::on_actionTableSelect_triggered ( bool active ) {
+    if ( active ) {
+        this->treeWidget->setVisible ( true );
     } else {
-        this->treeWidget->setVisible(false);
+        this->treeWidget->setVisible ( false );
     }
 }
 
 void MainWindow::on_actionDeleteColumn_triggered() {
-    if (! this->ds->isTable(this->_activeTableName)) return;
-
+    if ( ! this->ds->isTable ( this->_activeTableName ) ) return;
     int column = this->tableView->currentIndex().column();
-    this->ds->table(this->_activeTableName)->deleteColumn(column);
+    this->ds->table ( this->_activeTableName )->deleteColumn ( column );
     this->updateTableToolBar();
 }
 
 void MainWindow::on_actionEditColumn_triggered() {
-    if (! this->ds->isTable(this->_activeTableName)) return;
-
+    if ( ! this->ds->isTable ( this->_activeTableName ) ) return;
     int column = this->tableView->currentIndex().column();
-
-    if (column >= 0 ) {
+    if ( column >= 0 ) {
         QString columnName = ElementNameDialog::getRenamedElementName();
-        this->ds->table(this->_activeTableName)->renameColumn(columnName, column);
+        this->ds->table ( this->_activeTableName )->renameColumn ( columnName, column );
     }
 }
 
 void MainWindow::on_actionInsertColumn_triggered() {
     QString columnName = ElementNameDialog::getCreatedElementName();
-    if ((! this->ds->isTable(this->_activeTableName))||(columnName.isEmpty()))
-        return;
-
+    if ( ( ! this->ds->isTable ( this->_activeTableName ) ) || ( columnName.isEmpty() ) ) return;
     int column = this->tableView->currentIndex().column();
-    if (column == -1) {
-        this->ds->table(this->_activeTableName)->appendColumn(columnName);
+    if ( column == -1 ) {
+        this->ds->table ( this->_activeTableName )->appendColumn ( columnName );
         this->updateTableToolBar();
         return;
     }
-    this->ds->table(this->_activeTableName)->insertColumn(columnName,column);
+    this->ds->table ( this->_activeTableName )->insertColumn ( columnName,column );
     this->updateTableToolBar();
 }
 
 void MainWindow::on_actionDeleteRow_triggered() {
-    if (! this->ds->isTable(this->_activeTableName)) return;
-
+    if ( ! this->ds->isTable ( this->_activeTableName ) ) return;
     int row = this->tableView->currentIndex().row();
-    this->ds->table(this->_activeTableName)->deleteRow(row);
+    this->ds->table ( this->_activeTableName )->deleteRow ( row );
     this->updateTableToolBar();
 }
 
 void MainWindow::on_actionInsertRow_triggered() {
-    if (! this->ds->isTable(this->_activeTableName)) return;
-
-    int row = (this->tableView->currentIndex().row());
+    if ( ! this->ds->isTable ( this->_activeTableName ) ) return;
+    int row = ( this->tableView->currentIndex().row() );
     QList<QString> values;
-    if (row == -1) {
-        this->ds->table(this->_activeTableName)->appendRow(values);
+    if ( row == -1 ) {
+        this->ds->table ( this->_activeTableName )->appendRow ( values );
         this->updateTableToolBar();
         return;
     }
-    this->ds->table(this->_activeTableName)->insertRow(values,row);
+    this->ds->table ( this->_activeTableName )->insertRow ( values,row );
     this->updateTableToolBar();
 }
 

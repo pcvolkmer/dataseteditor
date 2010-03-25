@@ -20,13 +20,33 @@
 
 #include "abstractxmlwriter.h"
 
-bool AbstractXmlWriter::storeFile(QString fileName, QByteArray content) {
-  QFile file(fileName);
-  if (file.open(QIODevice::WriteOnly)) {
-    file.write("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
-    file.write(content);
-    file.close();
-    return true;
-  }
-  return false;
+AbstractXmlWriter::AbstractXmlWriter ( DataSet* ds ) {
+    this->_doc = new QDomDocument();
+    this->_ds = ds;
+}
+
+AbstractXmlWriter::~AbstractXmlWriter() {
+    delete this->_doc;
+}
+
+bool AbstractXmlWriter::storeFile ( QString fileName, QByteArray content ) {
+    QFile file ( fileName );
+    if ( file.open ( QIODevice::WriteOnly ) && !content.isEmpty() ) {
+        file.write ( "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" );
+        file.write ( content );
+        file.close();
+        return true;
+    }
+    return false;
+}
+
+QByteArray AbstractXmlWriter::xml() {
+    QDomNode dataset = this->_doc->createElement ( "dataset" );
+
+    foreach ( DataTable * dt, this->_ds->tables() ) {
+        dataset.appendChild ( this->tableDocument ( dt ) );
+    }
+
+    this->_doc->appendChild ( dataset );
+    return this->_doc->toByteArray();
 }

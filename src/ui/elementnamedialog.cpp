@@ -25,32 +25,32 @@ ElementNameDialog::ElementNameDialog (
     QString * elementName,
     QWidget* parent,
     Qt::WFlags fl
-) : QDialog( parent, fl ), Ui::ElementNameDialog() {
-    setupUi(this);
+) : QDialog ( parent, fl ), Ui::ElementNameDialog() {
+    setupUi ( this );
     this->_elementName = elementName;
-    this->setContents(content);
+    this->setContents ( content );
 }
 
 ElementNameDialog::~ElementNameDialog() {
 }
 
-void ElementNameDialog::setContents(QMap<DialogElement,QString> content) {
-    this->setWindowTitle(content.value(ElementNameDialog::DIALOG_TITLE));
-    this->textLabel->setText(content.value(ElementNameDialog::DIALOG_TEXT));
-    this->okButton->setText(content.value(ElementNameDialog::DIALOG_ACCEPT_LABEL));
+void ElementNameDialog::setContents ( QMap<DialogElement,QString> content ) {
+    this->setWindowTitle ( content.value ( ElementNameDialog::DIALOG_TITLE ) );
+    this->textLabel->setText ( content.value ( ElementNameDialog::DIALOG_TEXT ) );
+    this->okButton->setText ( content.value ( ElementNameDialog::DIALOG_ACCEPT_LABEL ) );
 }
 
 QString ElementNameDialog::getCreatedElementName() {
     QString * elementName = new QString();
     QMap<DialogElement,QString> contents;
-    contents.insert(ElementNameDialog::DIALOG_TITLE, tr("New element"));
-    contents.insert(
+    contents.insert ( ElementNameDialog::DIALOG_TITLE, tr ( "New element" ) );
+    contents.insert (
         ElementNameDialog::DIALOG_TEXT,
-        tr("You wish to add a new element to the dataset.\n")
-        + tr("It is recommended to name all new elements you add to a dataset!")
+        tr ( "You wish to add a new element to the dataset.\n" )
+        + tr ( "It is recommended to name all new elements you add to a dataset!" )
     );
-    contents.insert(ElementNameDialog::DIALOG_ACCEPT_LABEL, tr("Create"));
-    ElementNameDialog dlg(contents, elementName);
+    contents.insert ( ElementNameDialog::DIALOG_ACCEPT_LABEL, tr ( "Create" ) );
+    ElementNameDialog dlg ( contents, elementName );
     dlg.exec();
 
     QString result = *elementName;
@@ -61,14 +61,14 @@ QString ElementNameDialog::getCreatedElementName() {
 QString ElementNameDialog::getRenamedElementName() {
     QString * elementName = new QString();
     QMap<DialogElement,QString> contents;
-    contents.insert(ElementNameDialog::DIALOG_TITLE, tr("Rename element"));
-    contents.insert(
+    contents.insert ( ElementNameDialog::DIALOG_TITLE, tr ( "Rename element" ) );
+    contents.insert (
         ElementNameDialog::DIALOG_TEXT,
-        tr("You wish to rename an existing element.\n")
-        + tr("Please type in the new name!")
+        tr ( "You wish to rename an existing element.\n" )
+        + tr ( "Please type in the new name!" )
     );
-    contents.insert(ElementNameDialog::DIALOG_ACCEPT_LABEL, tr("Rename"));
-    ElementNameDialog dlg(contents, elementName);
+    contents.insert ( ElementNameDialog::DIALOG_ACCEPT_LABEL, tr ( "Rename" ) );
+    ElementNameDialog dlg ( contents, elementName );
     dlg.exec();
 
     QString result = *elementName;
@@ -77,7 +77,7 @@ QString ElementNameDialog::getRenamedElementName() {
 }
 
 void ElementNameDialog::on_okButton_clicked() {
-    this->_elementName->append(this->nameEdit->text());
+    this->_elementName->append ( this->nameEdit->text() );
     this->close();
 }
 

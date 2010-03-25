@@ -24,19 +24,19 @@
 #include "xmlwritertest.h"
 #include "flatxmlwritertest.h"
 
-int main(int argc, char** argv) {
+int main ( int argc, char** argv ) {
     DataSetTest dst;
-    QTest::qExec(&dst,argc,argv);
+    QTest::qExec ( &dst,argc,argv );
 
     DataTableTest dtt;
-    QTest::qExec(&dtt,argc,argv);
+    QTest::qExec ( &dtt,argc,argv );
 
     XmlReaderTest xrt;
-    QTest::qExec(&xrt,argc,argv);
+    QTest::qExec ( &xrt,argc,argv );
 
     XmlWriterTest xwt;
-    QTest::qExec(&xwt,argc,argv);
+    QTest::qExec ( &xwt,argc,argv );
 
     FlatXmlWriterTest fxwt;
-    QTest::qExec(&fxwt,argc,argv);
+    QTest::qExec ( &fxwt,argc,argv );
 }

@@ -20,19 +20,19 @@
 
 #include "infodialog.h"
 
-InfoDialog::InfoDialog(QWidget* parent, Qt::WFlags fl)
-        : QDialog( parent, fl ), Ui::InfoDialog() {
-    setupUi(this);
+InfoDialog::InfoDialog ( QWidget* parent, Qt::WFlags fl )
+        : QDialog ( parent, fl ), Ui::InfoDialog() {
+    setupUi ( this );
 
-    QFile license(":others/others/license");
-    license.open(QIODevice::ReadOnly);
+    QFile license ( ":others/others/license" );
+    license.open ( QIODevice::ReadOnly );
 
-    this->licenseBrowser->setText(license.readAll());
-    this->versionLabel->setText("DataSetEditor "
-                                + QString::number(VERSION_MAJOR,10)
-                                + "." + QString::number(VERSION_MINOR,10)
-                                + "-" + QString::number(VERSION_RELEASE,10)
-                               );
+    this->licenseBrowser->setText ( license.readAll() );
+    this->versionLabel->setText ( "DataSetEditor "
+                                  + QString::number ( VERSION_MAJOR,10 )
+                                  + "." + QString::number ( VERSION_MINOR,10 )
+                                  + "-" + QString::number ( VERSION_RELEASE,10 )
+                                );
 }
 
 InfoDialog::~InfoDialog() {

@@ -21,224 +21,224 @@
 #include "datatabletest.h"
 
 void DataTableTest::testShouldReturnRow() {
-    DataTable *dt = new DataTable("Test1");
+    DataTable *dt = new DataTable ( "Test1" );
 
     QList<QString> row;
-    row.append("Test1");
-    row.append("Test2");
-    dt->appendRow(row);
+    row.append ( "Test1" );
+    row.append ( "Test2" );
+    dt->appendRow ( row );
 
     row.clear();
-    row.append("Test3");
-    row.append("Test4");
-    dt->appendRow(row);
+    row.append ( "Test3" );
+    row.append ( "Test4" );
+    dt->appendRow ( row );
 
     QList<QString> expected = row;
-    QList<QString> actual = dt->fetchRow(1);
+    QList<QString> actual = dt->fetchRow ( 1 );
 
-    QCOMPARE(actual, expected);
+    QCOMPARE ( actual, expected );
 
     delete dt;
 }
 
 void DataTableTest::testShouldReturnColumnCount() {
-    DataTable *dt = new DataTable("Test1");
+    DataTable *dt = new DataTable ( "Test1" );
 
     QList<QString> row;
-    row.append("Test1");
-    row.append("Test2");
-    dt->appendRow(row);
+    row.append ( "Test1" );
+    row.append ( "Test2" );
+    dt->appendRow ( row );
 
     int expected = 2;
     int actual = dt->columnCount();
 
-    QCOMPARE(actual, expected);
+    QCOMPARE ( actual, expected );
 
     delete dt;
 }
 
 void DataTableTest::testShouldReturnRowCount() {
-    DataTable *dt = new DataTable("Test1");
+    DataTable *dt = new DataTable ( "Test1" );
 
     QList<QString> row;
-    row.append("Test1");
-    row.append("Test2");
-    row.append("Test3");
-    dt->appendRow(row);
+    row.append ( "Test1" );
+    row.append ( "Test2" );
+    row.append ( "Test3" );
+    dt->appendRow ( row );
 
     row.clear();
-    row.append("Test4");
-    row.append("Test5");
-    row.append("Test6");
-    dt->appendRow(row);
+    row.append ( "Test4" );
+    row.append ( "Test5" );
+    row.append ( "Test6" );
+    dt->appendRow ( row );
 
     int expected = 2;
     int actual = dt->rowCount();
 
-    QCOMPARE(actual, expected);
+    QCOMPARE ( actual, expected );
 
     delete dt;
 }
 
 void DataTableTest::testShouldReturnColumnNames() {
-    DataTable *dt = new DataTable("Test1");
+    DataTable *dt = new DataTable ( "Test1" );
 
     QList<QString> expected;
-    expected.append("Test1");
-    expected.append("Test2");
+    expected.append ( "Test1" );
+    expected.append ( "Test2" );
 
-    dt->setColumnNames(expected);
+    dt->setColumnNames ( expected );
     QList<QString> actual = dt->columnNames();
 
-    QCOMPARE(actual, expected);
+    QCOMPARE ( actual, expected );
 
     delete dt;
 }
 
 void DataTableTest::testShouldInsertColumn() {
-    DataTable *dt = new DataTable("Test1");
+    DataTable *dt = new DataTable ( "Test1" );
 
     QList<QString> columnNames;
-    columnNames.append("Test1");
-    columnNames.append("Test3");
-    dt->setColumnNames(columnNames);
-    dt->insertColumn("Test2",1);
+    columnNames.append ( "Test1" );
+    columnNames.append ( "Test3" );
+    dt->setColumnNames ( columnNames );
+    dt->insertColumn ( "Test2",1 );
 
     QList<QString> expected;
-    expected.append("Test1");
-    expected.append("Test2");
-    expected.append("Test3");
+    expected.append ( "Test1" );
+    expected.append ( "Test2" );
+    expected.append ( "Test3" );
     QList<QString> actual = dt->columnNames();
 
-    QCOMPARE(actual, expected);
+    QCOMPARE ( actual, expected );
 
     int expectedCount = 3;
     int actualCount = dt->columnCount();
 
-    QCOMPARE(actualCount, expectedCount);
+    QCOMPARE ( actualCount, expectedCount );
 
     delete dt;
 }
 
 void DataTableTest::testShouldAppendedColumn() {
-    DataTable *dt = new DataTable("Test1");
+    DataTable *dt = new DataTable ( "Test1" );
 
     QList<QString> columnNames;
-    columnNames.append("Test1");
-    columnNames.append("Test3");
-    dt->setColumnNames(columnNames);
-    dt->appendColumn("Test2");
+    columnNames.append ( "Test1" );
+    columnNames.append ( "Test3" );
+    dt->setColumnNames ( columnNames );
+    dt->appendColumn ( "Test2" );
 
     QList<QString> expected;
-    expected.append("Test1");
-    expected.append("Test3");
-    expected.append("Test2");
+    expected.append ( "Test1" );
+    expected.append ( "Test3" );
+    expected.append ( "Test2" );
     QList<QString> actual = dt->columnNames();
 
-    QCOMPARE(actual, expected);
+    QCOMPARE ( actual, expected );
 
     int expectedCount = 3;
     int actualCount = dt->columnCount();
 
-    QCOMPARE(actualCount, expectedCount);
+    QCOMPARE ( actualCount, expectedCount );
 
     delete dt;
 }
 
 void DataTableTest::testShouldDeleteColumn() {
-    DataTable *dt = new DataTable("Test1");
+    DataTable *dt = new DataTable ( "Test1" );
 
     QList<QString> columnNames;
-    columnNames.append("Test1");
-    columnNames.append("Test2");
-    columnNames.append("Test3");
-    dt->setColumnNames(columnNames);
-    dt->deleteColumn(1);
+    columnNames.append ( "Test1" );
+    columnNames.append ( "Test2" );
+    columnNames.append ( "Test3" );
+    dt->setColumnNames ( columnNames );
+    dt->deleteColumn ( 1 );
 
     QList<QString> expected;
-    expected.append("Test1");
-    expected.append("Test3");
+    expected.append ( "Test1" );
+    expected.append ( "Test3" );
     QList<QString> actual = dt->columnNames();
 
-    QCOMPARE(actual, expected);
+    QCOMPARE ( actual, expected );
 
     int expectedCount = 2;
     int actualCount = dt->columnCount();
 
-    QCOMPARE(actualCount, expectedCount);
+    QCOMPARE ( actualCount, expectedCount );
 
     delete dt;
 }
 
 void DataTableTest::testShouldRenameColumn() {
-    DataTable *dt = new DataTable("Test1");
+    DataTable *dt = new DataTable ( "Test1" );
 
     QList<QString> columnNames;
-    columnNames.append("Test1");
-    columnNames.append("Test3");
-    dt->setColumnNames(columnNames);
-    dt->renameColumn("Test2",1);
+    columnNames.append ( "Test1" );
+    columnNames.append ( "Test3" );
+    dt->setColumnNames ( columnNames );
+    dt->renameColumn ( "Test2",1 );
 
     QList<QString> expected;
-    expected.append("Test1");
-    expected.append("Test2");
+    expected.append ( "Test1" );
+    expected.append ( "Test2" );
     QList<QString> actual = dt->columnNames();
 
-    QCOMPARE(actual, expected);
+    QCOMPARE ( actual, expected );
 
     delete dt;
 }
 
 void DataTableTest::testShouldReturnInsertedRow() {
-    DataTable *dt = new DataTable("Test1");
+    DataTable *dt = new DataTable ( "Test1" );
 
     QList<QString> row;
-    row.append("Test1");
-    row.append("Test2");
-    dt->appendRow(row);
+    row.append ( "Test1" );
+    row.append ( "Test2" );
+    dt->appendRow ( row );
 
     row.clear();
-    row.append("Test5");
-    row.append("Test6");
-    dt->appendRow(row);
+    row.append ( "Test5" );
+    row.append ( "Test6" );
+    dt->appendRow ( row );
 
     row.clear();
-    row.append("Test3");
-    row.append("Test4");
-    dt->insertRow(row, 1, DataTable::INSERT_BEFORE_ACTUAL);
+    row.append ( "Test3" );
+    row.append ( "Test4" );
+    dt->insertRow ( row, 1, DataTable::INSERT_BEFORE_ACTUAL );
 
     QList<QString> expected = row;
-    QList<QString> actual = dt->fetchRow(1);
+    QList<QString> actual = dt->fetchRow ( 1 );
 
-    QCOMPARE(actual, expected);
+    QCOMPARE ( actual, expected );
 
     delete dt;
 }
 
 void DataTableTest::testShouldDeleteRow() {
-    DataTable *dt = new DataTable("Test1");
+    DataTable *dt = new DataTable ( "Test1" );
 
     QList<QString> row;
-    row.append("Test1");
-    row.append("Test2");
-    dt->appendRow(row);
+    row.append ( "Test1" );
+    row.append ( "Test2" );
+    dt->appendRow ( row );
 
     row.clear();
-    row.append("Test5");
-    row.append("Test6");
-    dt->appendRow(row);
+    row.append ( "Test5" );
+    row.append ( "Test6" );
+    dt->appendRow ( row );
 
     row.clear();
-    row.append("Test3");
-    row.append("Test4");
-    dt->appendRow(row);
+    row.append ( "Test3" );
+    row.append ( "Test4" );
+    dt->appendRow ( row );
 
-    dt->deleteRow(1);
+    dt->deleteRow ( 1 );
 
     QList<QString> expected = row;
-    QList<QString> actual = dt->fetchRow(1);
+    QList<QString> actual = dt->fetchRow ( 1 );
 
-    QCOMPARE(actual, expected);
+    QCOMPARE ( actual, expected );
 
     delete dt;
 }

@@ -33,15 +33,15 @@ class XmlReaderException {};
  */
 class XmlReader {
 public:
-    XmlReader(QByteArray data);
+    XmlReader ( QByteArray data );
     ~XmlReader();
 
     DataSet * parse();
-    static DataSet * readFromFile(QString fileName);
+    static DataSet * readFromFile ( QString fileName );
 
 private:
     QDomDocument * _doc;
-    DataTable * parseTable(QDomElement table);
+    DataTable * parseTable ( QDomElement table );
 };
 
 #endif

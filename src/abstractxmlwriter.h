@@ -31,14 +31,17 @@
  */
 class AbstractXmlWriter {
 public:
-    virtual QByteArray xml() = 0;
+    QByteArray xml();
+    ~AbstractXmlWriter();
 
 protected:
+    AbstractXmlWriter ( DataSet * ds );
+
     QDomDocument * _doc;
     DataSet * _ds;
 
-    QDomDocument tableDocument( DataTable * dt );
-    static bool storeFile(QString fileName, QByteArray content);
+    virtual QDomDocument tableDocument ( DataTable * dt ) = 0;
+    static bool storeFile ( QString fileName, QByteArray content );
 };
 
 #endif

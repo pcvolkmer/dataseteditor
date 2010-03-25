@@ -20,7 +20,7 @@
 
 #include "datatable.h"
 
-DataTable::DataTable(QString name) {
+DataTable::DataTable ( QString name ) {
     this->_name = name;
     this->_model = new QStandardItemModel();
 }
@@ -34,61 +34,61 @@ QString DataTable::name() {
     return this->_name;
 }
 
-void DataTable::rename(QString name) {
+void DataTable::rename ( QString name ) {
     this->_name = name;
 }
 
-void DataTable::appendRow(QList<QString> values) {
+void DataTable::appendRow ( QList<QString> values ) {
     QList<QStandardItem*> items;
-    foreach (QString value, values) {
-        items.append(new QStandardItem(value));
+    foreach ( QString value, values ) {
+        items.append ( new QStandardItem ( value ) );
     }
-    this->_model->appendRow(items);
+    this->_model->appendRow ( items );
 }
 
-void DataTable::insertRow(QList<QString> values, int row, InsertMode mode) {
+void DataTable::insertRow ( QList<QString> values, int row, InsertMode mode ) {
     QList<QStandardItem*> items;
-    foreach (QString value, values) {
-        items.append(new QStandardItem(value));
+    foreach ( QString value, values ) {
+        items.append ( new QStandardItem ( value ) );
     }
 
-    if (mode == DataTable::INSERT_AFTER_ACTUAL) row++;
+    if ( mode == DataTable::INSERT_AFTER_ACTUAL ) row++;
 
-    this->_model->insertRow(row,items);
+    this->_model->insertRow ( row,items );
 }
 
-void DataTable::deleteRow(int row) {
-    this->_model->takeRow(row);
+void DataTable::deleteRow ( int row ) {
+    this->_model->takeRow ( row );
 }
 
-void DataTable::appendColumn(QString name) {
+void DataTable::appendColumn ( QString name ) {
     QList<QStandardItem*> items;
-    this->_model->appendColumn(items);
-    this->_columnNames.append(name);
-    this->setColumnNames(this->_columnNames);
+    this->_model->appendColumn ( items );
+    this->_columnNames.append ( name );
+    this->setColumnNames ( this->_columnNames );
 }
 
-void DataTable::insertColumn(QString name,int column, InsertMode mode) {
+void DataTable::insertColumn ( QString name,int column, InsertMode mode ) {
     QList<QStandardItem*> items;
-    if (mode == DataTable::INSERT_AFTER_ACTUAL) column++;
-    this->_model->insertColumn(column,items);
-    this->_columnNames.insert(column,name);
-    this->setColumnNames(this->_columnNames);
+    if ( mode == DataTable::INSERT_AFTER_ACTUAL ) column++;
+    this->_model->insertColumn ( column,items );
+    this->_columnNames.insert ( column,name );
+    this->setColumnNames ( this->_columnNames );
 }
 
-void DataTable::deleteColumn(int column) {
-    this->_model->takeColumn(column);
-    this->_columnNames.removeAt(column);
+void DataTable::deleteColumn ( int column ) {
+    this->_model->takeColumn ( column );
+    this->_columnNames.removeAt ( column );
 }
 
-void DataTable::setColumnNames(QList<QString> names) {
+void DataTable::setColumnNames ( QList<QString> names ) {
     this->_columnNames = names;
-    this->_model->setHorizontalHeaderLabels(names);
+    this->_model->setHorizontalHeaderLabels ( names );
 }
 
-void DataTable::renameColumn(QString name, int column) {
-    this->_columnNames.replace(column, name);
-    this->_model->setHorizontalHeaderLabels(this->_columnNames);
+void DataTable::renameColumn ( QString name, int column ) {
+    this->_columnNames.replace ( column, name );
+    this->_model->setHorizontalHeaderLabels ( this->_columnNames );
 }
 
 QList<QString> DataTable::columnNames() {
@@ -104,15 +104,15 @@ int DataTable::rowCount() {
 }
 
 bool DataTable::isEmpty() {
-    return (this->_model->rowCount() == 0) ? true : false;
+    return ( this->_model->rowCount() == 0 ) ? true : false;
 }
 
-QList<QString> DataTable::fetchRow(int row) {
+QList<QString> DataTable::fetchRow ( int row ) {
     QList<QString> values;
-    QList<QStandardItem*> items = this->_model->takeRow(row);
-    this->_model->insertRow(row,items);
-    foreach (QStandardItem *item, items) {
-        if (item != NULL) values.append(item->text());
+    QList<QStandardItem*> items = this->_model->takeRow ( row );
+    this->_model->insertRow ( row,items );
+    foreach ( QStandardItem *item, items ) {
+        if ( item != NULL ) values.append ( item->text() );
     }
     return values;
 }

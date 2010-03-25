@@ -23,12 +23,12 @@
 void DataSetTest::testShouldReturnTableCount() {
     DataSet * ds = new DataSet();
 
-    DataTable * dt = new DataTable("Test1");
-    ds->add(dt);
+    DataTable * dt = new DataTable ( "Test1" );
+    ds->add ( dt );
 
     int expected = 1;
     int actual = ds->countTables();
-    QCOMPARE(actual, expected);
+    QCOMPARE ( actual, expected );
 
     delete ds;
     delete dt;
@@ -37,19 +37,19 @@ void DataSetTest::testShouldReturnTableCount() {
 void DataSetTest::testShouldReturnNameOfTables() {
     DataSet * ds = new DataSet();
 
-    DataTable * dtA = new DataTable("Test1");
-    ds->add(dtA);
+    DataTable * dtA = new DataTable ( "Test1" );
+    ds->add ( dtA );
 
-    DataTable * dtB = new DataTable("Test2");
-    ds->add(dtB);
+    DataTable * dtB = new DataTable ( "Test2" );
+    ds->add ( dtB );
 
     QList<QString> expected;
-    expected.append("Test1");
-    expected.append("Test2");
+    expected.append ( "Test1" );
+    expected.append ( "Test2" );
 
     QList<QString> actual = ds->tableNames();
 
-    QCOMPARE(actual, expected);
+    QCOMPARE ( actual, expected );
 
     delete ds;
     delete dtA;
@@ -59,15 +59,15 @@ void DataSetTest::testShouldReturnNameOfTables() {
 void DataSetTest::testShouldReturnTable() {
     DataSet * ds = new DataSet();
 
-    DataTable * dtA = new DataTable("Test1");
-    ds->add(dtA);
+    DataTable * dtA = new DataTable ( "Test1" );
+    ds->add ( dtA );
 
-    DataTable * dtB = new DataTable("Test2");
-    ds->add(dtB);
+    DataTable * dtB = new DataTable ( "Test2" );
+    ds->add ( dtB );
 
     QString expected = dtB->name();
-    QString actual = ds->table("Test2")->name();
-    QCOMPARE(actual, expected);
+    QString actual = ds->table ( "Test2" )->name();
+    QCOMPARE ( actual, expected );
 
     delete ds;
     delete dtA;
@@ -77,24 +77,24 @@ void DataSetTest::testShouldReturnTable() {
 void DataSetTest::testShouldDeleteTable() {
     DataSet * ds = new DataSet();
 
-    DataTable * dtA = new DataTable("Test1");
-    ds->add(dtA);
+    DataTable * dtA = new DataTable ( "Test1" );
+    ds->add ( dtA );
 
-    DataTable * dtB = new DataTable("Test2");
-    ds->add(dtB);
+    DataTable * dtB = new DataTable ( "Test2" );
+    ds->add ( dtB );
 
-    ds->remove(ds->table("Test1"));
+    ds->remove ( ds->table ( "Test1" ) );
 
     QList<QString> expected;
-    expected.append("Test2");
+    expected.append ( "Test2" );
     QList<QString> actual = ds->tableNames();
 
-    QCOMPARE(actual, expected);
+    QCOMPARE ( actual, expected );
 
     int expectedCount = 1;
     int actualCount = ds->countTables();
 
-    QCOMPARE(actualCount, expectedCount);
+    QCOMPARE ( actualCount, expectedCount );
 
     delete ds;
     delete dtB;
@@ -103,20 +103,20 @@ void DataSetTest::testShouldDeleteTable() {
 void DataSetTest::testShouldRenameTable() {
     DataSet * ds = new DataSet();
 
-    DataTable * dtA = new DataTable("Test1");
-    ds->add(dtA);
-    DataTable * dtB = new DataTable("Test3");
-    ds->add(dtB);
+    DataTable * dtA = new DataTable ( "Test1" );
+    ds->add ( dtA );
+    DataTable * dtB = new DataTable ( "Test3" );
+    ds->add ( dtB );
 
-    ds->table("Test3")->rename("Test2");
+    ds->table ( "Test3" )->rename ( "Test2" );
 
     QList<QString> expected;
-    expected.append("Test1");
-    expected.append("Test2");
+    expected.append ( "Test1" );
+    expected.append ( "Test2" );
 
     QList<QString> actual = ds->tableNames();
 
-    QCOMPARE(actual, expected);
+    QCOMPARE ( actual, expected );
 
     delete ds;
     delete dtA;

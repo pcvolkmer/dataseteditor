@@ -34,14 +34,11 @@ class FlatXmlWriterException {};
  */
 class FlatXmlWriter : public AbstractXmlWriter {
 public:
-    FlatXmlWriter(DataSet * ds);
-    ~FlatXmlWriter();
-
-    QByteArray xml();
-    static void saveToFile(QString fileName, DataSet * ds);
+    FlatXmlWriter ( DataSet * ds );
+    static void saveToFile ( QString fileName, DataSet * ds );
 
 private:
-    QDomDocument tableDocument( DataTable * dt );
+    QDomDocument tableDocument ( DataTable * dt );
 };
 
 #endif
