@@ -125,6 +125,8 @@
     <addaction name="actionSave"/>
     <addaction name="separator"/>
     <addaction name="actionExportFlatXML"/>
+    <addaction name="actionImportFlatXML"/>
+    <addaction name="separator"/>
     <addaction name="actionQuit"/>
    </widget>
    <addaction name="menuSave"/>
@@ -359,6 +361,18 @@
    </property>
    <property name="text">
     <string>Export as flat XML</string>
+   </property>
+  </action>
+  <action name="actionImportFlatXML">
+   <property name="icon">
+    <iconset resource="../ressources/ressources.qrc">
+     <normaloff>:/images/images/22x22/document-save.png</normaloff>:/images/images/22x22/document-save.png</iconset>
+   </property>
+   <property name="text">
+    <string>Import flat XML</string>
+   </property>
+   <property name="toolTip">
+    <string>Import flat XML</string>
    </property>
   </action>
  </widget>

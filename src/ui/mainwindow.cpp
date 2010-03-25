@@ -150,6 +150,24 @@ void MainWindow::on_actionExportFlatXML_triggered() {
     }
 }
 
+void MainWindow::on_actionImportFlatXML_triggered() {
+    QString fileName = QFileDialog::getOpenFileName ( this,
+                       tr ( "Open Dataset" ),
+                       "./",
+                       tr ( "Flat XML Dataset (*.xml);;All Files (*.*)" ) );
+    if ( fileName.isEmpty() ) return;
+    this->tableView->clearSpans();
+    try {
+        delete ds;
+        ds = FlatXmlReader::readFromFile ( fileName );
+        this->updateTreeWidget();
+    } catch ( FlatXmlReaderException e ) {
+        QMessageBox::warning ( 0,"File-Error","Unable to parse file!" );
+        this->ds = new DataSet();
+        return;
+    }
+}
+
 void MainWindow::on_actionInsertTable_triggered() {
     QString tableName = ElementNameDialog::getCreatedElementName();
     if ( ! tableName.isEmpty() ) {

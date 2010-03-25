@@ -29,6 +29,7 @@
 #include "xmlreader.h"
 #include "xmlwriter.h"
 #include "flatxmlwriter.h"
+#include "flatxmlreader.h"
 #include "dataset.h"
 #include "datatable.h"
 
@@ -46,6 +47,7 @@ protected slots:
     void on_actionLoad_triggered();
     void on_actionSave_triggered();
     void on_actionExportFlatXML_triggered();
+    void on_actionImportFlatXML_triggered();
     void on_actionInsertTable_triggered();
     void on_actionRemoveTable_triggered();
     void on_actionTableSelect_triggered ( bool active );
