@@ -22,21 +22,21 @@
 
 QString FlatXmlReaderTest::xmlDataString() {
     return QString ( "<dataset>\n" )
-           + QString ( " <Test1 A=\"Test1\" B=\"Test2\"/>\n" )
-           + QString ( " <Test1 A=\"Test3\" B=\"Test4\"/>\n" )
-           + QString ( " <Test2 A=\"Test5\" B=\"Test6\"/>\n" )
-           + QString ( " <Test2 A=\"Test7\" B=\"Test8\"/>\n" )
+           + QString ( " <Table1 A=\"Test1\" B=\"Test2\"/>\n" )
+           + QString ( " <Table1 A=\"Test3\" B=\"Test4\"/>\n" )
+           + QString ( " <Table2 A=\"Test5\" B=\"Test6\"/>\n" )
+           + QString ( " <Table2 A=\"Test7\" B=\"Test8\"/>\n" )
            + QString ( "</dataset>\n" );
 }
 
 void FlatXmlReaderTest::testShouldReturnTableNames() {
     QString data = this->xmlDataString();
-    XmlReader * xmlReader = new XmlReader ( data.toUtf8() );
+    FlatXmlReader * xmlReader = new FlatXmlReader ( data.toUtf8() );
     DataSet * ds = xmlReader->parse();
 
     QList<QString> expected;
-    expected.append ( "Test1" );
-    expected.append ( "Test2" );
+    expected.append ( "Table1" );
+    expected.append ( "Table2" );
 
     QList<QString> actual = ds->tableNames();
 
@@ -48,14 +48,14 @@ void FlatXmlReaderTest::testShouldReturnTableNames() {
 
 void FlatXmlReaderTest::testShouldReturnTableColumnNames() {
     QString data = this->xmlDataString();
-    XmlReader * xmlReader = new XmlReader ( data.toUtf8() );
+    FlatXmlReader * xmlReader = new FlatXmlReader ( data.toUtf8() );
     DataSet * ds = xmlReader->parse();
 
     QList<QString> expected;
     expected.append ( "A" );
     expected.append ( "B" );
 
-    QList<QString> actual = ds->table ( "Test1" )->columnNames();
+    QList<QString> actual = ds->table ( "Table1" )->columnNames();
 
     QCOMPARE ( actual, expected );
 
@@ -65,14 +65,14 @@ void FlatXmlReaderTest::testShouldReturnTableColumnNames() {
 
 void FlatXmlReaderTest::testShouldReturnTableRow() {
     QString data = this->xmlDataString();
-    XmlReader * xmlReader = new XmlReader ( data.toUtf8() );
+    FlatXmlReader * xmlReader = new FlatXmlReader ( data.toUtf8() );
     DataSet * ds = xmlReader->parse();
 
     QList<QString> expected;
     expected.append ( "Test5" );
     expected.append ( "Test6" );
 
-    QList<QString> actual = ds->table ( "Test2" )->fetchRow ( 0 );
+    QList<QString> actual = ds->table ( "Table2" )->fetchRow ( 0 );
 
     QCOMPARE ( actual, expected );
 
@@ -83,9 +83,9 @@ void FlatXmlReaderTest::testShouldReturnTableRow() {
 void FlatXmlReaderTest::testShouldFailOnEmptyFilename() {
     DataSet * ds;
     try {
-        ds = XmlReader::readFromFile ( "" );
+        ds = FlatXmlReader::readFromFile ( "" );
         QFAIL ( "XmlReader should throw exception if filename is empty!" );
-    } catch ( XmlReaderException e ) {
+    } catch ( FlatXmlReaderException e ) {
         //nop
     }
 }

@@ -23,6 +23,7 @@
 #include "xmlreadertest.h"
 #include "xmlwritertest.h"
 #include "flatxmlwritertest.h"
+#include "flatxmlreadertest.h"
 
 int main ( int argc, char** argv ) {
     DataSetTest dst;
@@ -36,6 +37,9 @@ int main ( int argc, char** argv ) {
 
     XmlWriterTest xwt;
     QTest::qExec ( &xwt,argc,argv );
+
+    FlatXmlReaderTest fxrt;
+    QTest::qExec ( &fxrt,argc,argv );
 
     FlatXmlWriterTest fxwt;
     QTest::qExec ( &fxwt,argc,argv );

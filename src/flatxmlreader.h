@@ -26,23 +26,24 @@
 #include "dataset.h"
 #include "datatable.h"
 
-class XmlReaderException {};
+class FlatXmlReaderException {};
 
 /**
  * @author Paul-Christian Volkmer <paul-christian.volkmer@mni.fh-giessen.de>
  */
 class FlatXmlReader {
 public:
-    FlatXmlReader(QByteArray data);
+    FlatXmlReader ( QByteArray data );
     ~FlatXmlReader();
 
     DataSet * parse();
-    static DataSet * readFromFile(QString fileName);
+    static DataSet * readFromFile ( QString fileName );
 
 private:
     QDomDocument * _doc;
+    DataSet * _ds;
     QList<QString> tableNames;
-    QList<DataTable> * parseEntry(QDomElement entry);
+    DataTable * parseEntry ( QDomElement entry );
 };
 
 #endif

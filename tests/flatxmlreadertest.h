@@ -23,7 +23,7 @@
 
 #include <QtTest/QtTest>
 #include "../src/dataset.h"
-#include "../src/xmlreader.h"
+#include "../src/flatxmlreader.h"
 
 /**
  * @author Paul-Christian Volkmer <paul-christian.volkmer@mni.fh-giessen.de>
