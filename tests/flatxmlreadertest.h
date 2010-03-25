@@ -38,6 +38,7 @@ private slots:
     void testShouldReturnTableNames();
     void testShouldReturnTableColumnNames();
     void testShouldReturnTableRow();
+    void testShouldReturnCorrectColumnOrder();
     void testShouldFailOnEmptyFilename();
 };
 

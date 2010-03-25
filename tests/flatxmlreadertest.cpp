@@ -25,7 +25,7 @@ QString FlatXmlReaderTest::xmlDataString() {
            + QString ( " <Table1 A=\"Test1\" B=\"Test2\"/>\n" )
            + QString ( " <Table1 A=\"Test3\" B=\"Test4\"/>\n" )
            + QString ( " <Table2 A=\"Test5\" B=\"Test6\"/>\n" )
-           + QString ( " <Table2 A=\"Test7\" B=\"Test8\"/>\n" )
+           + QString ( " <Table2 B=\"Test8\" A=\"Test7\"/>\n" )
            + QString ( "</dataset>\n" );
 }
 
@@ -73,6 +73,23 @@ void FlatXmlReaderTest::testShouldReturnTableRow() {
     expected.append ( "Test6" );
 
     QList<QString> actual = ds->table ( "Table2" )->fetchRow ( 0 );
+
+    QCOMPARE ( actual, expected );
+
+    delete xmlReader;
+    delete ds;
+}
+
+void FlatXmlReaderTest::testShouldReturnCorrectColumnOrder() {
+    QString data = this->xmlDataString();
+    FlatXmlReader * xmlReader = new FlatXmlReader ( data.toUtf8() );
+    DataSet * ds = xmlReader->parse();
+
+    QList<QString> expected;
+    expected.append ( "Test7" );
+    expected.append ( "Test8" );
+
+    QList<QString> actual = ds->table ( "Table2" )->fetchRow ( 1 );
 
     QCOMPARE ( actual, expected );
 

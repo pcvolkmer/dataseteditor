@@ -59,9 +59,6 @@ DataSet * FlatXmlReader::parse() {
     return this->_ds;
 }
 
-/**
- * TODO Check for mixed row values
- */
 DataTable * FlatXmlReader::parseEntry ( QDomElement entry ) {
     QString tableName = entry.tagName();
     DataTable * dt = NULL;
