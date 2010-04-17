@@ -33,12 +33,15 @@ class XmlReaderTest : public QObject {
 
 private:
     QString xmlDataString();
+    QString emptyXmlDataString();
 
 private slots:
     void testShouldReturnTableNames();
     void testShouldReturnTableColumnNames();
     void testShouldReturnTableRow();
     void testShouldFailOnEmptyFilename();
+    void testShouldFailOnCorruptFile();
+    void testShouldReadCorrectButEmptyFile();
 };
 
 #endif

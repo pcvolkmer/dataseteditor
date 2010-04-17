@@ -22,7 +22,8 @@
 
 FlatXmlReader::FlatXmlReader ( QByteArray data ) {
     this->_doc = new QDomDocument();
-    this->_doc->setContent ( data );
+    if (! this->_doc->setContent(data))
+        throw FlatXmlReaderException();
 }
 
 FlatXmlReader::~FlatXmlReader() {

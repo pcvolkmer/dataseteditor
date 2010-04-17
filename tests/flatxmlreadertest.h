@@ -33,6 +33,7 @@ class FlatXmlReaderTest : public QObject {
 
 private:
     QString xmlDataString();
+    QString emptyXmlDataString();
 
 private slots:
     void testShouldReturnTableNames();
@@ -40,6 +41,8 @@ private slots:
     void testShouldReturnTableRow();
     void testShouldReturnCorrectColumnOrder();
     void testShouldFailOnEmptyFilename();
+    void testShouldFailOnCorruptFile();
+    void testShouldReadCorrectButEmptyFile();
 };
 
 #endif

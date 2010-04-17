@@ -29,6 +29,11 @@ QString FlatXmlReaderTest::xmlDataString() {
            + QString ( "</dataset>\n" );
 }
 
+QString FlatXmlReaderTest::emptyXmlDataString() {
+    return QString ( "<dataset>\n" )
+           + QString ( "</dataset>\n" );
+}
+
 void FlatXmlReaderTest::testShouldReturnTableNames() {
     QString data = this->xmlDataString();
     FlatXmlReader * xmlReader = new FlatXmlReader ( data.toUtf8() );
@@ -105,4 +110,26 @@ void FlatXmlReaderTest::testShouldFailOnEmptyFilename() {
     } catch ( FlatXmlReaderException e ) {
         //nop
     }
+}
+
+void FlatXmlReaderTest::testShouldFailOnCorruptFile() {
+    DataSet * ds;
+    try {
+        FlatXmlReader * xmlReader = new FlatXmlReader ( "fail" );
+        DataSet * ds = xmlReader->parse();
+        QFAIL ( "XmlReader should throw exception if file is corrupt!" );
+    } catch ( FlatXmlReaderException e ) {
+        //nop
+    }
+}
+
+void FlatXmlReaderTest::testShouldReadCorrectButEmptyFile() {
+    QString data = this->emptyXmlDataString();
+    FlatXmlReader * xmlReader = new FlatXmlReader ( data.toUtf8() );
+    DataSet * ds = xmlReader->parse();
+
+    int expected = 0;
+    int actual = ds->countTables();
+
+    QCOMPARE (actual, expected);
 }
