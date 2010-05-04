@@ -25,22 +25,19 @@
 #include <QtXml>
 #include "dataset.h"
 #include "datatable.h"
-
-class XmlReaderException {};
+#include "abstractxmlreader.h"
 
 /**
  * @author Paul-Christian Volkmer <paul-christian.volkmer@mni.fh-giessen.de>
  */
-class XmlReader {
+class XmlReader : public AbstractXmlReader {
 public:
     XmlReader ( QByteArray data );
-    ~XmlReader();
 
     DataSet * parse();
     static DataSet * readFromFile ( QString fileName );
 
 private:
-    QDomDocument * _doc;
     DataTable * parseTable ( QDomElement table );
 };
 

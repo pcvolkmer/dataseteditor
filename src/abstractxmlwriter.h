@@ -26,6 +26,8 @@
 #include "dataset.h"
 #include "datatable.h"
 
+class XmlWriterException {};
+
 /**
  * @author Paul-Christian Volkmer <paul-christian.volkmer@mni.fh-giessen.de>
  */

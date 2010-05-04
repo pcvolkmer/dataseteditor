@@ -107,7 +107,7 @@ void FlatXmlReaderTest::testShouldFailOnEmptyFilename() {
     try {
         ds = FlatXmlReader::readFromFile ( "" );
         QFAIL ( "XmlReader should throw exception if filename is empty!" );
-    } catch ( FlatXmlReaderException e ) {
+    } catch ( XmlReaderException e ) {
         //nop
     }
 }
@@ -118,7 +118,7 @@ void FlatXmlReaderTest::testShouldFailOnCorruptFile() {
         FlatXmlReader * xmlReader = new FlatXmlReader ( "fail" );
         DataSet * ds = xmlReader->parse();
         QFAIL ( "XmlReader should throw exception if file is corrupt!" );
-    } catch ( FlatXmlReaderException e ) {
+    } catch ( XmlReaderException e ) {
         //nop
     }
 }

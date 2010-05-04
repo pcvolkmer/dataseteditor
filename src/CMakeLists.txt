@@ -10,6 +10,7 @@ set(dataseteditor_SRCS
 set(dataseteditor_LIBSRCS
   dataset.cpp 
   datatable.cpp 
+  abstractxmlreader.cpp
   abstractxmlwriter.cpp
   flatxmlreader.cpp 
   flatxmlwriter.cpp

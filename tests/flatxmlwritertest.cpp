@@ -62,7 +62,7 @@ void FlatXmlWriterTest::testShouldFailOnEmptyFilename() {
     try {
         FlatXmlWriter::saveToFile ( "", ds );
         QFAIL ( "XmlWriter should throw exception if filename is empty!" );
-    } catch ( FlatXmlWriterException e ) {
+    } catch ( XmlWriterException e ) {
         //nop
     }
 }

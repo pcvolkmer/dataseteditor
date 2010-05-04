@@ -27,8 +27,6 @@
 #include "datatable.h"
 #include "abstractxmlwriter.h"
 
-class FlatXmlWriterException {};
-
 /**
  * @author Paul-Christian Volkmer <paul-christian.volkmer@mni.fh-giessen.de>
  */

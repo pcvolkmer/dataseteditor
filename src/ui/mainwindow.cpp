@@ -161,7 +161,7 @@ void MainWindow::on_actionImportFlatXML_triggered() {
         delete ds;
         ds = FlatXmlReader::readFromFile ( fileName );
         this->updateTreeWidget();
-    } catch ( FlatXmlReaderException e ) {
+    } catch ( XmlReaderException e ) {
         QMessageBox::warning ( 0,"File-Error","Unable to parse file!" );
         this->ds = new DataSet();
         return;

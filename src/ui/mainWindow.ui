@@ -124,8 +124,8 @@
     <addaction name="actionLoad"/>
     <addaction name="actionSave"/>
     <addaction name="separator"/>
-    <addaction name="actionExportFlatXML"/>
     <addaction name="actionImportFlatXML"/>
+    <addaction name="actionExportFlatXML"/>
     <addaction name="separator"/>
     <addaction name="actionQuit"/>
    </widget>
@@ -366,7 +366,7 @@
   <action name="actionImportFlatXML">
    <property name="icon">
     <iconset resource="../ressources/ressources.qrc">
-     <normaloff>:/images/images/22x22/document-save.png</normaloff>:/images/images/22x22/document-save.png</iconset>
+     <normaloff>:/images/images/22x22/document-open.png</normaloff>:/images/images/22x22/document-open.png</iconset>
    </property>
    <property name="text">
     <string>Import flat XML</string>

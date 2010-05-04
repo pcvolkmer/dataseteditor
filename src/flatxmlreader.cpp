@@ -20,18 +20,11 @@
 
 #include "flatxmlreader.h"
 
-FlatXmlReader::FlatXmlReader ( QByteArray data ) {
-    this->_doc = new QDomDocument();
-    if (! this->_doc->setContent(data))
-        throw FlatXmlReaderException();
-}
-
-FlatXmlReader::~FlatXmlReader() {
-    delete this->_doc;
+FlatXmlReader::FlatXmlReader ( QByteArray data ) : AbstractXmlReader ( data ) {
 }
 
 DataSet * FlatXmlReader::readFromFile ( QString fileName ) {
-    if ( fileName.isEmpty() ) throw FlatXmlReaderException();
+    if ( fileName.isEmpty() ) throw XmlReaderException();
 
     QFile file ( fileName );
     if ( file.open ( QIODevice::ReadOnly ) ) {
@@ -39,14 +32,14 @@ DataSet * FlatXmlReader::readFromFile ( QString fileName ) {
         file.close();
         return xmlReader.parse();
     }
-    throw FlatXmlReaderException();
+    throw XmlReaderException();
     return NULL;
 }
 
 DataSet * FlatXmlReader::parse() {
     QDomElement docElem = this->_doc->documentElement();
 
-    if ( docElem.tagName() != "dataset" ) throw FlatXmlReaderException();
+    if ( docElem.tagName() != "dataset" ) throw XmlReaderException();
     this->_ds = new DataSet();
     QDomNode node = docElem.firstChild();
     while ( !node.isNull() ) {

@@ -24,13 +24,13 @@ FlatXmlWriter::FlatXmlWriter ( DataSet * ds ) : AbstractXmlWriter ( ds ) {
 }
 
 void FlatXmlWriter::saveToFile ( QString fileName, DataSet * ds ) {
-    if ( fileName.isEmpty() ) throw FlatXmlWriterException();
+    if ( fileName.isEmpty() ) throw XmlWriterException();
 
     FlatXmlWriter xmlWriter ( ds );
 
     if ( AbstractXmlWriter::storeFile ( fileName, xmlWriter.xml() ) ) return;
 
-    throw FlatXmlWriterException();
+    throw XmlWriterException();
 }
 
 QDomDocument FlatXmlWriter::tableDocument ( DataTable * dt ) {

@@ -20,14 +20,7 @@
 
 #include "xmlreader.h"
 
-XmlReader::XmlReader(QByteArray data) {
-    this->_doc = new QDomDocument();
-    if (! this->_doc->setContent(data))
-        throw XmlReaderException();
-}
-
-XmlReader::~XmlReader() {
-    delete this->_doc;
+XmlReader::XmlReader(QByteArray data) : AbstractXmlReader(data) {
 }
 
 DataSet * XmlReader::readFromFile(QString fileName) {
@@ -47,14 +40,14 @@ DataSet * XmlReader::parse() {
     QDomElement docElem = this->_doc->documentElement();
 
     if (docElem.tagName() != "dataset") throw XmlReaderException();
-    DataSet * ds = new DataSet();
+    this->_ds = new DataSet();
     QDomNode node = docElem.firstChild();
     while (!node.isNull() && (node.toElement().tagName() == "table")) {
         QDomElement table = node.toElement();
-        ds->add(this->parseTable(table));
+        this->_ds->add(this->parseTable(table));
         node = node.nextSibling();
     }
-    return ds;
+    return this->_ds;
 }
 
 DataTable * XmlReader::parseTable(QDomElement table) {
