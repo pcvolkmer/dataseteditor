@@ -60,8 +60,11 @@ target_link_libraries(xmldataset
   ${QT_QTXML_LIBRARY}
 )
 
-install(TARGETS dataseteditor xmldataset
+INSTALL(TARGETS dataseteditor
   RUNTIME DESTINATION /opt/dataseteditor
+  #ARCHIVE DESTINATION /usr/lib
+)
+
+INSTALL(TARGETS xmldataset
   LIBRARY DESTINATION /usr/lib
-  ARCHIVE DESTINATION /usr/lib
 )

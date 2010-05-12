@@ -13,11 +13,5 @@ Building DataSetEditor
 **********************
 DataSetEditor is built using Qt (http://www.qtsoftware.com), version 4.5.3 as the minimum
 required version.
-You should be able to build DataSetEditor on many plattforms by using the following commands:
 
-   # This will create the Makefiles
-$> qmake
-   # This will build the software
-$> make
-
-Depending on the platform you use, the make command can be different.
+You should be able to build DataSetEditor on many plattforms by using cmake <http://www.cmake.org>

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=DataSetEditor
+GenericName=DataSetEditor
+Comment=Dataseteditor for xml dataset files
+Exec=/opt/dataseteditor/dataseteditor
+Terminal=false
+Categories=Development;
+X-SuSE-translate=false
