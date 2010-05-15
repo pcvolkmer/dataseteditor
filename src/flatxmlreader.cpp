@@ -65,7 +65,7 @@ DataTable * FlatXmlReader::parseEntry ( QDomElement entry ) {
     }
 
     QDomNamedNodeMap attributes = entry.attributes();
-    for ( int i=0; i<attributes.length(); i++ ) {
+    for ( unsigned int i=0; i<attributes.length(); i++ ) {
         QString columnName = attributes.item ( i ).nodeName();
         if ( ! dt->columnNames().contains ( columnName ) ) {
             dt->appendColumn ( columnName );
