@@ -42,6 +42,7 @@ private slots:
     void testShouldFailOnEmptyFilename();
     void testShouldFailOnCorruptFile();
     void testShouldReadCorrectButEmptyFile();
+    void testShouldHandleNullAndNoneTag();
 };
 
 #endif

@@ -46,6 +46,16 @@ QString XmlReaderTest::xmlDataString() {
            + QString ( "   <value>Test8</value>\n" )
            + QString ( "  </row>\n" )
            + QString ( " </table>\n" )
+           + QString ( " <table name=\"Test3\">\n" )
+           + QString ( "  <column>X</column>\n" )
+           + QString ( "  <column>Y</column>\n" )
+           + QString ( "  <column>Z</column>\n" )
+           + QString ( "  <row>\n" )
+           + QString ( "   <null/>\n" )
+           + QString ( "   <value>Test9</value>\n" )
+           + QString ( "   <none/>\n" )
+           + QString ( "  </row>\n" )
+           + QString ( " </table>\n" )
            + QString ( "</dataset>\n" );
 }
 
@@ -62,6 +72,7 @@ void XmlReaderTest::testShouldReturnTableNames() {
     QList<QString> expected;
     expected.append ( "Test1" );
     expected.append ( "Test2" );
+    expected.append ( "Test3" );
 
     QList<QString> actual = ds->tableNames();
 
@@ -135,4 +146,22 @@ void XmlReaderTest::testShouldReadCorrectButEmptyFile() {
     int actual = ds->countTables();
 
     QCOMPARE (actual, expected);
+}
+
+void XmlReaderTest::testShouldHandleNullAndNoneTag() {
+    QString data = this->xmlDataString();
+    XmlReader * xmlReader = new XmlReader ( data.toUtf8() );
+    DataSet * ds = xmlReader->parse();
+
+    QList<QString> expected;
+    expected.append ( "" );
+    expected.append ( "Test9" );
+    expected.append ( "" );
+
+    QList<QString> actual = ds->table ( "Test3" )->fetchRow ( 0 );
+
+    QCOMPARE ( actual, expected );
+
+    delete xmlReader;
+    delete ds;
 }

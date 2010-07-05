@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2009  Paul-Christian Volkmer
+ *   Copyright (C) 2010  Paul-Christian Volkmer
  *   paul-christian.volkmer@mni.fh-giessen.de
  *
  *   This file is part of DataSetEditor.
@@ -64,6 +64,12 @@ DataTable * XmlReader::parseTable(QDomElement table) {
             while (!value.isNull()) {
                 if (value.toElement().tagName() == "value") {
                     rowValues.append(value.toElement().text());
+                }
+                else if (value.toElement().tagName() == "null") {
+                    rowValues.append("");
+                }
+                else if (value.toElement().tagName() == "none") {
+                    rowValues.append("");
                 }
                 value = value.nextSibling();
             }
