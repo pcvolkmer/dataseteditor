@@ -25,6 +25,8 @@ MainWindow::MainWindow ( QWidget* parent, Qt::WFlags fl )
     setupUi ( this );
     this->_emptyModel = new QStandardItemModel();
     this->ds = new DataSet();
+    this->_settings = new QSettings("DataSetEditor","DataSetEditor");
+    this->_actualFileName = new QString();
 }
 
 MainWindow::~MainWindow() {
@@ -93,6 +95,7 @@ void MainWindow::on_tableNameButton_clicked() {
     if ( ! this->ds->isTable ( this->_activeTableName ) ) return;
     QString newTableName = this->tableNameEdit->text();
     this->ds->table ( this->_activeTableName )->rename ( newTableName );
+    this->_datasetChanged = true;
     this->_activeTableName.clear();
     this->tableNameEdit->clear();
     this->setTableSelected ( false );
@@ -114,6 +117,10 @@ void MainWindow::on_actionLoad_triggered() {
         delete ds;
         ds = XmlReader::readFromFile ( fileName );
         this->updateTreeWidget();
+        this->_settings->setValue("lastLoadedFile",fileName);
+        this->_actualFileName->clear();
+        this->_actualFileName->insert(0,fileName);
+        this->_datasetChanged = false;
     } catch ( XmlReaderException e ) {
         QMessageBox::warning ( 0,"File-Error","Unable to parse file!" );
         this->ds = new DataSet();
@@ -122,11 +129,28 @@ void MainWindow::on_actionLoad_triggered() {
 }
 
 void MainWindow::on_actionSave_triggered() {
+    QString fileName;
+    fileName.append(this->_actualFileName);
+    if (this->_actualFileName->isEmpty()) {
+        fileName = QFileDialog::getSaveFileName ( this,
+                   tr ( "Save Dataset" ),
+                   "./",
+                   tr ( "XML Dataset (*.xml)" ) );
+    }
+    if ( fileName.isEmpty() ) return;
+    try {
+        XmlWriter::saveToFile ( fileName, this->ds );
+    } catch ( XmlWriterException e ) {
+        QMessageBox::warning ( 0,"File-Error","Unable to write file!" );
+        return;
+    }
+}
+
+void MainWindow::on_actionSaveAs_triggered() {
     QString fileName = QFileDialog::getSaveFileName ( this,
                        tr ( "Save Dataset" ),
                        "./",
                        tr ( "XML Dataset (*.xml)" ) );
-
     if ( fileName.isEmpty() ) return;
     try {
         XmlWriter::saveToFile ( fileName, this->ds );
@@ -173,6 +197,7 @@ void MainWindow::on_actionInsertTable_triggered() {
     if ( ! tableName.isEmpty() ) {
         this->ds->add ( new DataTable ( tableName ) );
         this->updateTreeWidget();
+        this->_datasetChanged = true;
     }
 }
 
@@ -184,6 +209,7 @@ void MainWindow::on_actionRemoveTable_triggered() {
     this->updateTreeWidget();
     this->tableNameEdit->clear();
     this->setTableSelected ( false );
+    this->_datasetChanged = true;
 }
 
 void MainWindow::on_actionTableSelect_triggered ( bool active ) {
@@ -199,6 +225,7 @@ void MainWindow::on_actionDeleteColumn_triggered() {
     int column = this->tableView->currentIndex().column();
     this->ds->table ( this->_activeTableName )->deleteColumn ( column );
     this->updateTableToolBar();
+    this->_datasetChanged = true;
 }
 
 void MainWindow::on_actionEditColumn_triggered() {
@@ -207,6 +234,7 @@ void MainWindow::on_actionEditColumn_triggered() {
     if ( column >= 0 ) {
         QString columnName = ElementNameDialog::getRenamedElementName();
         this->ds->table ( this->_activeTableName )->renameColumn ( columnName, column );
+        this->_datasetChanged = true;
     }
 }
 
@@ -216,10 +244,12 @@ void MainWindow::on_actionInsertColumn_triggered() {
     int column = this->tableView->currentIndex().column();
     if ( column == -1 ) {
         this->ds->table ( this->_activeTableName )->appendColumn ( columnName );
+        this->_datasetChanged = true;
         this->updateTableToolBar();
         return;
     }
     this->ds->table ( this->_activeTableName )->insertColumn ( columnName,column );
+    this->_datasetChanged = true;
     this->updateTableToolBar();
 }
 
@@ -227,6 +257,7 @@ void MainWindow::on_actionDeleteRow_triggered() {
     if ( ! this->ds->isTable ( this->_activeTableName ) ) return;
     int row = this->tableView->currentIndex().row();
     this->ds->table ( this->_activeTableName )->deleteRow ( row );
+    this->_datasetChanged = true;
     this->updateTableToolBar();
 }
 
@@ -236,10 +267,12 @@ void MainWindow::on_actionInsertRow_triggered() {
     QList<QString> values;
     if ( row == -1 ) {
         this->ds->table ( this->_activeTableName )->appendRow ( values );
+        this->_datasetChanged = true;
         this->updateTableToolBar();
         return;
     }
     this->ds->table ( this->_activeTableName )->insertRow ( values,row );
+    this->_datasetChanged = true;
     this->updateTableToolBar();
 }
 

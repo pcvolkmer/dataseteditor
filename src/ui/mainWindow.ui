@@ -166,6 +166,7 @@
    </attribute>
    <addaction name="actionLoad"/>
    <addaction name="actionSave"/>
+   <addaction name="actionSaveAs"/>
    <addaction name="separator"/>
    <addaction name="actionTableSelect"/>
    <addaction name="actionInsertTable"/>
@@ -373,6 +374,18 @@
    </property>
    <property name="toolTip">
     <string>Import flat XML</string>
+   </property>
+  </action>
+  <action name="actionSaveAs">
+   <property name="icon">
+    <iconset resource="../ressources/ressources.qrc">
+     <normaloff>:/images/images/22x22/document-save-as.png</normaloff>:/images/images/22x22/document-save-as.png</iconset>
+   </property>
+   <property name="text">
+    <string>SaveAs</string>
+   </property>
+   <property name="toolTip">
+    <string>SaveAs</string>
    </property>
   </action>
  </widget>

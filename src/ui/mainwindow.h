@@ -46,6 +46,7 @@ protected slots:
     void on_tableNameButton_clicked();
     void on_actionLoad_triggered();
     void on_actionSave_triggered();
+    void on_actionSaveAs_triggered();
     void on_actionExportFlatXML_triggered();
     void on_actionImportFlatXML_triggered();
     void on_actionInsertTable_triggered();
@@ -66,6 +67,9 @@ private:
     void updateTreeWidget();
     void updateTableToolBar();
     void setTableSelected ( bool selected );
+    QSettings * _settings;
+    QString * _actualFileName;
+    bool _datasetChanged;
 };
 
 #endif
