@@ -21,6 +21,7 @@
 #include "xmlreader.h"
 
 XmlReader::XmlReader(QByteArray data) : AbstractXmlReader(data) {
+  if (!FileValidator::validateXmlDataset (data)) throw XmlReaderException();
 }
 
 DataSet * XmlReader::readFromFile(QString fileName) {

@@ -18,14 +18,17 @@
  *   along with DataSetEditor.  If not, see <http://www.gnu.org/licenses/>.
  ***************************************************************************/
 
+#include <QtCore>
 #include "datasettest.h"
 #include "datatabletest.h"
 #include "xmlreadertest.h"
 #include "xmlwritertest.h"
 #include "flatxmlwritertest.h"
 #include "flatxmlreadertest.h"
+#include "filevalidatortest.h"
 
 int main ( int argc, char** argv ) {
+    QApplication app(argc, argv);
     DataSetTest dst;
     QTest::qExec ( &dst,argc,argv );
 
@@ -43,4 +46,7 @@ int main ( int argc, char** argv ) {
 
     FlatXmlWriterTest fxwt;
     QTest::qExec ( &fxwt,argc,argv );
+    
+    FileValidatorTest fvt;
+    QTest::qExec ( &fvt,argc,argv );
 }

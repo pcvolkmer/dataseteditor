@@ -13,6 +13,7 @@ set(test_SRCS
  flatxmlwritertest.cpp 
  xmlreadertest.cpp 
  xmlwritertest.cpp
+ filevalidatortest.cpp
  main.cpp
 )
 
@@ -23,6 +24,7 @@ set(test_MOC_SRCS
  xmlwritertest.h
  flatxmlreadertest.h
  flatxmlwritertest.h
+ filevalidatortest.h
 )
 
 qt4_wrap_cpp(test_SRCS ${test_MOC_SRCS})

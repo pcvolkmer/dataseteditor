@@ -26,6 +26,7 @@
 #include "dataset.h"
 #include "datatable.h"
 #include "abstractxmlreader.h"
+#include "filevalidator.h"
 
 /**
  * @author Paul-Christian Volkmer <paul-christian.volkmer@mni.fh-giessen.de>

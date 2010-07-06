@@ -52,7 +52,7 @@
          <string>dataset</string>
         </property>
         <property name="icon">
-         <iconset resource="../ressources/ressources.qrc">
+         <iconset resource="../resources/resources.qrc">
           <normaloff>:/images/images/16x16/application-xml.png</normaloff>:/images/images/16x16/application-xml.png</iconset>
         </property>
        </item>
@@ -212,7 +212,7 @@
   </widget>
   <action name="actionLoad">
    <property name="icon">
-    <iconset resource="../ressources/ressources.qrc">
+    <iconset resource="../resources/resources.qrc">
      <normaloff>:/images/images/22x22/document-open.png</normaloff>:/images/images/22x22/document-open.png</iconset>
    </property>
    <property name="text">
@@ -221,7 +221,7 @@
   </action>
   <action name="actionSave">
    <property name="icon">
-    <iconset resource="../ressources/ressources.qrc">
+    <iconset resource="../resources/resources.qrc">
      <normaloff>:/images/images/22x22/document-save.png</normaloff>:/images/images/22x22/document-save.png</iconset>
    </property>
    <property name="text">
@@ -236,7 +236,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../ressources/ressources.qrc">
+    <iconset resource="../resources/resources.qrc">
      <normaloff>:/images/images/22x22/insert-table.png</normaloff>:/images/images/22x22/insert-table.png</iconset>
    </property>
    <property name="text">
@@ -254,7 +254,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../ressources/ressources.qrc">
+    <iconset resource="../resources/resources.qrc">
      <normaloff>:/images/images/22x22/view-choose.png</normaloff>:/images/images/22x22/view-choose.png</iconset>
    </property>
    <property name="text">
@@ -274,7 +274,7 @@
   </action>
   <action name="actionInsertColumn">
    <property name="icon">
-    <iconset resource="../ressources/ressources.qrc">
+    <iconset resource="../resources/resources.qrc">
      <normaloff>:/images/images/22x22/lc_insertcolumns.png</normaloff>:/images/images/22x22/lc_insertcolumns.png</iconset>
    </property>
    <property name="text">
@@ -286,7 +286,7 @@
   </action>
   <action name="actionInsertRow">
    <property name="icon">
-    <iconset resource="../ressources/ressources.qrc">
+    <iconset resource="../resources/resources.qrc">
      <normaloff>:/images/images/22x22/lc_insertrows.png</normaloff>:/images/images/22x22/lc_insertrows.png</iconset>
    </property>
    <property name="text">
@@ -298,7 +298,7 @@
   </action>
   <action name="actionDeleteColumn">
    <property name="icon">
-    <iconset resource="../ressources/ressources.qrc">
+    <iconset resource="../resources/resources.qrc">
      <normaloff>:/images/images/22x22/lc_deletecolumns.png</normaloff>:/images/images/22x22/lc_deletecolumns.png</iconset>
    </property>
    <property name="text">
@@ -310,7 +310,7 @@
   </action>
   <action name="actionDeleteRow">
    <property name="icon">
-    <iconset resource="../ressources/ressources.qrc">
+    <iconset resource="../resources/resources.qrc">
      <normaloff>:/images/images/22x22/lc_deleterows.png</normaloff>:/images/images/22x22/lc_deleterows.png</iconset>
    </property>
    <property name="text">
@@ -325,7 +325,7 @@
     <bool>false</bool>
    </property>
    <property name="icon">
-    <iconset resource="../ressources/ressources.qrc">
+    <iconset resource="../resources/resources.qrc">
      <normaloff>:/images/images/22x22/remove-table.png</normaloff>:/images/images/22x22/remove-table.png</iconset>
    </property>
    <property name="text">
@@ -345,7 +345,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../ressources/ressources.qrc">
+    <iconset resource="../resources/resources.qrc">
      <normaloff>:/images/images/22x22/lc_editcolumns.png</normaloff>:/images/images/22x22/lc_editcolumns.png</iconset>
    </property>
    <property name="text">
@@ -357,7 +357,7 @@
   </action>
   <action name="actionExportFlatXML">
    <property name="icon">
-    <iconset resource="../ressources/ressources.qrc">
+    <iconset resource="../resources/resources.qrc">
      <normaloff>:/images/images/22x22/document-save.png</normaloff>:/images/images/22x22/document-save.png</iconset>
    </property>
    <property name="text">
@@ -366,7 +366,7 @@
   </action>
   <action name="actionImportFlatXML">
    <property name="icon">
-    <iconset resource="../ressources/ressources.qrc">
+    <iconset resource="../resources/resources.qrc">
      <normaloff>:/images/images/22x22/document-open.png</normaloff>:/images/images/22x22/document-open.png</iconset>
    </property>
    <property name="text">
@@ -378,7 +378,7 @@
   </action>
   <action name="actionSaveAs">
    <property name="icon">
-    <iconset resource="../ressources/ressources.qrc">
+    <iconset resource="../resources/resources.qrc">
      <normaloff>:/images/images/22x22/document-save-as.png</normaloff>:/images/images/22x22/document-save-as.png</iconset>
    </property>
    <property name="text">
@@ -390,7 +390,7 @@
   </action>
  </widget>
  <resources>
-  <include location="../ressources/ressources.qrc"/>
+  <include location="../resources/resources.qrc"/>
  </resources>
  <connections/>
 </ui>

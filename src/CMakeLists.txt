@@ -16,6 +16,7 @@ set(dataseteditor_LIBSRCS
   flatxmlwriter.cpp
   xmlreader.cpp 
   xmlwriter.cpp
+  filevalidator.cpp
 )
 
 set(dataseteditor_MOC_SRCS
@@ -31,12 +32,17 @@ set(dataseteditor_UIS
 )
 
 SET(dataseteditor_RCCS 
-  ressources/ressources.qrc
+  resources/resources.qrc
+)
+
+SET(schema_RCCS
+  resources/schema.qrc
 )
 
 
 qt4_wrap_ui(dataseteditor_UIS_H ${dataseteditor_UIS})
 qt4_add_resources(dataseteditor_RCC_SRCS ${dataseteditor_RCCS})
+qt4_add_resources(schema_RCC_SRCS ${schema_RCCS})
 qt4_wrap_cpp(dataseteditor_SRCS ${dataseteditor_MOC_SRCS})
 include_directories(${CMAKE_CURRENT_BINARY_DIR})
 
@@ -48,6 +54,7 @@ add_executable(dataseteditor
 
 add_library(xmldataset SHARED
   ${dataseteditor_LIBSRCS}
+  ${schema_RCC_SRCS}
 )
 
 target_link_libraries(dataseteditor 
@@ -58,6 +65,7 @@ target_link_libraries(dataseteditor
 
 target_link_libraries(xmldataset
   ${QT_QTXML_LIBRARY}
+  ${QT_QTXMLPATTERNS_LIBRARY}
 )
 
 INSTALL(TARGETS dataseteditor

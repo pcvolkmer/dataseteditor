@@ -37,6 +37,12 @@ public:
         INSERT_BEFORE_ACTUAL,
         INSERT_AFTER_ACTUAL
     };
+    
+    enum ValueType {
+      TYPE_VALUE,
+      TYPE_NULL,
+      TYPE_NONE
+    };
 
     QString name();
     void rename(QString name);
