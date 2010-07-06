@@ -28,6 +28,6 @@ bool FileValidator::validateXmlDataset(QByteArray data) {
   if (! schema.isValid()) return false;
   
   QXmlSchemaValidator validator(schema);
-  
+  validator.setMessageHandler(new FileValidatorMessageHandler());
   return validator.validate(data);
 }

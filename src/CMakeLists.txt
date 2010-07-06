@@ -17,6 +17,7 @@ set(dataseteditor_LIBSRCS
   xmlreader.cpp 
   xmlwriter.cpp
   filevalidator.cpp
+  filevalidatormessagehandler.cpp
 )
 
 set(dataseteditor_MOC_SRCS

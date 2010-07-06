@@ -24,6 +24,7 @@
 #include <QtCore>
 #include <QtXml>
 #include <QtXmlPatterns>
+#include "filevalidatormessagehandler.h"
 
 /**
  * @author Paul-Christian Volkmer <pcvolkmer@users.sourceforge.net>
