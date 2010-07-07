@@ -32,6 +32,7 @@
 #include "flatxmlreader.h"
 #include "dataset.h"
 #include "datatable.h"
+#include "xmlsyntaxhighlighter.h"
 
 class MainWindow : public QMainWindow, private Ui::MainWindow {
     Q_OBJECT
@@ -59,17 +60,20 @@ protected slots:
     void on_actionInsertRow_triggered();
     void on_actionAbout_triggered();
     void on_actionQuit_triggered();
+    void on_tabWidget_currentChanged(int index);
 
 private:
     DataSet * ds;
     QString _activeTableName;
     QAbstractItemModel * _emptyModel;
+    bool _datasetChanged;
+    XmlSyntaxHighlighter * _highlighter;
+
     void updateTreeWidget();
     void updateTableToolBar();
     void setTableSelected ( bool selected );
     QSettings * _settings;
     QString * _actualFileName;
-    bool _datasetChanged;
 };
 
 #endif

@@ -4,6 +4,7 @@ set(dataseteditor_SRCS
   ui/elementnamedialog.cpp
   ui/infodialog.cpp
   ui/mainwindow.cpp
+  ui/xmlsyntaxhighlighter.cpp
   main.cpp
 )
 
@@ -24,6 +25,7 @@ set(dataseteditor_MOC_SRCS
   ui/elementnamedialog.h
   ui/infodialog.h
   ui/mainwindow.h
+  ui/xmlsyntaxhighlighter.h
 )
 
 set(dataseteditor_UIS 

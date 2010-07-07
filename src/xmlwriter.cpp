@@ -27,10 +27,14 @@ void XmlWriter::saveToFile ( QString fileName, DataSet * ds ) {
     if ( fileName.isEmpty() ) throw XmlWriterException();
 
     XmlWriter xmlWriter ( ds );
-
     if ( AbstractXmlWriter::storeFile ( fileName, xmlWriter.xml() ) ) return;
 
     throw XmlWriterException();
+}
+
+QString XmlWriter::toString( DataSet * ds ) {
+    XmlWriter xmlWriter ( ds );
+    return xmlWriter.xml();
 }
 
 QDomDocument XmlWriter::tableDocument ( DataTable * dt ) {

@@ -32,7 +32,6 @@ AbstractXmlWriter::~AbstractXmlWriter() {
 bool AbstractXmlWriter::storeFile ( QString fileName, QByteArray content ) {
     QFile file ( fileName );
     if ( file.open ( QIODevice::WriteOnly ) && !content.isEmpty() ) {
-        file.write ( "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" );
         file.write ( content );
         file.close();
         return true;
@@ -48,5 +47,5 @@ QByteArray AbstractXmlWriter::xml() {
     }
 
     this->_doc->appendChild ( dataset );
-    return this->_doc->toByteArray();
+    return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" + this->_doc->toByteArray();
 }

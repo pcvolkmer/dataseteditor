@@ -41,7 +41,8 @@ void XmlWriterTest::testShouldCreateXMLString() {
     row.append ( "Test4" );
     dt->appendRow ( row );
 
-    QString expected = QString ( "<dataset>\n" )
+    QString expected = QString ( "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" )
+                       +QString ( "<dataset>\n" )
                        + QString ( " <table name=\"Test1\">\n" )
                        + QString ( "  <column>A</column>\n" )
                        + QString ( "  <column>B</column>\n" )

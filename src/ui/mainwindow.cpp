@@ -27,6 +27,7 @@ MainWindow::MainWindow ( QWidget* parent, Qt::WFlags fl )
     this->ds = new DataSet();
     this->_settings = new QSettings("DataSetEditor","DataSetEditor");
     this->_actualFileName = new QString();
+    this->_highlighter = new XmlSyntaxHighlighter(this->plainXmlEdit->document());
 }
 
 MainWindow::~MainWindow() {
@@ -126,6 +127,7 @@ void MainWindow::on_actionLoad_triggered() {
         this->ds = new DataSet();
         return;
     }
+    this->plainXmlEdit->setText( XmlWriter::toString(this->ds) );
 }
 
 void MainWindow::on_actionSave_triggered() {
@@ -190,6 +192,7 @@ void MainWindow::on_actionImportFlatXML_triggered() {
         this->ds = new DataSet();
         return;
     }
+    this->plainXmlEdit->setText( XmlWriter::toString(this->ds) );
 }
 
 void MainWindow::on_actionInsertTable_triggered() {
@@ -283,4 +286,8 @@ void MainWindow::on_actionAbout_triggered() {
 
 void MainWindow::on_actionQuit_triggered() {
     this->close();
+}
+
+void MainWindow::on_tabWidget_currentChanged(int index) {
+    this->plainXmlEdit->setText( XmlWriter::toString(this->ds) );
 }

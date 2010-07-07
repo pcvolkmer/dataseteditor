@@ -34,6 +34,7 @@ class XmlWriter : public AbstractXmlWriter {
 public:
     XmlWriter ( DataSet * ds );
     static void saveToFile ( QString fileName, DataSet * ds );
+    static QString toString( DataSet * ds );
 
 private:
     QDomDocument tableDocument ( DataTable * dt );
