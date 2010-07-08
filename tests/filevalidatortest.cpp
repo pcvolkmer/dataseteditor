@@ -64,7 +64,7 @@ QString FileValidatorTest::xmlWithEmptyTablename() {
            + QString ( "   <value>Test2</value>\n" )
            + QString ( "  </row>\n" )
            + QString ( "  <row>\n" )
-           + QString ( "   <null/>\n" )
+           + QString ( "   <value>Test3</value>\n" )
            + QString ( "   <value>Test4</value>\n" )
            + QString ( "  </row>\n" )
            + QString ( " </table>\n" )
@@ -82,6 +82,6 @@ void FileValidatorTest::testNotVaildateFileWithMissingTablename() {
 }
 
 void FileValidatorTest::testNotVaildateFileWithEmptyTablename() {
-    bool actual = FileValidator::validateXmlDataset(xmlWithMissingTablename().toUtf8());
+    bool actual = FileValidator::validateXmlDataset(xmlWithEmptyTablename().toUtf8());
     QVERIFY ( actual == false );
 }
