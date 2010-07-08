@@ -29,7 +29,6 @@ void XmlSyntaxHighlighter::highlightBlock(const QString & text) {
     this->highlight(text, "\\?>", Qt::darkYellow);
     this->highlight(text, "\\b[a-zA-Z]+=", Qt::darkGreen);
     this->highlight(text, "\"[^\"]+\"", Qt::darkRed);
-    this->highlight(text, "<null/>", Qt::red);
 }
 
 void XmlSyntaxHighlighter::highlight(QString text, QString expression, QBrush color, int weight ) {

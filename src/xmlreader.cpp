@@ -21,7 +21,7 @@
 #include "xmlreader.h"
 
 XmlReader::XmlReader(QByteArray data) : AbstractXmlReader(data) {
-  if (!FileValidator::validateXmlDataset (data)) throw XmlReaderException();
+    if (!FileValidator::validateXmlDataset (data)) throw XmlReaderException();
 }
 
 DataSet * XmlReader::readFromFile(QString fileName) {
@@ -35,6 +35,11 @@ DataSet * XmlReader::readFromFile(QString fileName) {
     }
     throw XmlReaderException();
     return NULL;
+}
+
+DataSet * XmlReader::fromString(QString data) {
+    XmlReader xmlReader(data.toUtf8());
+    return xmlReader.parse();
 }
 
 DataSet * XmlReader::parse() {

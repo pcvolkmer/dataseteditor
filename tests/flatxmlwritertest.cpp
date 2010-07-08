@@ -43,8 +43,8 @@ void FlatXmlWriterTest::testShouldCreateXMLString() {
 
     QString expected = QString ( "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" )
                        + QString ( "<dataset>\n" )
-                       + QString ( " <Test1 A=\"Test1\" B=\"Test2\"/>\n" )
-                       + QString ( " <Test1 A=\"Test3\" B=\"Test4\"/>\n" )
+                       + QString ( "    <Test1 A=\"Test1\" B=\"Test2\"/>\n" )
+                       + QString ( "    <Test1 A=\"Test3\" B=\"Test4\"/>\n" )
                        + QString ( "</dataset>\n" );
 
     FlatXmlWriter * xmlWriter = new FlatXmlWriter ( ds );

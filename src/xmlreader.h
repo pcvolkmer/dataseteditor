@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2009  Paul-Christian Volkmer
+ *   Copyright (C) 2010  Paul-Christian Volkmer
  *   paul-christian.volkmer@mni.fh-giessen.de
  *
  *   This file is part of DataSetEditor.
@@ -37,6 +37,7 @@ public:
 
     DataSet * parse();
     static DataSet * readFromFile ( QString fileName );
+    static DataSet * fromString( QString data );
 
 private:
     DataTable * parseTable ( QDomElement table );

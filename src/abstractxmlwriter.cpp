@@ -47,5 +47,5 @@ QByteArray AbstractXmlWriter::xml() {
     }
 
     this->_doc->appendChild ( dataset );
-    return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" + this->_doc->toByteArray();
+    return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" + this->_doc->toByteArray(documentIntend);
 }
