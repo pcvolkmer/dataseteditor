@@ -52,6 +52,21 @@ void MainWindow::updateTreeWidget() {
 }
 
 void MainWindow::updateTableToolBar() {
+    switch (this->tabWidget->currentIndex()) {
+    case 0:
+        this->setTableSelected(true);
+        this->actionInsertTable->setEnabled(true);
+        this->actionTableSelect->setEnabled(true);
+        this->actionExportFlatXML->setEnabled(true);
+        break;
+    case 1:
+        this->setTableSelected(false);
+        this->actionInsertTable->setEnabled(false);
+        this->actionTableSelect->setEnabled(false);
+        this->actionExportFlatXML->setEnabled(false);
+        break;
+    }
+
     if ( this->ds->isTable ( this->_activeTableName ) ) {
         if (
             ( this->tableView->currentIndex().column() == -1 )
@@ -131,6 +146,9 @@ void MainWindow::on_actionLoad_triggered() {
 }
 
 void MainWindow::on_actionSave_triggered() {
+    int tabIndex = this->tabWidget->currentIndex();
+    this->tabWidget->setCurrentIndex(0);
+    this->tabWidget->setCurrentIndex(tabIndex);
     QString fileName;
     fileName.append(this->_actualFileName);
     if (this->_actualFileName->isEmpty()) {
@@ -149,6 +167,9 @@ void MainWindow::on_actionSave_triggered() {
 }
 
 void MainWindow::on_actionSaveAs_triggered() {
+    int tabIndex = this->tabWidget->currentIndex();
+    this->tabWidget->setCurrentIndex(0);
+    this->tabWidget->setCurrentIndex(tabIndex);
     QString fileName = QFileDialog::getSaveFileName ( this,
                        tr ( "Save Dataset" ),
                        "./",
@@ -289,5 +310,25 @@ void MainWindow::on_actionQuit_triggered() {
 }
 
 void MainWindow::on_tabWidget_currentChanged(int index) {
-    this->plainXmlEdit->setText( XmlWriter::toString(this->ds) );
+    DataSet * oldDs = ds;
+    this->updateTableToolBar();
+    this->setTableSelected(false);
+
+    switch (index) {
+    case 0:
+        try {
+            this->tableView->clearSpans();
+            this->ds = XmlReader::fromString(this->plainXmlEdit->toPlainText());
+            this->updateTreeWidget();
+        } catch ( XmlReaderException e ) {
+            tabWidget->setCurrentIndex(1);
+            QMessageBox::warning ( 0,"Parser-Error","Unable to parse xml!" );
+            this->ds = oldDs;
+            return;
+        }
+        break;
+    case 1:
+        this->plainXmlEdit->setText( XmlWriter::toString(this->ds) );
+        break;
+    }
 }
