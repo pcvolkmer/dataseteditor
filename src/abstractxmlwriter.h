@@ -44,6 +44,9 @@ protected:
 
     virtual QDomDocument tableDocument ( DataTable * dt ) = 0;
     static bool storeFile ( QString fileName, QByteArray content );
+
+private:
+    static const int documentIntend = 4;
 };
 
 #endif
