@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2009  Paul-Christian Volkmer
+ *   Copyright (C) 2010  Paul-Christian Volkmer
  *   paul-christian.volkmer@mni.fh-giessen.de
  *
  *   This file is part of DataSetEditor.
@@ -37,11 +37,11 @@ public:
         INSERT_BEFORE_ACTUAL,
         INSERT_AFTER_ACTUAL
     };
-    
+
     enum ValueType {
-      TYPE_VALUE,
-      TYPE_NULL,
-      TYPE_NONE
+        TYPE_VALUE,
+        TYPE_NULL,
+        TYPE_NONE
     };
 
     QString name();

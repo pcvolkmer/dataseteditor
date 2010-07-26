@@ -40,6 +40,8 @@ class MainWindow : public QMainWindow, private Ui::MainWindow {
 public:
     MainWindow ( QWidget* parent = 0, Qt::WFlags fl = 0 );
     ~MainWindow();
+    
+    void openFile(QString fileName);
 
 protected slots:
     void on_treeWidget_itemClicked ( QTreeWidgetItem * item, int column );
@@ -63,17 +65,23 @@ protected slots:
     void on_tabWidget_currentChanged(int index);
 
 private:
+    enum WindowState {
+        GUI_MODE,
+        TEXTUAL_MODE
+    };
+
     DataSet * ds;
     QString _activeTableName;
     QAbstractItemModel * _emptyModel;
     bool _datasetChanged;
     XmlSyntaxHighlighter * _highlighter;
+    QSettings * _settings;
+    QString * _actualFileName;
 
     void updateTreeWidget();
     void updateTableToolBar();
     void setTableSelected ( bool selected );
-    QSettings * _settings;
-    QString * _actualFileName;
+    void setWindowState(WindowState state);
 };
 
 #endif

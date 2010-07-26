@@ -35,6 +35,25 @@ MainWindow::~MainWindow() {
     delete this->ds;
 }
 
+void MainWindow::openFile(QString fileName) {
+    if ( fileName.isEmpty() ) return;
+    this->tableView->clearSpans();
+    try {
+        delete ds;
+        ds = XmlReader::readFromFile ( fileName );
+        this->updateTreeWidget();
+        this->_settings->setValue("lastLoadedFile",fileName);
+        this->_actualFileName->clear();
+        this->_actualFileName->insert(0,fileName);
+        this->_datasetChanged = false;
+    } catch ( XmlReaderException e ) {
+        QMessageBox::warning ( 0,"File-Error","Unable to parse file!" );
+        this->ds = new DataSet();
+        return;
+    }
+    this->plainXmlEdit->setText( XmlWriter::toString(this->ds) );
+}
+
 void MainWindow::updateTreeWidget() {
     this->treeWidget->clear();
     QList<QString> names = ds->tableNames();
@@ -52,21 +71,6 @@ void MainWindow::updateTreeWidget() {
 }
 
 void MainWindow::updateTableToolBar() {
-    switch (this->tabWidget->currentIndex()) {
-    case 0:
-        this->setTableSelected(true);
-        this->actionInsertTable->setEnabled(true);
-        this->actionTableSelect->setEnabled(true);
-        this->actionExportFlatXML->setEnabled(true);
-        break;
-    case 1:
-        this->setTableSelected(false);
-        this->actionInsertTable->setEnabled(false);
-        this->actionTableSelect->setEnabled(false);
-        this->actionExportFlatXML->setEnabled(false);
-        break;
-    }
-
     if ( this->ds->isTable ( this->_activeTableName ) ) {
         if (
             ( this->tableView->currentIndex().column() == -1 )
@@ -91,6 +95,26 @@ void MainWindow::setTableSelected ( bool selected ) {
     this->tableNameEdit->setEnabled ( selected );
     if ( !selected ) this->tableView->setModel ( this->_emptyModel );
 }
+
+void MainWindow::setWindowState(MainWindow::WindowState state) {
+    switch (state) {
+    case MainWindow::GUI_MODE:
+        this->setTableSelected(true);
+        this->actionInsertTable->setEnabled(true);
+        this->actionTableSelect->setEnabled(true);
+        this->actionExportFlatXML->setEnabled(true);
+        break;
+    case MainWindow::TEXTUAL_MODE:
+        this->setTableSelected(false);
+        this->actionInsertTable->setEnabled(false);
+        this->actionTableSelect->setEnabled(false);
+        this->actionExportFlatXML->setEnabled(false);
+        break;
+    }
+
+    this->updateTableToolBar();
+}
+
 
 void MainWindow::on_treeWidget_itemClicked ( QTreeWidgetItem * item, int column ) {
     if ( ! this->ds->isTable ( item->text ( column ) ) ) {
@@ -311,15 +335,14 @@ void MainWindow::on_actionQuit_triggered() {
 
 void MainWindow::on_tabWidget_currentChanged(int index) {
     DataSet * oldDs = ds;
-    this->updateTableToolBar();
     this->setTableSelected(false);
-
     switch (index) {
     case 0:
         try {
             this->tableView->clearSpans();
             this->ds = XmlReader::fromString(this->plainXmlEdit->toPlainText());
             this->updateTreeWidget();
+            this->setWindowState(MainWindow::GUI_MODE);
         } catch ( XmlReaderException e ) {
             tabWidget->setCurrentIndex(1);
             QMessageBox::warning ( 0,"Parser-Error","Unable to parse xml!" );
@@ -329,6 +352,7 @@ void MainWindow::on_tabWidget_currentChanged(int index) {
         break;
     case 1:
         this->plainXmlEdit->setText( XmlWriter::toString(this->ds) );
+        this->setWindowState(MainWindow::TEXTUAL_MODE);
         break;
     }
 }
