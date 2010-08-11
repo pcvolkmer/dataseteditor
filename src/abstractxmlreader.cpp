@@ -18,7 +18,7 @@
  *   along with DataSetEditor.  If not, see <http://www.gnu.org/licenses/>.
  ***************************************************************************/
 
-#include "xmlreader.h"
+#include "abstractxmlreader.h"
 
 AbstractXmlReader::AbstractXmlReader(QByteArray data) {
     this->_doc = new QDomDocument();

@@ -23,15 +23,10 @@
 
 #include <QMainWindow>
 #include <QtGui>
+#include <XmlDataSet>
 #include "ui_mainWindow.h"
 #include "elementnamedialog.h"
 #include "infodialog.h"
-#include "xmlreader.h"
-#include "xmlwriter.h"
-#include "flatxmlwriter.h"
-#include "flatxmlreader.h"
-#include "dataset.h"
-#include "datatable.h"
 #include "xmlsyntaxhighlighter.h"
 
 class MainWindow : public QMainWindow, private Ui::MainWindow {

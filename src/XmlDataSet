@@ -1,0 +1,15 @@
+#ifndef XMLDATASET_MODULE_H
+#define XMLDATASET_MODULE_H
+
+#include "abstractxmlreader.h"
+#include "abstractxmlwriter.h"
+#include "dataset.h"
+#include "datatable.h"
+#include "filevalidator.h"
+#include "filevalidatormessagehandler.h"
+#include "flatxmlreader.h"
+#include "flatxmlwriter.h"
+#include "xmlreader.h"
+#include "xmlwriter.h"
+
+#endif
