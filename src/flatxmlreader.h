@@ -32,9 +32,23 @@
  */
 class FlatXmlReader : public AbstractXmlReader {
 public:
+    /** Constructs a reader class for flat XML DataSet files.
+     * @param data Content of an XML dataset file
+     * @see AbstractXmlReader::AbstractXmlReader
+     */ 
     FlatXmlReader ( QByteArray data );
-
+    
+    /** Parse data into an DataSet object
+     * If an error occures within parsing it throws an XmlReaderExeption.
+     * @return DataSet object
+     */
     DataSet * parse();
+    
+    /** Reads data from file into an DataSet object.
+     * It uses XmlReader::parse() to parse the file.
+     * @param fileName Name of file to be read in
+     * @return DataSet object
+     */ 
     static DataSet * readFromFile ( QString fileName );
 
 private:

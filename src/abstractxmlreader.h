@@ -28,7 +28,7 @@
 
 class XmlReaderException {};
 
-/**
+/** Abstract class for DataSet readers
  * @author Paul-Christian Volkmer <paul-christian.volkmer@mni.fh-giessen.de>
  */
 class AbstractXmlReader {
@@ -36,7 +36,11 @@ public:
     ~AbstractXmlReader();
 
 protected:
+    /** Constructor of every class which extends AbstractXmlReader
+     * @param data Content of an XML dataset file
+     */
     AbstractXmlReader ( QByteArray data );
+
     QDomDocument * _doc;
     DataSet * _ds;
 };

@@ -25,19 +25,24 @@
 #include <QStandardItemModel>
 #include <QtXml>
 
-/**
+/** This class represents a table in a dataset.
  * @author Paul-Christian Volkmer <paul-christian.volkmer@mni.fh-giessen.de>
  */
 class DataTable {
 public:
+    /** Constructs a named table.
+     * @param name name of the table
+     */
     DataTable(QString name);
     ~DataTable();
 
+    /// Insert modes which can be used when inserting a column or a row into table
     enum InsertMode {
         INSERT_BEFORE_ACTUAL,
         INSERT_AFTER_ACTUAL
     };
 
+    /// Insert modes which can be used when inserting a column or a row into table
     enum ValueType {
         TYPE_VALUE,
         TYPE_NULL,

@@ -26,11 +26,16 @@
 #include <QtXmlPatterns>
 #include "filevalidatormessagehandler.h"
 
-/**
+/** The FileValidator class provides a validator for XML dataset files.
+ * The content will be checked to pass XML schema valitation
  * @author Paul-Christian Volkmer <pcvolkmer@users.sourceforge.net>
  */
 class FileValidator {
 public:
+    /** Checks given data against XML schema to ensure a valid XML dataset
+     * @param data Dataset content to be validated
+     * @return Returns true if data is valid 
+     */
     static bool validateXmlDataset(QByteArray data);
 };
 

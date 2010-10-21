@@ -23,11 +23,16 @@
 
 #include <QtXmlPatterns>
 
-/**
+/** This class extends QAbstractMessageHandler to handle error messages
+ * which occure on validating invalid XML dataset files.
  * @author Paul-Christian Volkmer <pcvolkmer@users.sourceforge.net>
  */
 class FileValidatorMessageHandler : public QAbstractMessageHandler {
 public:
+    /** This method will be invoked if an message occures.
+     * Actually it does nothing to suppress any messages from QXmlSchemaValidator.
+     * @see QAbstractMessageHandler::handleMessage
+     */
     void handleMessage(QtMsgType, const QString&, const QUrl&, const QSourceLocation&);
 };
 
