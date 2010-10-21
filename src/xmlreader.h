@@ -40,7 +40,8 @@ public:
     static DataSet * fromString( QString data );
 
 private:
-    DataTable * parseTable ( QDomElement table );
+  class XmlReaderPrivate;
+  XmlReaderPrivate * _p;
 };
 
 #endif

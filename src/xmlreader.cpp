@@ -20,7 +20,54 @@
 
 #include "xmlreader.h"
 
-XmlReader::XmlReader(QByteArray data) : AbstractXmlReader(data) {
+// XmlReaderPrivate
+
+class XmlReader::XmlReaderPrivate {
+public:
+    explicit XmlReaderPrivate(XmlReader * parent) : _parent(parent) {
+    }
+
+    DataTable * parseTable(QDomElement table) {
+        DataTable * dt = new DataTable(table.attribute("name"));
+        QDomNode node = table.firstChild();
+
+        QList<QString> columnNames;
+        while (!node.isNull()) {
+            if (node.toElement().tagName() == "column") {
+                columnNames.append(node.toElement().text());
+            } else if (node.toElement().tagName() == "row") {
+                QDomNode value = node.firstChild();
+                QList<QString> rowValues;
+                while (!value.isNull()) {
+                    if (value.toElement().tagName() == "value") {
+                        rowValues.append(value.toElement().text());
+                    }
+                    else if (value.toElement().tagName() == "null") {
+                        rowValues.append("");
+                    }
+                    else if (value.toElement().tagName() == "none") {
+                        rowValues.append("");
+                    }
+                    value = value.nextSibling();
+                }
+                dt->appendRow(rowValues);
+            }
+            node = node.nextSibling();
+        }
+        dt->setColumnNames(columnNames);
+
+        return dt;
+    }
+
+private:
+    XmlReader * _parent;
+};
+
+// XmlReader
+
+XmlReader::XmlReader(QByteArray data) 
+  : AbstractXmlReader(data),
+  _p(new XmlReaderPrivate(this)){
     if (!FileValidator::validateXmlDataset (data)) throw XmlReaderException();
 }
 
@@ -50,40 +97,8 @@ DataSet * XmlReader::parse() {
     QDomNode node = docElem.firstChild();
     while (!node.isNull() && (node.toElement().tagName() == "table")) {
         QDomElement table = node.toElement();
-        this->_ds->add(this->parseTable(table));
+        this->_ds->add(_p->parseTable(table));
         node = node.nextSibling();
     }
     return this->_ds;
-}
-
-DataTable * XmlReader::parseTable(QDomElement table) {
-    DataTable * dt = new DataTable(table.attribute("name"));
-    QDomNode node = table.firstChild();
-
-    QList<QString> columnNames;
-    while (!node.isNull()) {
-        if (node.toElement().tagName() == "column") {
-            columnNames.append(node.toElement().text());
-        } else if (node.toElement().tagName() == "row") {
-            QDomNode value = node.firstChild();
-            QList<QString> rowValues;
-            while (!value.isNull()) {
-                if (value.toElement().tagName() == "value") {
-                    rowValues.append(value.toElement().text());
-                }
-                else if (value.toElement().tagName() == "null") {
-                    rowValues.append("");
-                }
-                else if (value.toElement().tagName() == "none") {
-                    rowValues.append("");
-                }
-                value = value.nextSibling();
-            }
-            dt->appendRow(rowValues);
-        }
-        node = node.nextSibling();
-    }
-    dt->setColumnNames(columnNames);
-
-    return dt;
 }

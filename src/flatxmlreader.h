@@ -38,8 +38,8 @@ public:
     static DataSet * readFromFile ( QString fileName );
 
 private:
-    QList<QString> tableNames;
-    DataTable * parseEntry ( QDomElement entry );
+    class FlatXmlReaderPrivate;
+    FlatXmlReaderPrivate * _p;
 };
 
 #endif

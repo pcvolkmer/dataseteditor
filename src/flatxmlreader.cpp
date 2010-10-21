@@ -20,7 +20,46 @@
 
 #include "flatxmlreader.h"
 
-FlatXmlReader::FlatXmlReader ( QByteArray data ) : AbstractXmlReader ( data ) {
+// FlatXmlReaderPrivate
+
+class FlatXmlReader::FlatXmlReaderPrivate {
+public:
+    explicit FlatXmlReaderPrivate(FlatXmlReader * parent) : _parent(parent) {
+    }
+
+    DataTable * parseEntry ( QDomElement entry ) {
+        QString tableName = entry.tagName();
+        DataTable * dt = NULL;
+        QList<QString> rowValues;
+
+        if ( ! _parent->_ds->isTable ( tableName ) ) {
+            dt = new DataTable ( tableName );
+        } else {
+            dt = _parent->_ds->table ( tableName );
+        }
+
+        QDomNamedNodeMap attributes = entry.attributes();
+        for ( unsigned int i=0; i<attributes.length(); i++ ) {
+            QString columnName = attributes.item ( i ).nodeName();
+            if ( ! dt->columnNames().contains ( columnName ) ) {
+                dt->appendColumn ( columnName );
+            }
+            rowValues.append ( attributes.item ( i ).nodeValue() );
+        }
+        dt->appendRow ( rowValues );
+        return dt;
+    }
+
+private:
+    QList<QString> _tableNames;
+    FlatXmlReader * _parent;
+};
+
+// FlatXmlReader
+
+FlatXmlReader::FlatXmlReader ( QByteArray data )
+        : AbstractXmlReader ( data ),
+        _p(new FlatXmlReaderPrivate(this)) {
 }
 
 DataSet * FlatXmlReader::readFromFile ( QString fileName ) {
@@ -44,34 +83,11 @@ DataSet * FlatXmlReader::parse() {
     QDomNode node = docElem.firstChild();
     while ( !node.isNull() ) {
         QDomElement entry = node.toElement();
-        DataTable * dt = this->parseEntry ( entry );
+        DataTable * dt = _p->parseEntry ( entry );
         if ( ! this->_ds->tables().contains ( dt ) ) {
             this->_ds->add ( dt );
         }
         node = node.nextSibling();
     }
     return this->_ds;
-}
-
-DataTable * FlatXmlReader::parseEntry ( QDomElement entry ) {
-    QString tableName = entry.tagName();
-    DataTable * dt = NULL;
-    QList<QString> rowValues;
-
-    if ( ! this->_ds->isTable ( tableName ) ) {
-        dt = new DataTable ( tableName );
-    } else {
-        dt = this->_ds->table ( tableName );
-    }
-
-    QDomNamedNodeMap attributes = entry.attributes();
-    for ( unsigned int i=0; i<attributes.length(); i++ ) {
-        QString columnName = attributes.item ( i ).nodeName();
-        if ( ! dt->columnNames().contains ( columnName ) ) {
-            dt->appendColumn ( columnName );
-        }
-        rowValues.append ( attributes.item ( i ).nodeValue() );
-    }
-    dt->appendRow ( rowValues );
-    return dt;
 }
