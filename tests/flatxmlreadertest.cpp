@@ -36,8 +36,7 @@ QString FlatXmlReaderTest::emptyXmlDataString() {
 
 void FlatXmlReaderTest::testShouldReturnTableNames() {
     QString data = this->xmlDataString();
-    FlatXmlReader * xmlReader = new FlatXmlReader ( data.toUtf8() );
-    DataSet * ds = xmlReader->parse();
+    DataSet * ds = FlatXmlReader::fromString( data.toUtf8() );
 
     QList<QString> expected;
     expected.append ( "Table1" );
@@ -47,14 +46,12 @@ void FlatXmlReaderTest::testShouldReturnTableNames() {
 
     QCOMPARE ( actual, expected );
 
-    delete xmlReader;
     delete ds;
 }
 
 void FlatXmlReaderTest::testShouldReturnTableColumnNames() {
     QString data = this->xmlDataString();
-    FlatXmlReader * xmlReader = new FlatXmlReader ( data.toUtf8() );
-    DataSet * ds = xmlReader->parse();
+    DataSet * ds = FlatXmlReader::fromString( data.toUtf8() );
 
     QList<QString> expected;
     expected.append ( "A" );
@@ -64,14 +61,12 @@ void FlatXmlReaderTest::testShouldReturnTableColumnNames() {
 
     QCOMPARE ( actual, expected );
 
-    delete xmlReader;
     delete ds;
 }
 
 void FlatXmlReaderTest::testShouldReturnTableRow() {
     QString data = this->xmlDataString();
-    FlatXmlReader * xmlReader = new FlatXmlReader ( data.toUtf8() );
-    DataSet * ds = xmlReader->parse();
+    DataSet * ds = FlatXmlReader::fromString( data.toUtf8() );
 
     QList<QString> expected;
     expected.append ( "Test5" );
@@ -81,14 +76,12 @@ void FlatXmlReaderTest::testShouldReturnTableRow() {
 
     QCOMPARE ( actual, expected );
 
-    delete xmlReader;
     delete ds;
 }
 
 void FlatXmlReaderTest::testShouldReturnCorrectColumnOrder() {
     QString data = this->xmlDataString();
-    FlatXmlReader * xmlReader = new FlatXmlReader ( data.toUtf8() );
-    DataSet * ds = xmlReader->parse();
+    DataSet * ds = FlatXmlReader::fromString( data.toUtf8() );
 
     QList<QString> expected;
     expected.append ( "Test7" );
@@ -98,7 +91,6 @@ void FlatXmlReaderTest::testShouldReturnCorrectColumnOrder() {
 
     QCOMPARE ( actual, expected );
 
-    delete xmlReader;
     delete ds;
 }
 
@@ -115,8 +107,7 @@ void FlatXmlReaderTest::testShouldFailOnEmptyFilename() {
 void FlatXmlReaderTest::testShouldFailOnCorruptFile() {
     DataSet * ds;
     try {
-        FlatXmlReader * xmlReader = new FlatXmlReader ( "fail" );
-        DataSet * ds = xmlReader->parse();
+      DataSet * ds = FlatXmlReader::fromString( "fail" );
         QFAIL ( "XmlReader should throw exception if file is corrupt!" );
     } catch ( XmlReaderException e ) {
         //nop
@@ -125,8 +116,7 @@ void FlatXmlReaderTest::testShouldFailOnCorruptFile() {
 
 void FlatXmlReaderTest::testShouldReadCorrectButEmptyFile() {
     QString data = this->emptyXmlDataString();
-    FlatXmlReader * xmlReader = new FlatXmlReader ( data.toUtf8() );
-    DataSet * ds = xmlReader->parse();
+    DataSet * ds = FlatXmlReader::fromString( data.toUtf8() );
 
     int expected = 0;
     int actual = ds->countTables();

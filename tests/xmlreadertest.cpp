@@ -66,8 +66,7 @@ QString XmlReaderTest::emptyXmlDataString() {
 
 void XmlReaderTest::testShouldReturnTableNames() {
     QString data = this->xmlDataString();
-    XmlReader * xmlReader = new XmlReader ( data.toUtf8() );
-    DataSet * ds = xmlReader->parse();
+    DataSet * ds = XmlReader::fromString( data.toUtf8() );
 
     QList<QString> expected;
     expected.append ( "Test1" );
@@ -78,14 +77,12 @@ void XmlReaderTest::testShouldReturnTableNames() {
 
     QCOMPARE ( actual, expected );
 
-    delete xmlReader;
     delete ds;
 }
 
 void XmlReaderTest::testShouldReturnTableColumnNames() {
     QString data = this->xmlDataString();
-    XmlReader * xmlReader = new XmlReader ( data.toUtf8() );
-    DataSet * ds = xmlReader->parse();
+    DataSet * ds = XmlReader::fromString( data.toUtf8() );
 
     QList<QString> expected;
     expected.append ( "A" );
@@ -95,14 +92,12 @@ void XmlReaderTest::testShouldReturnTableColumnNames() {
 
     QCOMPARE ( actual, expected );
 
-    delete xmlReader;
     delete ds;
 }
 
 void XmlReaderTest::testShouldReturnTableRow() {
     QString data = this->xmlDataString();
-    XmlReader * xmlReader = new XmlReader ( data.toUtf8() );
-    DataSet * ds = xmlReader->parse();
+    DataSet * ds = XmlReader::fromString( data.toUtf8() );
 
     QList<QString> expected;
     expected.append ( "Test5" );
@@ -112,7 +107,6 @@ void XmlReaderTest::testShouldReturnTableRow() {
 
     QCOMPARE ( actual, expected );
 
-    delete xmlReader;
     delete ds;
 }
 
@@ -129,8 +123,7 @@ void XmlReaderTest::testShouldFailOnEmptyFilename() {
 void XmlReaderTest::testShouldFailOnCorruptFile() {
     DataSet * ds;
     try {
-        XmlReader * xmlReader = new XmlReader ( "fail" );
-        DataSet * ds = xmlReader->parse();
+        DataSet * ds = XmlReader::fromString( "fail" );
         QFAIL ( "XmlReader should throw exception if file is corrupt!" );
     } catch ( XmlReaderException e ) {
         //nop
@@ -139,8 +132,7 @@ void XmlReaderTest::testShouldFailOnCorruptFile() {
 
 void XmlReaderTest::testShouldReadCorrectButEmptyFile() {
     QString data = this->emptyXmlDataString();
-    XmlReader * xmlReader = new XmlReader ( data.toUtf8() );
-    DataSet * ds = xmlReader->parse();
+    DataSet * ds = XmlReader::fromString( data.toUtf8() );
 
     int expected = 0;
     int actual = ds->countTables();
@@ -150,8 +142,7 @@ void XmlReaderTest::testShouldReadCorrectButEmptyFile() {
 
 void XmlReaderTest::testShouldHandleNullAndNoneTag() {
     QString data = this->xmlDataString();
-    XmlReader * xmlReader = new XmlReader ( data.toUtf8() );
-    DataSet * ds = xmlReader->parse();
+    DataSet * ds = XmlReader::fromString( data.toUtf8() );
 
     QList<QString> expected;
     expected.append ( "" );
@@ -162,6 +153,5 @@ void XmlReaderTest::testShouldHandleNullAndNoneTag() {
 
     QCOMPARE ( actual, expected );
 
-    delete xmlReader;
     delete ds;
 }

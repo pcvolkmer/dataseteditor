@@ -43,6 +43,8 @@ protected:
 
     QDomDocument * _doc;
     DataSet * _ds;
+
+    virtual DataSet * parse() = 0;
 };
 
 #endif

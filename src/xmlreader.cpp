@@ -65,9 +65,9 @@ private:
 
 // XmlReader
 
-XmlReader::XmlReader(QByteArray data) 
-  : AbstractXmlReader(data),
-  _p(new XmlReaderPrivate(this)){
+XmlReader::XmlReader(QByteArray data)
+        : AbstractXmlReader(data),
+        _p(new XmlReaderPrivate(this)) {
     if (!FileValidator::validateXmlDataset (data)) throw XmlReaderException();
 }
 

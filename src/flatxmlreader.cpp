@@ -75,6 +75,11 @@ DataSet * FlatXmlReader::readFromFile ( QString fileName ) {
     return NULL;
 }
 
+DataSet* FlatXmlReader::fromString(QString data) {
+    FlatXmlReader xmlReader(data.toUtf8());
+    return xmlReader.parse();
+}
+
 DataSet * FlatXmlReader::parse() {
     QDomElement docElem = this->_doc->documentElement();
 
