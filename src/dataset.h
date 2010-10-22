@@ -42,40 +42,42 @@ public:
      * @param table DataTable to be added to this dataset.
      */
     void add(DataTable * table);
-    
+
     /** Removes a DataTable from this dataset.
-     * @n
-     * To remove a DataTable by name use:
-     * @code
-     * ds->remove(ds->table("Tablename"));
-     * @endcode
-     * @todo New method for direct remove of table by name. 
      * @param table DataTable to be removed.
+     * @see DataSet::remove(QString)
      */
     void remove(DataTable * table);
-    
+
+    /** Removes a DataTable from this dataset.
+     * @param name Name of the DataTable to be removed.
+     * @since Remove by name is available since version @b 0.1.20101022.
+     * @see DataSet::remove(DataTable *)
+     */
+    void remove(QString name) ;
+
     /** Returns a single DataTable by name.
      * @param name Name of the DataTable to be returned.
      * @return DataTable with given name.
      */
     DataTable * table(QString name);
-        
+
     /** Returns a list of DataTable in this dataset.
      * @return List of DataTables.
      */
     QList<DataTable *> tables();
-    
+
     /** Checks if there is a DataTable with given name in this dataset.
      * @param name Name of the DataTable to be checked.
      * @return Returns TRUE if a DataTable with given name exists.
      */
     bool isTable(QString name);
-    
+
     /** Counts DataTables in this dataset.
      * @return Number of DataTables in this dataset.
      */
     int countTables();
-    
+
     /** Returns a list of the DataTables in this dataset.
      * @return List of the DataTables in this dataset.
      */

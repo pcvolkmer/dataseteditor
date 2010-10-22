@@ -35,6 +35,10 @@ void DataSet::remove ( DataTable * table ) {
     delete table;
 }
 
+void DataSet::remove(QString name) {
+    this->remove(this->table(name));
+}
+
 DataTable* DataSet::table ( QString name ) {
     foreach ( DataTable * dt, this->_tables ) {
         if ( dt->name() == name ) return dt;
