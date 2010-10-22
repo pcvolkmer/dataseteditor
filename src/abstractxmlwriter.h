@@ -26,6 +26,8 @@
 #include "dataset.h"
 #include "datatable.h"
 
+/** @brief Exception thrown if an error occures within writing a dataset file.
+ */
 class XmlWriterException {};
 
 /**

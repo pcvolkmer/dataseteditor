@@ -27,7 +27,7 @@
 #include "datatable.h"
 #include "abstractxmlreader.h"
 
-/**
+/** @brief This class provides a reader for flat XML dataset files.
  * @author Paul-Christian Volkmer <paul-christian.volkmer@mni.fh-giessen.de>
  */
 class FlatXmlReader : public AbstractXmlReader {

@@ -26,9 +26,11 @@
 #include "dataset.h"
 #include "datatable.h"
 
+/** @brief Exception thrown if an error occures within reading and/or parsing a dataset file.
+ */
 class XmlReaderException {};
 
-/** Abstract class for DataSet readers
+/** @brief Abstract class for dataset readers
  * @author Paul-Christian Volkmer <paul-christian.volkmer@mni.fh-giessen.de>
  */
 class AbstractXmlReader {

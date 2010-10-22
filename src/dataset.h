@@ -25,7 +25,7 @@
 #include <QtXml>
 #include "datatable.h"
 
-/**
+/** @brief This class represents a dataset containing some objects of DataTable.
  * @author Paul-Christian Volkmer <paul-christian.volkmer@mni.fh-giessen.de>
  */
 class DataSet {
@@ -33,15 +33,52 @@ private:
     QList<DataTable*> _tables;
 
 public:
+    /** Constructs a new dataset.
+     */
     explicit DataSet();
     ~DataSet();
 
+    /** Adds a DataTable to this dataset.
+     * @param table DataTable to be added to this dataset.
+     */
     void add(DataTable * table);
+    
+    /** Removes a DataTable from this dataset.
+     * @n
+     * To remove a DataTable by name use:
+     * @code
+     * ds->remove(ds->table("Tablename"));
+     * @endcode
+     * @todo New method for direct remove of table by name. 
+     * @param table DataTable to be removed.
+     */
     void remove(DataTable * table);
+    
+    /** Returns a single DataTable by name.
+     * @param name Name of the DataTable to be returned.
+     * @return DataTable with given name.
+     */
     DataTable * table(QString name);
+        
+    /** Returns a list of DataTable in this dataset.
+     * @return List of DataTables.
+     */
     QList<DataTable *> tables();
+    
+    /** Checks if there is a DataTable with given name in this dataset.
+     * @param name Name of the DataTable to be checked.
+     * @return Returns TRUE if a DataTable with given name exists.
+     */
     bool isTable(QString name);
+    
+    /** Counts DataTables in this dataset.
+     * @return Number of DataTables in this dataset.
+     */
     int countTables();
+    
+    /** Returns a list of the DataTables in this dataset.
+     * @return List of the DataTables in this dataset.
+     */
     QList<QString> tableNames();
 };
 

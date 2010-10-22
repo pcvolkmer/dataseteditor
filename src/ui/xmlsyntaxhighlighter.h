@@ -23,6 +23,10 @@
 
 #include <QtGui>
 
+/** Extending QSyntaxHighlighter this class is a buildin syntaxhighlighter for
+ * the textual edit mode of DataSetEditor.
+ * @brief This class provides a dataset syntax highlighter.
+ */
 class XmlSyntaxHighlighter : public QSyntaxHighlighter {
     Q_OBJECT
 

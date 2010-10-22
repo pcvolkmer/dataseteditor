@@ -15,6 +15,7 @@ set(LIBRARY_OUTPUT_PATH
 )
 
 CONFIGURE_FILE( version.h.cmake src/version.h )
+CONFIGURE_FILE( Doxyfile.cmake Doxyfile )
 
 include_directories(${QT_INCLUDES})
 

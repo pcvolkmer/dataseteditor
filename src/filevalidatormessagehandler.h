@@ -23,7 +23,7 @@
 
 #include <QtXmlPatterns>
 
-/** This class extends QAbstractMessageHandler to handle error messages
+/** @brief This class extends QAbstractMessageHandler to handle error messages
  * which occure on validating invalid XML dataset files.
  * @author Paul-Christian Volkmer <pcvolkmer@users.sourceforge.net>
  */
