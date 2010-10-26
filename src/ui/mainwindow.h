@@ -42,6 +42,7 @@ protected slots:
     void on_treeWidget_itemClicked ( QTreeWidgetItem * item, int column );
     void on_tableView_clicked();
     void on_tableNameButton_clicked();
+    void on_plainXmlEdit_textChanged();
     void on_actionLoad_triggered();
     void on_actionSave_triggered();
     void on_actionSaveAs_triggered();

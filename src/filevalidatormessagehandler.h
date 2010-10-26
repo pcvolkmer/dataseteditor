@@ -34,6 +34,14 @@ public:
      * @see QAbstractMessageHandler::handleMessage
      */
     void handleMessage(QtMsgType, const QString&, const QUrl&, const QSourceLocation&);
+    
+    /** This method returns the line number location if an error occures.
+     * @return Line number of the error.
+     */
+    int errorLine();
+    
+private:
+    QSourceLocation _sourceLocation;
 };
 
 #endif

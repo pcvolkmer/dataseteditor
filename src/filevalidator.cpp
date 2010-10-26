@@ -21,13 +21,19 @@
 #include "filevalidator.h"
 
 bool FileValidator::validateXmlDataset(QByteArray data) {
-  QFile schemaFile(":schema/schema/dataset.xsd");
-  schemaFile.open ( QIODevice::ReadOnly );
-  QXmlSchema schema;
-  if (! schema.load(schemaFile.readAll())) return false;
-  if (! schema.isValid()) return false;
-  
-  QXmlSchemaValidator validator(schema);
-  validator.setMessageHandler(new FileValidatorMessageHandler());
-  return validator.validate(data);
+    return FileValidator::validateXmlDatasetErrorLine(data) == 0 ? true : false;
+}
+
+int FileValidator::validateXmlDatasetErrorLine(QByteArray data) {
+    QFile schemaFile(":schema/schema/dataset.xsd");
+    schemaFile.open ( QIODevice::ReadOnly );
+    QXmlSchema schema;
+    if (! schema.load(schemaFile.readAll())) return false;
+    if (! schema.isValid()) return false;
+
+    QXmlSchemaValidator validator(schema);
+    FileValidatorMessageHandler * fileValidatorMessageHandler = new FileValidatorMessageHandler();
+    validator.setMessageHandler(fileValidatorMessageHandler);
+    if (validator.validate(data)) return 0;
+    return fileValidatorMessageHandler->errorLine();
 }

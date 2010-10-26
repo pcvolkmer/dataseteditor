@@ -34,9 +34,15 @@ class FileValidator {
 public:
     /** Checks given data against XML schema to ensure a valid XML dataset
      * @param data Dataset content to be validated
-     * @return Returns true if data is valid 
+     * @return Returns true if data is valid
      */
     static bool validateXmlDataset(QByteArray data);
+
+    /** Checks given data against XML schema to ensure a valid XML dataset
+     * @param data Dataset content to be validated
+     * @return Returns error line if data is invalid
+     */
+    static int validateXmlDatasetErrorLine(QByteArray data);
 };
 
 #endif

@@ -115,7 +115,6 @@ void MainWindow::setWindowState(MainWindow::WindowState state) {
     this->updateTableToolBar();
 }
 
-
 void MainWindow::on_treeWidget_itemClicked ( QTreeWidgetItem * item, int column ) {
     if ( ! this->ds->isTable ( item->text ( column ) ) ) {
         this->tableView->setModel ( this->_emptyModel );
@@ -336,17 +335,19 @@ void MainWindow::on_actionQuit_triggered() {
 void MainWindow::on_tabWidget_currentChanged(int index) {
     DataSet * oldDs = ds;
     this->setTableSelected(false);
+    QString xml = this->plainXmlEdit->toPlainText();
     switch (index) {
     case 0:
         try {
             this->tableView->clearSpans();
-            this->ds = XmlReader::fromString(this->plainXmlEdit->toPlainText());
+            this->ds = XmlReader::fromString(xml);
             this->updateTreeWidget();
             this->setWindowState(MainWindow::GUI_MODE);
         } catch ( XmlReaderException e ) {
             tabWidget->setCurrentIndex(1);
             QMessageBox::warning ( 0,"Parser-Error","Unable to parse xml!" );
             this->ds = oldDs;
+            this->plainXmlEdit->setText(xml);
             return;
         }
         break;
@@ -355,4 +356,26 @@ void MainWindow::on_tabWidget_currentChanged(int index) {
         this->setWindowState(MainWindow::TEXTUAL_MODE);
         break;
     }
+}
+
+void MainWindow::on_plainXmlEdit_textChanged() {
+    if (FileValidator::validateXmlDataset(this->plainXmlEdit->toPlainText().toUtf8())) {
+        QList<QTextEdit::ExtraSelection> extraSelections;
+        this->plainXmlEdit->setExtraSelections(extraSelections);
+        return;
+    }
+
+    QList<QTextEdit::ExtraSelection> extraSelections;
+    QTextEdit::ExtraSelection extraSelection;
+    extraSelection.cursor = this->plainXmlEdit->textCursor();
+    int errorLine = FileValidator::validateXmlDatasetErrorLine(this->plainXmlEdit->toPlainText().toUtf8());
+    extraSelection.cursor.movePosition( QTextCursor::Start );
+    for (int i = 0; i < errorLine; i++) {
+        extraSelection.cursor.movePosition( QTextCursor::Down );
+    }
+    extraSelection.cursor.movePosition( QTextCursor::StartOfLine );
+    extraSelection.cursor.movePosition( QTextCursor::EndOfLine, QTextCursor::KeepAnchor );
+    extraSelection.format.setBackground( QColor::fromRgb(255,220,200) );
+    extraSelections.append(extraSelection);
+    this->plainXmlEdit->setExtraSelections(extraSelections);
 }
