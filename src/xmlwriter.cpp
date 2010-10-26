@@ -52,11 +52,22 @@ QDomDocument XmlWriter::tableDocument ( DataTable * dt ) {
     int count = dt->rowCount();
     for ( int i = 0; i < count; i++ ) {
         QDomElement row = doc.createElement ( "row" );
+        int rows = dt->columnCount();
         foreach ( QString val, dt->fetchRow ( i ) ) {
-            QDomElement value = doc.createElement ( "value" );
-            QDomText text = doc.createTextNode ( val );
-            value.appendChild ( text );
-            row.appendChild ( value );
+            if (val == NULL) {
+                QDomElement nullValue = doc.createElement ( "null" );
+                row.appendChild(nullValue);
+            } else {
+                QDomElement value = doc.createElement ( "value" );
+                QDomText text = doc.createTextNode ( val );
+                value.appendChild ( text );
+                row.appendChild ( value );
+            }
+            rows--;
+        }
+        for (;rows > 0; rows--) {
+            QDomElement nullValue = doc.createElement ( "null" );
+            row.appendChild(nullValue);
         }
         table.appendChild ( row );
     }

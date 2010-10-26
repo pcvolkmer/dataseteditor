@@ -77,3 +77,53 @@ void XmlWriterTest::testShouldFailOnEmptyFilename() {
         //nop
     }
 }
+void XmlWriterTest::testShouldCreateXMLStringWithNullValue() {
+    DataSet * ds = new DataSet();
+
+    DataTable * dt = new DataTable ( "Test1" );
+    ds->add ( dt );
+
+    QList<QString> columns;
+    columns.append ( "A" );
+    columns.append ( "B" );
+    dt->setColumnNames ( columns );
+
+    QList<QString> row;
+    row.append ( "Test1" );
+    row.append ( "Test2" );
+    row.append ( "Test3" );
+    dt->appendRow ( row );
+
+    row.clear();
+    row.append( NULL );
+    row.append ( "Test4" );
+    dt->appendRow ( row );
+
+    QString expected = QString ( "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" )
+                       +QString ( "<dataset>\n" )
+                       + QString ( "    <table name=\"Test1\">\n" )
+                       + QString ( "        <column>A</column>\n" )
+                       + QString ( "        <column>B</column>\n" )
+                       + QString ( "        <row>\n" )
+                       + QString ( "            <value>Test1</value>\n" )
+                       + QString ( "            <value>Test2</value>\n" )
+                       + QString ( "            <value>Test3</value>\n" )
+                       + QString ( "        </row>\n" )
+                       + QString ( "        <row>\n" )
+                       + QString ( "            <null/>\n" )
+                       + QString ( "            <value>Test4</value>\n" )
+                       + QString ( "            <null/>\n" )
+                       + QString ( "        </row>\n" )
+                       + QString ( "    </table>\n" )
+                       + QString ( "</dataset>\n" );
+
+    XmlWriter * xmlWriter = new XmlWriter ( ds );
+
+    QString actual = xmlWriter->xml();
+
+    QCOMPARE ( actual, expected );
+
+    delete ds;
+    delete dt;
+    delete xmlWriter;
+}

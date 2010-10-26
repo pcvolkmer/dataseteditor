@@ -112,7 +112,11 @@ QList<QString> DataTable::fetchRow ( int row ) {
     QList<QStandardItem*> items = this->_model->takeRow ( row );
     this->_model->insertRow ( row,items );
     foreach ( QStandardItem *item, items ) {
-        if ( item != NULL ) values.append ( item->text() );
+        if ( item != NULL ) {
+            values.append ( item->text() );
+        } else {
+            values.append ( NULL );
+        }
     }
     return values;
 }

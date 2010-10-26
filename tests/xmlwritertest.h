@@ -34,6 +34,7 @@ class XmlWriterTest : public QObject {
 private slots:
     void testShouldCreateXMLString();
     void testShouldFailOnEmptyFilename();
+    void testShouldCreateXMLStringWithNullValue() ;
 };
 
 #endif
