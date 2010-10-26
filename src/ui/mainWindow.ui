@@ -157,7 +157,7 @@
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>20</height>
+     <height>19</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuHelp">
@@ -253,11 +253,24 @@
     <bool>false</bool>
    </attribute>
    <addaction name="actionEditColumn"/>
-   <addaction name="actionInsertColumn"/>
+   <addaction name="actionInsertColumnLeft"/>
+   <addaction name="actionInsertColumnRight"/>
    <addaction name="actionDeleteColumn"/>
    <addaction name="separator"/>
-   <addaction name="actionInsertRow"/>
+   <addaction name="actionInsertRowAbove"/>
+   <addaction name="actionInsertRowUnder"/>
    <addaction name="actionDeleteRow"/>
+  </widget>
+  <widget class="QToolBar" name="textualToolBar">
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <attribute name="toolBarArea">
+    <enum>TopToolBarArea</enum>
+   </attribute>
+   <attribute name="toolBarBreak">
+    <bool>false</bool>
+   </attribute>
   </widget>
   <action name="actionLoad">
    <property name="icon">
@@ -321,34 +334,34 @@
     <string>Quit</string>
    </property>
   </action>
-  <action name="actionInsertColumn">
+  <action name="actionInsertColumnLeft">
    <property name="icon">
     <iconset resource="../resources/resources.qrc">
-     <normaloff>:/images/images/22x22/lc_insertcolumns.png</normaloff>:/images/images/22x22/lc_insertcolumns.png</iconset>
+     <normaloff>:/images/images/22x22/edit-table-insert-column-left.png</normaloff>:/images/images/22x22/edit-table-insert-column-left.png</iconset>
    </property>
    <property name="text">
-    <string>Insert column</string>
+    <string>Insert column left</string>
    </property>
    <property name="toolTip">
-    <string>Insert column</string>
+    <string>Insert column left</string>
    </property>
   </action>
-  <action name="actionInsertRow">
+  <action name="actionInsertRowAbove">
    <property name="icon">
     <iconset resource="../resources/resources.qrc">
-     <normaloff>:/images/images/22x22/lc_insertrows.png</normaloff>:/images/images/22x22/lc_insertrows.png</iconset>
+     <normaloff>:/images/images/22x22/edit-table-insert-row-above.png</normaloff>:/images/images/22x22/edit-table-insert-row-above.png</iconset>
    </property>
    <property name="text">
-    <string>Insert row</string>
+    <string>Insert row above</string>
    </property>
    <property name="toolTip">
-    <string>Insert row</string>
+    <string>Insert row above</string>
    </property>
   </action>
   <action name="actionDeleteColumn">
    <property name="icon">
     <iconset resource="../resources/resources.qrc">
-     <normaloff>:/images/images/22x22/lc_deletecolumns.png</normaloff>:/images/images/22x22/lc_deletecolumns.png</iconset>
+     <normaloff>:/images/images/22x22/edit-table-delete-column.png</normaloff>:/images/images/22x22/edit-table-delete-column.png</iconset>
    </property>
    <property name="text">
     <string>Delete column</string>
@@ -360,7 +373,7 @@
   <action name="actionDeleteRow">
    <property name="icon">
     <iconset resource="../resources/resources.qrc">
-     <normaloff>:/images/images/22x22/lc_deleterows.png</normaloff>:/images/images/22x22/lc_deleterows.png</iconset>
+     <normaloff>:/images/images/22x22/edit-table-delete-row.png</normaloff>:/images/images/22x22/edit-table-delete-row.png</iconset>
    </property>
    <property name="text">
     <string>Delete row</string>
@@ -395,7 +408,7 @@
    </property>
    <property name="icon">
     <iconset resource="../resources/resources.qrc">
-     <normaloff>:/images/images/22x22/lc_editcolumns.png</normaloff>:/images/images/22x22/lc_editcolumns.png</iconset>
+     <normaloff>:/images/images/22x22/edit-rename.png</normaloff>:/images/images/22x22/edit-rename.png</iconset>
    </property>
    <property name="text">
     <string>Edit column</string>
@@ -435,6 +448,30 @@
    </property>
    <property name="toolTip">
     <string>SaveAs</string>
+   </property>
+  </action>
+  <action name="actionInsertColumnRight">
+   <property name="icon">
+    <iconset resource="../resources/resources.qrc">
+     <normaloff>:/images/images/22x22/edit-table-insert-column-right.png</normaloff>:/images/images/22x22/edit-table-insert-column-right.png</iconset>
+   </property>
+   <property name="text">
+    <string>Insert column right</string>
+   </property>
+   <property name="toolTip">
+    <string>Insert column right</string>
+   </property>
+  </action>
+  <action name="actionInsertRowUnder">
+   <property name="icon">
+    <iconset resource="../resources/resources.qrc">
+     <normaloff>:/images/images/22x22/edit-table-insert-row-under.png</normaloff>:/images/images/22x22/edit-table-insert-row-under.png</iconset>
+   </property>
+   <property name="text">
+    <string>Insert row under</string>
+   </property>
+   <property name="toolTip">
+    <string>Insert row under</string>
    </property>
   </action>
  </widget>

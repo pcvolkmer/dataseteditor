@@ -1,22 +1,25 @@
 <RCC>
-  <qresource prefix="images" >
-    <file>images/gplv3-88x31.png</file>
-    <file>images/22x22/lc_editcolumns.png</file>
-    <file>images/22x22/remove-table.png</file>
-    <file>images/22x22/lc_deletecolumns.png</file>
-    <file>images/22x22/lc_deleterows.png</file>
-    <file>images/22x22/lc_insertcolumns.png</file>
-    <file>images/22x22/lc_insertrows.png</file>
-    <file>images/22x22/view-choose.png</file>
-    <file>images/16x16/application-vnd.sun.xml.calc.png</file>
-    <file>images/16x16/application-xml.png</file>
+  <qresource prefix="images">
+    <file>images/22x22/edit-table-insert-row-above.png</file>
+    <file>images/22x22/edit-table-insert-row-under.png</file>
+    <file>images/22x22/document-edit.png</file>
     <file>images/22x22/document-open.png</file>
     <file>images/22x22/document-save-as.png</file>
     <file>images/22x22/document-save.png</file>
+    <file>images/22x22/draw-eraser.png</file>
+    <file>images/22x22/edit-rename.png</file>
+    <file>images/22x22/edit-table-delete-column.png</file>
+    <file>images/22x22/edit-table-delete-row.png</file>
+    <file>images/22x22/edit-table-insert-column-left.png</file>
+    <file>images/22x22/edit-table-insert-column-right.png</file>
     <file>images/22x22/insert-table.png</file>
+    <file>images/22x22/remove-table.png</file>
     <file>images/22x22/svn-update.png</file>
+    <file>images/22x22/view-choose.png</file>
+    <file>images/16x16/application-vnd.sun.xml.calc.png</file>
+    <file>images/16x16/application-xml.png</file>
   </qresource>
-  <qresource prefix="others" >
+  <qresource prefix="others">
     <file>others/license</file>
   </qresource>
 </RCC>

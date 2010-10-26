@@ -99,16 +99,15 @@ void MainWindow::setTableSelected ( bool selected ) {
 void MainWindow::setWindowState(MainWindow::WindowState state) {
     switch (state) {
     case MainWindow::GUI_MODE:
-        this->setTableSelected(true);
         this->actionInsertTable->setEnabled(true);
         this->actionTableSelect->setEnabled(true);
         this->actionExportFlatXML->setEnabled(true);
         break;
     case MainWindow::TEXTUAL_MODE:
-        this->setTableSelected(false);
         this->actionInsertTable->setEnabled(false);
         this->actionTableSelect->setEnabled(false);
         this->actionExportFlatXML->setEnabled(false);
+        this->tablesToolBar->setEnabled(false);
         break;
     }
 
@@ -285,7 +284,22 @@ void MainWindow::on_actionEditColumn_triggered() {
     }
 }
 
-void MainWindow::on_actionInsertColumn_triggered() {
+void MainWindow::on_actionInsertColumnLeft_triggered() {
+    QString columnName = ElementNameDialog::getCreatedElementName();
+    if ( ( ! this->ds->isTable ( this->_activeTableName ) ) || ( columnName.isEmpty() ) ) return;
+    int column = this->tableView->currentIndex().column();
+    if ( column == -1 ) {
+        this->ds->table ( this->_activeTableName )->insertColumn ( columnName, 0, DataTable::INSERT_BEFORE_ACTUAL );
+        this->_datasetChanged = true;
+        this->updateTableToolBar();
+        return;
+    }
+    this->ds->table ( this->_activeTableName )->insertColumn ( columnName,column, DataTable::INSERT_BEFORE_ACTUAL );
+    this->_datasetChanged = true;
+    this->updateTableToolBar();
+}
+
+void MainWindow::on_actionInsertColumnRight_triggered() {
     QString columnName = ElementNameDialog::getCreatedElementName();
     if ( ( ! this->ds->isTable ( this->_activeTableName ) ) || ( columnName.isEmpty() ) ) return;
     int column = this->tableView->currentIndex().column();
@@ -295,7 +309,7 @@ void MainWindow::on_actionInsertColumn_triggered() {
         this->updateTableToolBar();
         return;
     }
-    this->ds->table ( this->_activeTableName )->insertColumn ( columnName,column );
+    this->ds->table ( this->_activeTableName )->insertColumn ( columnName,column, DataTable::INSERT_AFTER_ACTUAL );
     this->_datasetChanged = true;
     this->updateTableToolBar();
 }
@@ -308,7 +322,22 @@ void MainWindow::on_actionDeleteRow_triggered() {
     this->updateTableToolBar();
 }
 
-void MainWindow::on_actionInsertRow_triggered() {
+void MainWindow::on_actionInsertRowAbove_triggered() {
+    if ( ! this->ds->isTable ( this->_activeTableName ) ) return;
+    int row = ( this->tableView->currentIndex().row() );
+    QList<QString> values;
+    if ( row == -1 ) {
+        this->ds->table ( this->_activeTableName )->insertRow ( values, 0, DataTable::INSERT_BEFORE_ACTUAL );
+        this->_datasetChanged = true;
+        this->updateTableToolBar();
+        return;
+    }
+    this->ds->table ( this->_activeTableName )->insertRow ( values, row, DataTable::INSERT_BEFORE_ACTUAL );
+    this->_datasetChanged = true;
+    this->updateTableToolBar();
+}
+
+void MainWindow::on_actionInsertRowUnder_triggered() {
     if ( ! this->ds->isTable ( this->_activeTableName ) ) return;
     int row = ( this->tableView->currentIndex().row() );
     QList<QString> values;
@@ -318,7 +347,7 @@ void MainWindow::on_actionInsertRow_triggered() {
         this->updateTableToolBar();
         return;
     }
-    this->ds->table ( this->_activeTableName )->insertRow ( values,row );
+    this->ds->table ( this->_activeTableName )->insertRow ( values,row, DataTable::INSERT_AFTER_ACTUAL );
     this->_datasetChanged = true;
     this->updateTableToolBar();
 }

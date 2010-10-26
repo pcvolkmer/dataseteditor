@@ -35,7 +35,7 @@ class MainWindow : public QMainWindow, private Ui::MainWindow {
 public:
     MainWindow ( QWidget* parent = 0, Qt::WFlags fl = 0 );
     ~MainWindow();
-    
+
     void openFile(QString fileName);
 
 protected slots:
@@ -53,9 +53,11 @@ protected slots:
     void on_actionTableSelect_triggered ( bool active );
     void on_actionDeleteColumn_triggered();
     void on_actionEditColumn_triggered();
-    void on_actionInsertColumn_triggered();
+    void on_actionInsertColumnLeft_triggered();
+    void on_actionInsertColumnRight_triggered();
     void on_actionDeleteRow_triggered();
-    void on_actionInsertRow_triggered();
+    void on_actionInsertRowAbove_triggered();
+    void on_actionInsertRowUnder_triggered();
     void on_actionAbout_triggered();
     void on_actionQuit_triggered();
     void on_tabWidget_currentChanged(int index);
