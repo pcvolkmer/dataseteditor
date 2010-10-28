@@ -20,9 +20,8 @@
 
 #include "abstractxmlwriter.h"
 
-AbstractXmlWriter::AbstractXmlWriter ( DataSet* ds ) {
-    this->_doc = new QDomDocument();
-    this->_ds = ds;
+AbstractXmlWriter::AbstractXmlWriter ( DataSet* ds )
+        : _doc(new QDomDocument()), _ds(ds) {
 }
 
 AbstractXmlWriter::~AbstractXmlWriter() {

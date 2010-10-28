@@ -20,9 +20,8 @@
 
 #include "datatable.h"
 
-DataTable::DataTable ( QString name ) {
-    this->_name = name;
-    this->_model = new QStandardItemModel();
+DataTable::DataTable ( QString name )
+        : _name(name), _model(new QStandardItemModel()) {
 }
 
 

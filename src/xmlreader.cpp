@@ -24,7 +24,8 @@
 
 class XmlReader::XmlReaderPrivate {
 public:
-    explicit XmlReaderPrivate(XmlReader * parent) : _parent(parent) {
+    explicit XmlReaderPrivate(XmlReader * parent)
+            : _parent(parent) {
     }
 
     DataTable * parseTable(QDomElement table) {

@@ -20,8 +20,8 @@
 
 #include "abstractxmlreader.h"
 
-AbstractXmlReader::AbstractXmlReader(QByteArray data) {
-    this->_doc = new QDomDocument();
+AbstractXmlReader::AbstractXmlReader(QByteArray data)
+        : _doc(new QDomDocument()) {
     if (! this->_doc->setContent(data))
         throw XmlReaderException();
 }

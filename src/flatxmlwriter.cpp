@@ -20,7 +20,8 @@
 
 #include "flatxmlwriter.h"
 
-FlatXmlWriter::FlatXmlWriter ( DataSet * ds ) : AbstractXmlWriter ( ds ) {
+FlatXmlWriter::FlatXmlWriter ( DataSet * ds )
+        : AbstractXmlWriter ( ds ) {
 }
 
 void FlatXmlWriter::saveToFile ( QString fileName, DataSet * ds ) {

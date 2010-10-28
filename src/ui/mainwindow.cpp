@@ -362,7 +362,7 @@ void MainWindow::on_actionQuit_triggered() {
 }
 
 void MainWindow::on_tabWidget_currentChanged(int index) {
-    DataSet * oldDs = ds;
+    DataSet * oldDs = this->ds;
     this->setTableSelected(false);
     QString xml = this->plainXmlEdit->toPlainText();
     switch (index) {

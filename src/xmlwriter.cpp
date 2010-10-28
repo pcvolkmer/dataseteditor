@@ -20,7 +20,8 @@
 
 #include "xmlwriter.h"
 
-XmlWriter::XmlWriter ( DataSet * ds ) : AbstractXmlWriter ( ds ) {
+XmlWriter::XmlWriter ( DataSet * ds )
+        : AbstractXmlWriter ( ds ) {
 }
 
 void XmlWriter::saveToFile ( QString fileName, DataSet * ds ) {

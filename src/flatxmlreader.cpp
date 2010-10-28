@@ -24,7 +24,8 @@
 
 class FlatXmlReader::FlatXmlReaderPrivate {
 public:
-    explicit FlatXmlReaderPrivate(FlatXmlReader * parent) : _parent(parent) {
+    explicit FlatXmlReaderPrivate(FlatXmlReader * parent)
+            : _parent(parent) {
     }
 
     DataTable * parseEntry ( QDomElement entry ) {
