@@ -66,4 +66,5 @@ void FlatXmlWriterTest::testShouldFailOnEmptyFilename() {
     } catch ( XmlWriterException e ) {
         //nop
     }
+    delete ds;
 }

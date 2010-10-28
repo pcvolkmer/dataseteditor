@@ -123,7 +123,7 @@ void XmlReaderTest::testShouldFailOnEmptyFilename() {
 void XmlReaderTest::testShouldFailOnCorruptFile() {
     DataSet * ds;
     try {
-        DataSet * ds = XmlReader::fromString( "fail" );
+        ds = XmlReader::fromString( "fail" );
         QFAIL ( "XmlReader should throw exception if file is corrupt!" );
     } catch ( XmlReaderException e ) {
         //nop
@@ -138,6 +138,8 @@ void XmlReaderTest::testShouldReadCorrectButEmptyFile() {
     int actual = ds->countTables();
 
     QCOMPARE (actual, expected);
+    
+    delete ds;
 }
 
 void XmlReaderTest::testShouldHandleNullAndNoneTag() {

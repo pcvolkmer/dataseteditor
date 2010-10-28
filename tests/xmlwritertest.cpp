@@ -76,6 +76,7 @@ void XmlWriterTest::testShouldFailOnEmptyFilename() {
     } catch ( XmlWriterException e ) {
         //nop
     }
+    delete ds;
 }
 void XmlWriterTest::testShouldCreateXMLStringWithNullValue() {
     DataSet * ds = new DataSet();

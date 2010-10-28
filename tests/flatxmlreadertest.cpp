@@ -107,7 +107,7 @@ void FlatXmlReaderTest::testShouldFailOnEmptyFilename() {
 void FlatXmlReaderTest::testShouldFailOnCorruptFile() {
     DataSet * ds;
     try {
-      DataSet * ds = FlatXmlReader::fromString( "fail" );
+        ds = FlatXmlReader::fromString( "fail" );
         QFAIL ( "XmlReader should throw exception if file is corrupt!" );
     } catch ( XmlReaderException e ) {
         //nop
@@ -122,4 +122,6 @@ void FlatXmlReaderTest::testShouldReadCorrectButEmptyFile() {
     int actual = ds->countTables();
 
     QCOMPARE (actual, expected);
+    
+    delete ds;
 }
