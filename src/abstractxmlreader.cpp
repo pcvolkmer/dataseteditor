@@ -22,8 +22,10 @@
 
 AbstractXmlReader::AbstractXmlReader(QByteArray data)
         : _doc(new QDomDocument()) {
-    if (! this->_doc->setContent(data))
+    if (! this->_doc->setContent(data)) {
+        delete this->_doc;
         throw XmlReaderException();
+    }
 }
 
 AbstractXmlReader::~AbstractXmlReader() {

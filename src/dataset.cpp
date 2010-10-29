@@ -24,6 +24,9 @@ DataSet::DataSet() {
 }
 
 DataSet::~DataSet() {
+  foreach(DataTable * datatable, this->tables()) {
+    this->remove(datatable);
+  }
 }
 
 void DataSet::add ( DataTable * table ) {

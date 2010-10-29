@@ -64,7 +64,6 @@ void XmlWriterTest::testShouldCreateXMLString() {
     QCOMPARE ( actual, expected );
 
     delete ds;
-    delete dt;
     delete xmlWriter;
 }
 
@@ -101,7 +100,7 @@ void XmlWriterTest::testShouldCreateXMLStringWithNullValue() {
     dt->appendRow ( row );
 
     QString expected = QString ( "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" )
-                       +QString ( "<dataset>\n" )
+                       + QString ( "<dataset>\n" )
                        + QString ( "    <table name=\"Test1\">\n" )
                        + QString ( "        <column>A</column>\n" )
                        + QString ( "        <column>B</column>\n" )
@@ -125,6 +124,5 @@ void XmlWriterTest::testShouldCreateXMLStringWithNullValue() {
     QCOMPARE ( actual, expected );
 
     delete ds;
-    delete dt;
     delete xmlWriter;
 }

@@ -32,8 +32,11 @@ int FileValidator::validateXmlDatasetErrorLine(QByteArray data) {
     if (! schema.isValid()) return false;
 
     QXmlSchemaValidator validator(schema);
-    FileValidatorMessageHandler * fileValidatorMessageHandler = new FileValidatorMessageHandler();
-    validator.setMessageHandler(fileValidatorMessageHandler);
-    if (validator.validate(data)) return 0;
-    return fileValidatorMessageHandler->errorLine();
+    std::auto_ptr<FileValidatorMessageHandler> fileValidatorMessageHandler(new FileValidatorMessageHandler());
+    validator.setMessageHandler(fileValidatorMessageHandler.get());
+    if (validator.validate(data)) {
+        return 0;
+    }
+    int line = fileValidatorMessageHandler->errorLine();
+    return line;
 }

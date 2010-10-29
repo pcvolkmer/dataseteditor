@@ -54,7 +54,6 @@ void FlatXmlWriterTest::testShouldCreateXMLString() {
     QCOMPARE ( actual, expected );
 
     delete ds;
-    delete dt;
     delete xmlWriter;
 }
 

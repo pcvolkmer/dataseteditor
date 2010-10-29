@@ -31,7 +31,6 @@ void DataSetTest::testShouldReturnTableCount() {
     QCOMPARE ( actual, expected );
 
     delete ds;
-    delete dt;
 }
 
 void DataSetTest::testShouldReturnNameOfTables() {
@@ -52,8 +51,6 @@ void DataSetTest::testShouldReturnNameOfTables() {
     QCOMPARE ( actual, expected );
 
     delete ds;
-    delete dtA;
-    delete dtB;
 }
 
 void DataSetTest::testShouldReturnTable() {
@@ -70,8 +67,6 @@ void DataSetTest::testShouldReturnTable() {
     QCOMPARE ( actual, expected );
 
     delete ds;
-    delete dtA;
-    delete dtB;
 }
 
 void DataSetTest::testShouldDeleteTable() {
@@ -97,7 +92,6 @@ void DataSetTest::testShouldDeleteTable() {
     QCOMPARE ( actualCount, expectedCount );
 
     delete ds;
-    delete dtB;
 }
 
 void DataSetTest::testShouldRenameTable() {
@@ -119,6 +113,4 @@ void DataSetTest::testShouldRenameTable() {
     QCOMPARE ( actual, expected );
 
     delete ds;
-    delete dtA;
-    delete dtB;
 }

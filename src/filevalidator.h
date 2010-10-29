@@ -24,6 +24,7 @@
 #include <QtCore>
 #include <QtXml>
 #include <QtXmlPatterns>
+#include <memory>
 #include "filevalidatormessagehandler.h"
 
 /** @brief The FileValidator class provides a validator for XML dataset files.
