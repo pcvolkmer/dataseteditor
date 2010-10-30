@@ -72,6 +72,10 @@ XmlReader::XmlReader(QByteArray data)
     if (!FileValidator::validateXmlDataset (data)) throw XmlReaderException();
 }
 
+XmlReader::~XmlReader() {
+    delete this->_p;
+}
+
 DataSet * XmlReader::readFromFile(QString fileName) {
     if (fileName.isEmpty()) throw XmlReaderException();
 

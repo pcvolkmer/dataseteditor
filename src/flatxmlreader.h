@@ -37,6 +37,7 @@ public:
      * @see AbstractXmlReader::AbstractXmlReader
      */
     FlatXmlReader ( QByteArray data );
+    ~FlatXmlReader ();
 
     /** Reads data from file into an DataSet object.
      * It uses XmlReader::parse() to parse the file.

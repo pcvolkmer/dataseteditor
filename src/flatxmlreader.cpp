@@ -63,6 +63,10 @@ FlatXmlReader::FlatXmlReader ( QByteArray data )
         _p(new FlatXmlReaderPrivate(this)) {
 }
 
+FlatXmlReader::~FlatXmlReader() {
+    delete this->_p;
+}
+
 DataSet * FlatXmlReader::readFromFile ( QString fileName ) {
     if ( fileName.isEmpty() ) throw XmlReaderException();
 

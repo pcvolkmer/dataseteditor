@@ -57,7 +57,9 @@ void DataTable::insertRow ( QList<QString> values, int row, InsertMode mode ) {
 }
 
 void DataTable::deleteRow ( int row ) {
-    this->_model->takeRow ( row );
+    foreach(QStandardItem * item, this->_model->takeRow ( row )) {
+      delete item; 
+    }
 }
 
 void DataTable::appendColumn ( QString name ) {
