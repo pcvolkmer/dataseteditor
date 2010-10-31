@@ -67,46 +67,34 @@ QString XmlReaderTest::emptyXmlDataString() {
 void XmlReaderTest::testShouldReturnTableNames() {
     QString data = this->xmlDataString();
     DataSet * ds = XmlReader::fromString( data.toUtf8() );
-
     QList<QString> expected;
     expected.append ( "Test1" );
     expected.append ( "Test2" );
     expected.append ( "Test3" );
-
     QList<QString> actual = ds->tableNames();
-
     QCOMPARE ( actual, expected );
-
     delete ds;
 }
 
 void XmlReaderTest::testShouldReturnTableColumnNames() {
     QString data = this->xmlDataString();
     DataSet * ds = XmlReader::fromString( data.toUtf8() );
-
     QList<QString> expected;
     expected.append ( "A" );
     expected.append ( "B" );
-
     QList<QString> actual = ds->table ( "Test1" )->columnNames();
-
     QCOMPARE ( actual, expected );
-
     delete ds;
 }
 
 void XmlReaderTest::testShouldReturnTableRow() {
     QString data = this->xmlDataString();
     DataSet * ds = XmlReader::fromString( data.toUtf8() );
-
     QList<QString> expected;
     expected.append ( "Test5" );
     expected.append ( "Test6" );
-
     QList<QString> actual = ds->table ( "Test2" )->fetchRow ( 0 );
-
     QCOMPARE ( actual, expected );
-
     delete ds;
 }
 
@@ -133,27 +121,20 @@ void XmlReaderTest::testShouldFailOnCorruptFile() {
 void XmlReaderTest::testShouldReadCorrectButEmptyFile() {
     QString data = this->emptyXmlDataString();
     DataSet * ds = XmlReader::fromString( data.toUtf8() );
-
     int expected = 0;
     int actual = ds->countTables();
-
     QCOMPARE (actual, expected);
-    
     delete ds;
 }
 
 void XmlReaderTest::testShouldHandleNullAndNoneTag() {
     QString data = this->xmlDataString();
     DataSet * ds = XmlReader::fromString( data.toUtf8() );
-
     QList<QString> expected;
     expected.append ( "" );
     expected.append ( "Test9" );
     expected.append ( "" );
-
     QList<QString> actual = ds->table ( "Test3" )->fetchRow ( 0 );
-
     QCOMPARE ( actual, expected );
-
     delete ds;
 }

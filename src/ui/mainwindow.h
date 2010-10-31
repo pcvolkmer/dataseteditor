@@ -68,7 +68,7 @@ private:
         TEXTUAL_MODE
     };
 
-    DataSet * ds;
+    DataSet * _ds;
     QString _activeTableName;
     QAbstractItemModel * _emptyModel;
     bool _datasetChanged;

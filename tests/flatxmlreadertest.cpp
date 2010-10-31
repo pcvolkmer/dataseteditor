@@ -37,60 +37,44 @@ QString FlatXmlReaderTest::emptyXmlDataString() {
 void FlatXmlReaderTest::testShouldReturnTableNames() {
     QString data = this->xmlDataString();
     DataSet * ds = FlatXmlReader::fromString( data.toUtf8() );
-
     QList<QString> expected;
     expected.append ( "Table1" );
     expected.append ( "Table2" );
-
     QList<QString> actual = ds->tableNames();
-
     QCOMPARE ( actual, expected );
-
     delete ds;
 }
 
 void FlatXmlReaderTest::testShouldReturnTableColumnNames() {
     QString data = this->xmlDataString();
     DataSet * ds = FlatXmlReader::fromString( data.toUtf8() );
-
     QList<QString> expected;
     expected.append ( "A" );
     expected.append ( "B" );
-
     QList<QString> actual = ds->table ( "Table1" )->columnNames();
-
     QCOMPARE ( actual, expected );
-
     delete ds;
 }
 
 void FlatXmlReaderTest::testShouldReturnTableRow() {
     QString data = this->xmlDataString();
     DataSet * ds = FlatXmlReader::fromString( data.toUtf8() );
-
     QList<QString> expected;
     expected.append ( "Test5" );
     expected.append ( "Test6" );
-
     QList<QString> actual = ds->table ( "Table2" )->fetchRow ( 0 );
-
     QCOMPARE ( actual, expected );
-
     delete ds;
 }
 
 void FlatXmlReaderTest::testShouldReturnCorrectColumnOrder() {
     QString data = this->xmlDataString();
     DataSet * ds = FlatXmlReader::fromString( data.toUtf8() );
-
     QList<QString> expected;
     expected.append ( "Test7" );
     expected.append ( "Test8" );
-
     QList<QString> actual = ds->table ( "Table2" )->fetchRow ( 1 );
-
     QCOMPARE ( actual, expected );
-
     delete ds;
 }
 
@@ -117,11 +101,8 @@ void FlatXmlReaderTest::testShouldFailOnCorruptFile() {
 void FlatXmlReaderTest::testShouldReadCorrectButEmptyFile() {
     QString data = this->emptyXmlDataString();
     DataSet * ds = FlatXmlReader::fromString( data.toUtf8() );
-
     int expected = 0;
     int actual = ds->countTables();
-
     QCOMPARE (actual, expected);
-    
     delete ds;
 }

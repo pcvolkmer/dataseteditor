@@ -26,10 +26,8 @@ XmlWriter::XmlWriter ( DataSet * ds )
 
 void XmlWriter::saveToFile ( QString fileName, DataSet * ds ) {
     if ( fileName.isEmpty() ) throw XmlWriterException();
-
     XmlWriter xmlWriter ( ds );
     if ( AbstractXmlWriter::storeFile ( fileName, xmlWriter.xml() ) ) return;
-
     throw XmlWriterException();
 }
 
@@ -49,7 +47,6 @@ QDomDocument XmlWriter::tableDocument ( DataTable * dt ) {
         column.appendChild ( name );
         table.appendChild ( column );
     }
-
     int count = dt->rowCount();
     for ( int i = 0; i < count; i++ ) {
         QDomElement row = doc.createElement ( "row" );
@@ -72,8 +69,6 @@ QDomDocument XmlWriter::tableDocument ( DataTable * dt ) {
         }
         table.appendChild ( row );
     }
-
     doc.appendChild ( table );
-
     return doc;
 }

@@ -32,13 +32,9 @@ public:
         QString tableName = entry.tagName();
         DataTable * dt = NULL;
         QList<QString> rowValues;
-
-        if ( ! _parent->_ds->isTable ( tableName ) ) {
-            dt = new DataTable ( tableName );
-        } else {
-            dt = _parent->_ds->table ( tableName );
-        }
-
+        dt = _parent->_ds->isTable ( tableName )
+             ? _parent->_ds->table ( tableName )
+             : new DataTable ( tableName );
         QDomNamedNodeMap attributes = entry.attributes();
         for ( unsigned int i=0; i<attributes.length(); i++ ) {
             QString columnName = attributes.item ( i ).nodeName();
@@ -69,7 +65,6 @@ FlatXmlReader::~FlatXmlReader() {
 
 DataSet * FlatXmlReader::readFromFile ( QString fileName ) {
     if ( fileName.isEmpty() ) throw XmlReaderException();
-
     QFile file ( fileName );
     if ( file.open ( QIODevice::ReadOnly ) ) {
         FlatXmlReader xmlReader ( file.readAll() );
@@ -87,7 +82,6 @@ DataSet* FlatXmlReader::fromString(QString data) {
 
 DataSet * FlatXmlReader::parse() {
     QDomElement docElem = this->_doc->documentElement();
-
     if ( docElem.tagName() != "dataset" ) throw XmlReaderException();
     this->_ds = new DataSet();
     QDomNode node = docElem.firstChild();

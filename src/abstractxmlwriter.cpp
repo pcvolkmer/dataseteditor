@@ -40,11 +40,10 @@ bool AbstractXmlWriter::storeFile ( QString fileName, QByteArray content ) {
 
 QByteArray AbstractXmlWriter::xml() {
     QDomNode dataset = this->_doc->createElement ( "dataset" );
-
     foreach ( DataTable * dt, this->_ds->tables() ) {
         dataset.appendChild ( this->tableDocument ( dt ) );
     }
-
     this->_doc->appendChild ( dataset );
-    return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" + this->_doc->toByteArray(documentIntend);
+    return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+           + this->_doc->toByteArray(documentIntend);
 }

@@ -24,9 +24,9 @@ DataSet::DataSet() {
 }
 
 DataSet::~DataSet() {
-  foreach(DataTable * datatable, this->tables()) {
-    this->remove(datatable);
-  }
+    foreach(DataTable * datatable, this->tables()) {
+        this->remove(datatable);
+    }
 }
 
 void DataSet::add ( DataTable * table ) {
@@ -46,7 +46,6 @@ DataTable* DataSet::table ( QString name ) {
     foreach ( DataTable * dt, this->_tables ) {
         if ( dt->name() == name ) return dt;
     }
-
     return 0;
 }
 

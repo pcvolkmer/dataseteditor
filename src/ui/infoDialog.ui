@@ -187,7 +187,6 @@ Copyright (c) 2010  Paul-Christian Volkmer</string>
  </widget>
  <resources>
   <include location="../resources/resources.qrc"/>
-  <include location="../ressources/ressources.qrc"/>
  </resources>
  <connections/>
 </ui>

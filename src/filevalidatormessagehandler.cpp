@@ -20,7 +20,12 @@
 
 #include "filevalidatormessagehandler.h"
 
-void FileValidatorMessageHandler::handleMessage(QtMsgType, const QString&, const QUrl&, const QSourceLocation& sourceLocation) {
+void FileValidatorMessageHandler::handleMessage(
+    QtMsgType,
+    const QString&,
+    const QUrl&,
+    const QSourceLocation& sourceLocation
+) {
     // Do nothing to suppress any messages from QXmlSchemaValidator
     this->_sourceLocation = sourceLocation;
 }

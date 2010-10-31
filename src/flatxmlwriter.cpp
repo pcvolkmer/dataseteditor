@@ -26,11 +26,8 @@ FlatXmlWriter::FlatXmlWriter ( DataSet * ds )
 
 void FlatXmlWriter::saveToFile ( QString fileName, DataSet * ds ) {
     if ( fileName.isEmpty() ) throw XmlWriterException();
-
     FlatXmlWriter xmlWriter ( ds );
-
     if ( AbstractXmlWriter::storeFile ( fileName, xmlWriter.xml() ) ) return;
-
     throw XmlWriterException();
 }
 
@@ -38,7 +35,6 @@ QDomDocument FlatXmlWriter::tableDocument ( DataTable * dt ) {
     QDomDocument doc;
     QList<QString> columnNames = dt->columnNames();
     int count = dt->rowCount();
-
     for ( int i = 0; i < count; i++ ) {
         QDomElement line = doc.createElement ( dt->name() );
         int col = 0;
@@ -47,6 +43,5 @@ QDomDocument FlatXmlWriter::tableDocument ( DataTable * dt ) {
         }
         doc.appendChild ( line );
     }
-
     return doc;
 }

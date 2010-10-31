@@ -24,7 +24,6 @@ DataTable::DataTable ( QString name )
         : _name(name), _model(new QStandardItemModel()) {
 }
 
-
 DataTable::~DataTable() {
     delete this->_model;
 }
@@ -50,15 +49,13 @@ void DataTable::insertRow ( QList<QString> values, int row, InsertMode mode ) {
     foreach ( QString value, values ) {
         items.append ( new QStandardItem ( value ) );
     }
-
     if ( mode == DataTable::INSERT_AFTER_ACTUAL ) row++;
-
     this->_model->insertRow ( row,items );
 }
 
 void DataTable::deleteRow ( int row ) {
     foreach(QStandardItem * item, this->_model->takeRow ( row )) {
-      delete item; 
+        delete item;
     }
 }
 
@@ -113,11 +110,7 @@ QList<QString> DataTable::fetchRow ( int row ) {
     QList<QStandardItem*> items = this->_model->takeRow ( row );
     this->_model->insertRow ( row,items );
     foreach ( QStandardItem *item, items ) {
-        if ( item != NULL ) {
-            values.append ( item->text() );
-        } else {
-            values.append ( NULL );
-        }
+        values.append( item != NULL ? item->text() : NULL );
     }
     return values;
 }

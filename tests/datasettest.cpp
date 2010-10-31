@@ -22,95 +22,68 @@
 
 void DataSetTest::testShouldReturnTableCount() {
     DataSet * ds = new DataSet();
-
     DataTable * dt = new DataTable ( "Test1" );
     ds->add ( dt );
-
     int expected = 1;
     int actual = ds->countTables();
     QCOMPARE ( actual, expected );
-
     delete ds;
 }
 
 void DataSetTest::testShouldReturnNameOfTables() {
     DataSet * ds = new DataSet();
-
     DataTable * dtA = new DataTable ( "Test1" );
     ds->add ( dtA );
-
     DataTable * dtB = new DataTable ( "Test2" );
     ds->add ( dtB );
-
     QList<QString> expected;
     expected.append ( "Test1" );
     expected.append ( "Test2" );
-
     QList<QString> actual = ds->tableNames();
-
     QCOMPARE ( actual, expected );
-
     delete ds;
 }
 
 void DataSetTest::testShouldReturnTable() {
     DataSet * ds = new DataSet();
-
     DataTable * dtA = new DataTable ( "Test1" );
     ds->add ( dtA );
-
     DataTable * dtB = new DataTable ( "Test2" );
     ds->add ( dtB );
-
     QString expected = dtB->name();
     QString actual = ds->table ( "Test2" )->name();
     QCOMPARE ( actual, expected );
-
     delete ds;
 }
 
 void DataSetTest::testShouldDeleteTable() {
     DataSet * ds = new DataSet();
-
     DataTable * dtA = new DataTable ( "Test1" );
     ds->add ( dtA );
-
     DataTable * dtB = new DataTable ( "Test2" );
     ds->add ( dtB );
-
     ds->remove ( ds->table ( "Test1" ) );
-
     QList<QString> expected;
     expected.append ( "Test2" );
     QList<QString> actual = ds->tableNames();
-
     QCOMPARE ( actual, expected );
-
     int expectedCount = 1;
     int actualCount = ds->countTables();
-
     QCOMPARE ( actualCount, expectedCount );
-
     delete ds;
 }
 
 void DataSetTest::testShouldRenameTable() {
     DataSet * ds = new DataSet();
-
     DataTable * dtA = new DataTable ( "Test1" );
     ds->add ( dtA );
     DataTable * dtB = new DataTable ( "Test3" );
     ds->add ( dtB );
-
     ds->table ( "Test3" )->rename ( "Test2" );
-
     QList<QString> expected;
     expected.append ( "Test1" );
     expected.append ( "Test2" );
-
     QList<QString> actual = ds->tableNames();
-
     QCOMPARE ( actual, expected );
-
     delete ds;
 }

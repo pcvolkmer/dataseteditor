@@ -23,10 +23,8 @@
 InfoDialog::InfoDialog ( QWidget* parent, Qt::WFlags fl )
         : QDialog ( parent, fl ), Ui::InfoDialog() {
     setupUi ( this );
-
     QFile license ( ":others/others/license" );
     license.open ( QIODevice::ReadOnly );
-
     this->licenseBrowser->setText ( license.readAll() );
     this->versionLabel->setText ( "DataSetEditor "
                                   + QString::number ( VERSION_MAJOR,10 )

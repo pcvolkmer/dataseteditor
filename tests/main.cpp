@@ -31,22 +31,16 @@ int main ( int argc, char** argv ) {
     QApplication app(argc, argv);
     DataSetTest dst;
     QTest::qExec ( &dst,argc,argv );
-
     DataTableTest dtt;
     QTest::qExec ( &dtt,argc,argv );
-
     XmlReaderTest xrt;
     QTest::qExec ( &xrt,argc,argv );
-
     XmlWriterTest xwt;
     QTest::qExec ( &xwt,argc,argv );
-
     FlatXmlReaderTest fxrt;
     QTest::qExec ( &fxrt,argc,argv );
-
     FlatXmlWriterTest fxwt;
     QTest::qExec ( &fxwt,argc,argv );
-    
     FileValidatorTest fvt;
     QTest::qExec ( &fvt,argc,argv );
 }

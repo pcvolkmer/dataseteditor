@@ -52,7 +52,6 @@ QString ElementNameDialog::getCreatedElementName() {
     contents.insert ( ElementNameDialog::DIALOG_ACCEPT_LABEL, tr ( "Create" ) );
     ElementNameDialog dlg ( contents, elementName );
     dlg.exec();
-
     QString result = *elementName;
     delete elementName;
     return result;

@@ -28,11 +28,14 @@ int FileValidator::validateXmlDatasetErrorLine(QByteArray data) {
     QFile schemaFile(":schema/schema/dataset.xsd");
     schemaFile.open ( QIODevice::ReadOnly );
     QXmlSchema schema;
-    if (! schema.load(schemaFile.readAll())) return false;
-    if (! schema.isValid()) return false;
-
+    if (
+        ! schema.load(schemaFile.readAll())
+        || ! schema.isValid()
+    ) return false;
     QXmlSchemaValidator validator(schema);
-    std::auto_ptr<FileValidatorMessageHandler> fileValidatorMessageHandler(new FileValidatorMessageHandler());
+    std::auto_ptr<FileValidatorMessageHandler> fileValidatorMessageHandler(
+        new FileValidatorMessageHandler()
+    );
     validator.setMessageHandler(fileValidatorMessageHandler.get());
     if (validator.validate(data)) {
         return 0;

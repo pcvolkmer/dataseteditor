@@ -31,7 +31,6 @@ public:
     DataTable * parseTable(QDomElement table) {
         DataTable * dt = new DataTable(table.attribute("name"));
         QDomNode node = table.firstChild();
-
         QList<QString> columnNames;
         while (!node.isNull()) {
             if (node.toElement().tagName() == "column") {
@@ -56,7 +55,6 @@ public:
             node = node.nextSibling();
         }
         dt->setColumnNames(columnNames);
-
         return dt;
     }
 
@@ -78,7 +76,6 @@ XmlReader::~XmlReader() {
 
 DataSet * XmlReader::readFromFile(QString fileName) {
     if (fileName.isEmpty()) throw XmlReaderException();
-
     QFile file(fileName);
     if (file.open(QIODevice::ReadOnly)) {
         XmlReader xmlReader(file.readAll());
@@ -96,7 +93,6 @@ DataSet * XmlReader::fromString(QString data) {
 
 DataSet * XmlReader::parse() {
     QDomElement docElem = this->_doc->documentElement();
-
     if (docElem.tagName() != "dataset") throw XmlReaderException();
     this->_ds = new DataSet();
     QDomNode node = docElem.firstChild();
