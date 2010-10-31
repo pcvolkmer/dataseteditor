@@ -42,14 +42,13 @@ SET(schema_RCCS
   resources/schema.qrc
 )
 
-
 qt4_wrap_ui(dataseteditor_UIS_H ${dataseteditor_UIS})
 qt4_add_resources(dataseteditor_RCC_SRCS ${dataseteditor_RCCS})
 qt4_add_resources(schema_RCC_SRCS ${schema_RCCS})
 qt4_wrap_cpp(dataseteditor_SRCS ${dataseteditor_MOC_SRCS})
 include_directories(${CMAKE_CURRENT_BINARY_DIR})
 
-add_executable(dataseteditor 
+add_executable(dataseteditor WIN32
   ${dataseteditor_SRCS} 
   ${dataseteditor_UIS_H} 
   ${dataseteditor_RCC_SRCS}
@@ -60,22 +59,35 @@ add_library(xmldataset SHARED
   ${schema_RCC_SRCS}
 )
 
-target_link_libraries(dataseteditor 
+target_link_libraries(dataseteditor
   ${QT_QTCORE_LIBRARY} 
   ${QT_QTGUI_LIBRARY}
+  ${QT_QTXML_LIBRARY}
+  ${QT_QTXMLPATTERNS_LIBRARY}
   xmldataset
 )
 
 target_link_libraries(xmldataset
+  ${QT_QTCORE_LIBRARY} 
+  ${QT_QTGUI_LIBRARY}
   ${QT_QTXML_LIBRARY}
   ${QT_QTXMLPATTERNS_LIBRARY}
 )
 
-INSTALL(TARGETS dataseteditor
-  RUNTIME DESTINATION /opt/dataseteditor
-  #ARCHIVE DESTINATION /usr/lib
-)
+IF (UNIX)
+  INSTALL(TARGETS dataseteditor
+    RUNTIME DESTINATION /opt/dataseteditor
+  )
+  INSTALL(TARGETS xmldataset
+    LIBRARY DESTINATION /usr/lib
+  )
+ENDIF (UNIX)
 
-INSTALL(TARGETS xmldataset
-  LIBRARY DESTINATION /usr/lib
-)
+IF (WIN32)
+  INSTALL(TARGETS dataseteditor
+    RUNTIME DESTINATION .
+  )
+  INSTALL(TARGETS xmldataset
+    DESTINATION .
+  )
+ENDIF (WIN32)
