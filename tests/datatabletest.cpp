@@ -218,3 +218,12 @@ void DataTableTest::testShouldDeleteRow() {
 
     delete dt;
 }
+
+void DataTableTest::testShouldRenameTable() {
+    DataTable * dtA = new DataTable ( "Test1" );
+    dtA->rename ( "Test2" );
+    QString expected( "Test2" );
+    QString actual = dtA->name();
+    QCOMPARE ( actual, expected );
+    delete dtA;
+}

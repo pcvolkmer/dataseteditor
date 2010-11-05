@@ -41,6 +41,7 @@ private slots:
     void testShouldRenameColumn();
     void testShouldReturnInsertedRow();
     void testShouldDeleteRow();
+    void testShouldRenameTable();
 };
 
 #endif

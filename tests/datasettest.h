@@ -36,7 +36,6 @@ private slots:
     void testShouldReturnNameOfTables();
     void testShouldReturnTable();
     void testShouldDeleteTable();
-    void testShouldRenameTable();
 };
 
 #endif
