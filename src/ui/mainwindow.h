@@ -79,7 +79,7 @@ private:
     void updateTreeWidget();
     void updateTableToolBar();
     void setTableSelected ( bool selected );
-    void setWindowState(WindowState state);
+    void setWindowState( WindowState state );
 };
 
 #endif

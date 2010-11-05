@@ -33,6 +33,8 @@ MainWindow::MainWindow ( QWidget* parent, Qt::WFlags fl )
 MainWindow::~MainWindow() {
     delete this->_emptyModel;
     delete this->_ds;
+    delete this->_settings;
+    delete this->_highlighter;
 }
 
 void MainWindow::openFile(QString fileName) {
@@ -49,6 +51,12 @@ void MainWindow::openFile(QString fileName) {
     } catch ( XmlReaderException e ) {
         QMessageBox::warning ( 0,"File-Error","Unable to parse file!" );
         this->_ds = new DataSet();
+        QFile file(fileName);
+        if (file.open(QIODevice::ReadOnly)) {
+            this->tabWidget->setCurrentIndex(1);
+            this->plainXmlEdit->setText(file.readAll());
+            file.close();
+        }
         return;
     }
     this->plainXmlEdit->setText( XmlWriter::toString(this->_ds) );
@@ -147,22 +155,7 @@ void MainWindow::on_actionLoad_triggered() {
                        tr ( "Open Dataset" ),
                        "./",
                        tr ( "XML Dataset (*.xml);;All Files (*.*)" ) );
-    if ( fileName.isEmpty() ) return;
-    this->tableView->clearSpans();
-    try {
-        delete this->_ds;
-        this->_ds = XmlReader::readFromFile ( fileName );
-        this->updateTreeWidget();
-        this->_settings->setValue("lastLoadedFile",fileName);
-        this->_actualFileName->clear();
-        this->_actualFileName->insert(0,fileName);
-        this->_datasetChanged = false;
-    } catch ( XmlReaderException e ) {
-        QMessageBox::warning ( 0,"File-Error","Unable to parse file!" );
-        this->_ds = new DataSet();
-        return;
-    }
-    this->plainXmlEdit->setText( XmlWriter::toString(this->_ds) );
+    this->openFile(fileName);
 }
 
 void MainWindow::on_actionSave_triggered() {
