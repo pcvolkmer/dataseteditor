@@ -29,18 +29,49 @@
 
 int main ( int argc, char** argv ) {
     QApplication app(argc, argv);
-    DataSetTest dst;
-    QTest::qExec ( &dst,argc,argv );
-    DataTableTest dtt;
-    QTest::qExec ( &dtt,argc,argv );
-    XmlReaderTest xrt;
-    QTest::qExec ( &xrt,argc,argv );
-    XmlWriterTest xwt;
-    QTest::qExec ( &xwt,argc,argv );
-    FlatXmlReaderTest fxrt;
-    QTest::qExec ( &fxrt,argc,argv );
-    FlatXmlWriterTest fxwt;
-    QTest::qExec ( &fxwt,argc,argv );
-    FileValidatorTest fvt;
-    QTest::qExec ( &fvt,argc,argv );
+
+    if (QString(argv[argc-1]) == "DataSetTest") {
+        DataSetTest dst;
+        QTest::qExec ( &dst,argc-1,argv );
+    }
+    else if (QString(argv[argc-1]) == "DataTableTest") {
+        DataTableTest dtt;
+        QTest::qExec ( &dtt,argc-1,argv );
+    }
+    else if (QString(argv[argc-1]) == "XmlReaderTest") {
+        XmlReaderTest xrt;
+        QTest::qExec ( &xrt,argc-1,argv );
+    }
+    else if (QString(argv[argc-1]) == "XmlWriterTest") {
+        XmlWriterTest xwt;
+        QTest::qExec ( &xwt,argc-1,argv );
+    }
+    else if (QString(argv[argc-1]) == "FlatXmlReaderTest") {
+        FlatXmlReaderTest fxrt;
+        QTest::qExec ( &fxrt,argc-1,argv );
+    }
+    else if (QString(argv[argc-1]) == "FlatXmlWriterTest") {
+        FlatXmlWriterTest fxwt;
+        QTest::qExec ( &fxwt,argc-1,argv );
+    }
+    else if (QString(argv[argc-1]) == "FileValidatorTest") {
+        FileValidatorTest fvt;
+        QTest::qExec ( &fvt,argc-1,argv );
+    }
+    else {
+        DataSetTest dst;
+        QTest::qExec ( &dst,argc,argv );
+        DataTableTest dtt;
+        QTest::qExec ( &dtt,argc,argv );
+        XmlReaderTest xrt;
+        QTest::qExec ( &xrt,argc,argv );
+        XmlWriterTest xwt;
+        QTest::qExec ( &xwt,argc,argv );
+        FlatXmlReaderTest fxrt;
+        QTest::qExec ( &fxrt,argc,argv );
+        FlatXmlWriterTest fxwt;
+        QTest::qExec ( &fxwt,argc,argv );
+        FileValidatorTest fvt;
+        QTest::qExec ( &fvt,argc,argv );
+    }
 }
