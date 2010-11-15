@@ -4,7 +4,7 @@ find_package(Qt4 REQUIRED)
 
 set(VERSION_MAJOR 0)
 set(VERSION_MINOR 1)
-set(VERSION_RELEASE 20101105)
+set(VERSION_RELEASE 20101115)
 
 set(EXECUTABLE_OUTPUT_PATH
   ${CMAKE_CURRENT_BINARY_DIR}/bin
@@ -52,7 +52,15 @@ IF (WIN32)
     DESTINATION .
   )
   SET(WINQTFILES
-    ${CMAKE_CURRENT_BINARY_DIR}/
+    # This part should contain DLL files to be included in package e.g.:
+    #${CMAKE_CURRENT_BINARY_DIR}/lib/libgcc_s_dw2-1.dll
+    #${CMAKE_CURRENT_BINARY_DIR}/lib/libstdc++-6.dll
+    #${CMAKE_CURRENT_BINARY_DIR}/lib/mingwm10.dll
+    #${CMAKE_CURRENT_BINARY_DIR}/lib/QtCore4.dll
+    #${CMAKE_CURRENT_BINARY_DIR}/lib/QtGui4.dll
+    #${CMAKE_CURRENT_BINARY_DIR}/lib/QtXml4.dll
+    #${CMAKE_CURRENT_BINARY_DIR}/lib/QtXmlPatterns4.dll
+    #${CMAKE_CURRENT_BINARY_DIR}/lib/QtNetwork4.dll
   )
   INSTALL(FILES ${WINQTFILES}
     DESTINATION .
@@ -88,7 +96,8 @@ IF (WIN32)
   SET(CPACK_NSIS_PACKAGE_NAME "DataSetEditor")
   SET(CPACK_NSIS_DISPLAY_NAME "DataSetEditor")
   SET(CPACK_NSIS_CONTACT "${CPACK_PACKAGE_VENDOR}")
-  set(CPACK_NSIS_EXTRA_INSTALL_COMMANDS "CreateShortCut \\\"$DESKTOP\\\\DataSetEditor.lnk\\\" \\\"$INSTDIR\\\\dataseteditor.exe\\\"")
-  set(CPACK_NSIS_EXTRA_UNINSTALL_COMMANDS "Delete \\\"$DESKTOP\\\\DataSetEditor.lnk\\\"")
+  SET(CPACK_PACKAGE_EXECUTABLES  ..\\\\dataseteditor;DataSetEditor)
+  SET(CPACK_CREATE_DESKTOP_LINKS ..\\\\dataseteditor)
+  SET(CPACK_PACKAGE_INSTALL_DIRECTORY dataseteditor)
 ENDIF (WIN32)
 INCLUDE(CPack)
