@@ -48,13 +48,10 @@ qt4_add_resources(schema_RCC_SRCS ${schema_RCCS})
 qt4_wrap_cpp(dataseteditor_SRCS ${dataseteditor_MOC_SRCS})
 include_directories(${CMAKE_CURRENT_BINARY_DIR})
 
-add_executable(dataseteditor WIN32
+add_executable(dataseteditor MACOSX_BUNDLE WIN32
   ${dataseteditor_SRCS} 
   ${dataseteditor_UIS_H} 
   ${dataseteditor_RCC_SRCS}
-)
-
-add_library(xmldataset SHARED
   ${dataseteditor_LIBSRCS}
   ${schema_RCC_SRCS}
 )
@@ -64,30 +61,27 @@ target_link_libraries(dataseteditor
   ${QT_QTGUI_LIBRARY}
   ${QT_QTXML_LIBRARY}
   ${QT_QTXMLPATTERNS_LIBRARY}
-  xmldataset
 )
 
-target_link_libraries(xmldataset
-  ${QT_QTCORE_LIBRARY} 
-  ${QT_QTGUI_LIBRARY}
-  ${QT_QTXML_LIBRARY}
-  ${QT_QTXMLPATTERNS_LIBRARY}
-)
+IF(APPLE)
+  SET (CMAKE_CXX_FLAGS "-mmacosx-version-min=10.5") 
+  INSTALL(CODE
+    "SET(BUNDLE
+      \"\${CMAKE_INSTALL_PREFIX}/../..\"
+    )"
+  )
+  INSTALL(CODE "EXECUTE_PROCESS(COMMAND macdeployqt ./bin/dataseteditor.app)")
+  INSTALL(TARGETS dataseteditor BUNDLE DESTINATION ../../../)
+ENDIF(APPLE)
 
-IF (UNIX)
+IF (UNIX AND NOT APPLE)
   INSTALL(TARGETS dataseteditor
     RUNTIME DESTINATION /opt/dataseteditor
   )
-  INSTALL(TARGETS xmldataset
-    LIBRARY DESTINATION /usr/lib
-  )
-ENDIF (UNIX)
+ENDIF (UNIX AND NOT APPLE)
 
 IF (WIN32)
   INSTALL(TARGETS dataseteditor
     RUNTIME DESTINATION .
-  )
-  INSTALL(TARGETS xmldataset
-    DESTINATION .
   )
 ENDIF (WIN32)

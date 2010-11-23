@@ -128,14 +128,11 @@
        <layout class="QGridLayout" name="gridLayout_3">
         <item row="0" column="0">
          <widget class="QTextEdit" name="plainXmlEdit">
-          <property name="font">
-           <font>
-            <family>Monospace</family>
-            <pointsize>8</pointsize>
-           </font>
-          </property>
           <property name="acceptDrops">
            <bool>false</bool>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">font-family: courier;</string>
           </property>
           <property name="readOnly">
            <bool>false</bool>
@@ -157,7 +154,7 @@
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>19</height>
+     <height>22</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuHelp">

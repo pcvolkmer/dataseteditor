@@ -11,7 +11,16 @@ DataSetEditor is a graphical editor for XML based dataset files used by phpUnit 
 
 Building DataSetEditor
 **********************
-DataSetEditor is built using Qt (http://www.qtsoftware.com), version 4.5.3 as the minimum
-required version.
+DataSetEditor is built using Qt (http://www.qtsoftware.com), version 4.6.0 as the minimum required version.
 
-You should be able to build DataSetEditor on many plattforms by using cmake <http://www.cmake.org>
+You should be able to build DataSetEditor on many plattforms by using cmake <http://www.cmake.org> by typing:
+
+$ cd dataseteditor
+$ cmake ./
+$ make
+
+To create packages for your platform additionally type in:
+
+$ cpack [-G <package type>]
+
+followed by optional package type you would like to create.
