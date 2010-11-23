@@ -270,7 +270,9 @@ void MainWindow::on_actionEditColumn_triggered() {
     int column = this->tableView->currentIndex().column();
     if ( column >= 0 ) {
         QString columnName = ElementNameDialog::getRenamedElementName();
-        this->_ds->table ( this->_activeTableName )->renameColumn ( columnName, column );
+		if ( ! columnName.isEmpty() ) {
+			this->_ds->table ( this->_activeTableName )->renameColumn ( columnName, column );
+		}
         this->_datasetChanged = true;
     }
 }
