@@ -1,0 +1,6 @@
+* Wed Nov 24 2010 Paul-Christian Volkmer <pcvolkmer@users.sourceforge.net>
+  Release of version 0.2 with some bugfixes and changes for CMake an CPack
+  - Fixed renaming of table columns
+  - Fixed encoding problem when switching from gui to textual edit mode
+  - Prepared CMake files to create packages for several platforms
+  

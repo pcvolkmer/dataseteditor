@@ -33,7 +33,7 @@ void XmlWriter::saveToFile ( QString fileName, DataSet * ds ) {
 
 QString XmlWriter::toString( DataSet * ds ) {
     XmlWriter xmlWriter ( ds );
-    return xmlWriter.xml();
+    return QString::fromUtf8(xmlWriter.xml());
 }
 
 QDomDocument XmlWriter::tableDocument ( DataTable * dt ) {

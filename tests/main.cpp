@@ -30,6 +30,8 @@
 int main ( int argc, char** argv ) {
     QApplication app(argc, argv);
 
+    Q_INIT_RESOURCE(schema);
+
     if (QString(argv[argc-1]) == "DataSetTest") {
         DataSetTest dst;
         QTest::qExec ( &dst,argc-1,argv );

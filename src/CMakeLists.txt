@@ -52,6 +52,9 @@ add_executable(dataseteditor MACOSX_BUNDLE WIN32
   ${dataseteditor_SRCS} 
   ${dataseteditor_UIS_H} 
   ${dataseteditor_RCC_SRCS}
+)
+
+add_library(xmldataset STATIC
   ${dataseteditor_LIBSRCS}
   ${schema_RCC_SRCS}
 )
@@ -61,6 +64,7 @@ target_link_libraries(dataseteditor
   ${QT_QTGUI_LIBRARY}
   ${QT_QTXML_LIBRARY}
   ${QT_QTXMLPATTERNS_LIBRARY}
+  xmldataset
 )
 
 IF(APPLE)
