@@ -21,7 +21,8 @@
 #include "filevalidatortest.h"
 
 QString FileValidatorTest::xmlWithNullValue() {
-    return QString ( "<dataset>\n" )
+    return QString ( "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" )
+           + QString ( "<dataset>\n" )
            + QString ( " <table name=\"Test1\">\n" )
            + QString ( "  <column>A</column>\n" )
            + QString ( "  <column>B</column>\n" )
@@ -38,7 +39,8 @@ QString FileValidatorTest::xmlWithNullValue() {
 }
 
 QString FileValidatorTest::xmlWithMissingTablename() {
-    return QString ( "<dataset>\n" )
+    return QString ( "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" )
+           + QString ( "<dataset>\n" )
            + QString ( " <table>\n" )
            + QString ( "  <column>A</column>\n" )
            + QString ( "  <column>B</column>\n" )
@@ -55,7 +57,8 @@ QString FileValidatorTest::xmlWithMissingTablename() {
 }
 
 QString FileValidatorTest::xmlWithEmptyTablename() {
-    return QString ( "<dataset>\n" )
+    return QString ( "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" )
+           + QString ( "<dataset>\n" )
            + QString ( " <table name=\"\">\n" )
            + QString ( "  <column>A</column>\n" )
            + QString ( "  <column>B</column>\n" )

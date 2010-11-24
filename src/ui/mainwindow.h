@@ -27,6 +27,8 @@
 #include "ui_mainWindow.h"
 #include "elementnamedialog.h"
 #include "infodialog.h"
+#include "sqlconnector.h"
+#include "databaseconnectdialog.h"
 #include "xmlsyntaxhighlighter.h"
 
 class MainWindow : public QMainWindow, private Ui::MainWindow {
@@ -61,6 +63,8 @@ protected slots:
     void on_actionAbout_triggered();
     void on_actionQuit_triggered();
     void on_tabWidget_currentChanged(int index);
+    void on_actionConnectToDatabase_triggered();
+    void onDbTablesComboBox_currentIndexChanged(QString);
 
 private:
     enum WindowState {
@@ -75,6 +79,8 @@ private:
     XmlSyntaxHighlighter * _highlighter;
     QSettings * _settings;
     QString * _actualFileName;
+    QList<QString> * _dbSettings;
+    QComboBox * _dbTablesComboBox;
 
     void updateTreeWidget();
     void updateTableToolBar();

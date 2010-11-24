@@ -29,7 +29,7 @@ InfoDialog::InfoDialog ( QWidget* parent, Qt::WFlags fl )
     this->versionLabel->setText ( "DataSetEditor "
                                   + QString::number ( VERSION_MAJOR,10 )
                                   + "." + QString::number ( VERSION_MINOR,10 )
-                                  + "-" + QString::number ( VERSION_RELEASE,10 )
+                                  + "." + QString::number ( VERSION_RELEASE,10 )
                                 );
 }
 

@@ -28,6 +28,19 @@ MainWindow::MainWindow ( QWidget* parent, Qt::WFlags fl )
     this->_settings = new QSettings("DataSetEditor","DataSetEditor");
     this->_actualFileName = new QString();
     this->_highlighter = new XmlSyntaxHighlighter(this->plainXmlEdit->document());
+
+    this->_dbSettings = new QList<QString>();
+    this->_dbTablesComboBox = new QComboBox();
+    this->_dbTablesComboBox->addItem("Select table to add ...");
+    this->_dbTablesComboBox->setEnabled(false);
+    connect(
+        _dbTablesComboBox,
+        SIGNAL(currentIndexChanged(QString)),
+        this,
+        SLOT(onDbTablesComboBox_currentIndexChanged(QString))
+    );
+    this->_dbTablesComboBox->setMinimumWidth(200);
+    this->dbConnectorToolBar->addWidget(this->_dbTablesComboBox);
 }
 
 MainWindow::~MainWindow() {
@@ -35,6 +48,8 @@ MainWindow::~MainWindow() {
     delete this->_ds;
     delete this->_settings;
     delete this->_highlighter;
+    delete this->_dbSettings;
+    SqlConnector::destroy();
 }
 
 void MainWindow::openFile(QString fileName) {
@@ -270,7 +285,9 @@ void MainWindow::on_actionEditColumn_triggered() {
     int column = this->tableView->currentIndex().column();
     if ( column >= 0 ) {
         QString columnName = ElementNameDialog::getRenamedElementName();
-        this->_ds->table ( this->_activeTableName )->renameColumn ( columnName, column );
+        if ( ! columnName.isEmpty() ) {
+            this->_ds->table ( this->_activeTableName )->renameColumn ( columnName, column );
+        }
         this->_datasetChanged = true;
     }
 }
@@ -397,4 +414,27 @@ void MainWindow::on_plainXmlEdit_textChanged() {
     extraSelection.format.setBackground( QColor::fromRgb(255,220,200) );
     extraSelections.append(extraSelection);
     this->plainXmlEdit->setExtraSelections(extraSelections);
+}
+
+void MainWindow::on_actionConnectToDatabase_triggered() {
+    DatabaseConnectDialog * dcd = new DatabaseConnectDialog(this->_dbSettings);
+    dcd->exec();
+    SqlConnector dbConnector = SqlConnector::instance((SqlConnector::Type)this->_dbSettings->at(2).toInt());
+    dbConnector.connect(
+        this->_dbSettings->at(0),
+        this->_dbSettings->at(1),
+        this->_dbSettings->at(4),
+        this->_dbSettings->at(5)
+    );
+
+    this->_dbTablesComboBox->setEnabled(true);
+
+    foreach(QString tabelName, dbConnector.tables()) {
+        this->_dbTablesComboBox->addItem(tabelName);
+    }
+}
+
+void MainWindow::onDbTablesComboBox_currentIndexChanged(QString tableName) {
+    this->_ds->add(SqlConnector::instance().createDataTable(tableName));
+    this->updateTreeWidget();
 }
