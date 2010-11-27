@@ -30,11 +30,15 @@ MainWindow::MainWindow ( QWidget* parent, Qt::WFlags fl )
     this->_highlighter = new XmlSyntaxHighlighter(this->plainXmlEdit->document());
     this->restoreGeometry(this->windowGeometrySettings());
 
+    this->tableView->setContextMenuPolicy(Qt::NoContextMenu);
+    foreach (QAction * action, this->tablesToolBar->actions()) {
+        this->tableView->addAction(action);
+    }
+
     this->_dbSettings = new QList<QString>();
     this->_dbSettings->append(this->_settings->value("dbName").toString());
     this->_dbSettings->append(this->_settings->value("dbHost").toString());
     this->_dbSettings->append(this->_settings->value("dbDriver").toString());
-
 
     this->_dbTablesComboBox = new QComboBox();
     this->_dbTablesComboBox->addItem("Select table to add ...");
@@ -121,7 +125,11 @@ void MainWindow::setTableSelected ( bool selected ) {
     this->actionRemoveTable->setEnabled ( selected );
     this->tableNameButton->setEnabled ( selected );
     this->tableNameEdit->setEnabled ( selected );
-    if ( !selected ) this->tableView->setModel ( this->_emptyModel );
+    this->tableView->setContextMenuPolicy(Qt::ActionsContextMenu);
+    if ( !selected ) {
+        this->tableView->setModel ( this->_emptyModel );
+        this->tableView->setContextMenuPolicy(Qt::NoContextMenu);
+    }
 }
 
 void MainWindow::setWindowState(MainWindow::WindowState state) {
@@ -175,7 +183,7 @@ void MainWindow::on_tableNameButton_clicked() {
     this->updateTreeWidget();
 }
 
-void MainWindow::on_tableView_clicked() {
+void MainWindow::on_tableView_pressed() {
     this->updateTableToolBar();
 }
 
