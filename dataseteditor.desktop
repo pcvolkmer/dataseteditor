@@ -5,6 +5,7 @@ Name=DataSetEditor
 GenericName=DataSetEditor
 Comment=Dataseteditor for xml dataset files
 Exec=/opt/dataseteditor/dataseteditor
+Icon=/opt/dataseteditor/dataseteditor.svg
 Terminal=false
 Categories=Development;
 X-SuSE-translate=false

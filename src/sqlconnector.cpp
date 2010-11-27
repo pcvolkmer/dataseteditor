@@ -124,7 +124,8 @@ QList< SqlConnector::Type > SqlConnector::availableDrivers() {
     if (qtDrivers.contains("QDB2")) result.append(SqlConnector::DB2);
     if (qtDrivers.contains("QMYSQL")) result.append(SqlConnector::MYSQL);
     if (qtDrivers.contains("QPSQL")) result.append(SqlConnector::PSQL);
-    if (qtDrivers.contains("QSQLITE")) result.append(SqlConnector::SQLITE);
-    if (qtDrivers.contains("QSQLITE2")) result.append(SqlConnector::SQLITE2);
+    // Do not connect to SQLite until connect dialog is able to handle this.
+    //if (qtDrivers.contains("QSQLITE")) result.append(SqlConnector::SQLITE);
+    //if (qtDrivers.contains("QSQLITE2")) result.append(SqlConnector::SQLITE2);
     return result;
 }

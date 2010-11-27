@@ -70,7 +70,7 @@ void MainWindow::openFile(QString fileName) {
         this->_actualFileName->insert(0,fileName);
         this->_datasetChanged = false;
     } catch ( XmlReaderException e ) {
-        QMessageBox::warning ( 0,"File-Error","Unable to parse file!" );
+        QMessageBox::warning ( 0,"File-Error","Unable to parse file" );
         this->_ds = new DataSet();
         QFile file(fileName);
         if (file.open(QIODevice::ReadOnly)) {
@@ -203,7 +203,7 @@ void MainWindow::on_actionSave_triggered() {
     try {
         XmlWriter::saveToFile ( fileName, this->_ds );
     } catch ( XmlWriterException e ) {
-        QMessageBox::warning ( 0,"File-Error","Unable to write file!" );
+        QMessageBox::warning ( 0,"File-Error","Unable to write file" );
         return;
     }
 }
@@ -220,7 +220,7 @@ void MainWindow::on_actionSaveAs_triggered() {
     try {
         XmlWriter::saveToFile ( fileName, this->_ds );
     } catch ( XmlWriterException e ) {
-        QMessageBox::warning ( 0,"File-Error","Unable to write file!" );
+        QMessageBox::warning ( 0,"File-Error","Unable to write file" );
         return;
     }
 }
@@ -234,7 +234,7 @@ void MainWindow::on_actionExportFlatXML_triggered() {
     try {
         FlatXmlWriter::saveToFile ( fileName, this->_ds );
     } catch ( XmlWriterException e ) {
-        QMessageBox::warning ( 0,"File-Error","Unable to write file!" );
+        QMessageBox::warning ( 0,"File-Error","Unable to write file" );
         return;
     }
 }
@@ -251,7 +251,7 @@ void MainWindow::on_actionImportFlatXML_triggered() {
         this->_ds = FlatXmlReader::readFromFile ( fileName );
         this->updateTreeWidget();
     } catch ( XmlReaderException e ) {
-        QMessageBox::warning ( 0,"File-Error","Unable to parse file!" );
+        QMessageBox::warning ( 0,"File-Error","Unable to parse file" );
         this->_ds = new DataSet();
         return;
     }
@@ -441,7 +441,12 @@ void MainWindow::on_actionConnectToDatabase_triggered() {
                          this->_dbSettings->at(5)
                      );
 
-    if (this->_dbSettings->at(3) == "TRUE" && connected) {
+    if (!connected) {
+        QMessageBox::warning ( 0,"Database-Error","Unable to connect to database" );
+        return;
+    }
+
+    if (this->_dbSettings->at(3) == "TRUE") {
         this->_settings->setValue("dbName",this->_dbSettings->at(0));
         this->_settings->setValue("dbHost",this->_dbSettings->at(1));
         this->_settings->setValue("dbDriver",this->_dbSettings->at(2));
