@@ -72,6 +72,14 @@ target_link_libraries(dataseteditor
   xmldataset
 )
 
+target_link_libraries(xmldataset
+  ${QT_QTCORE_LIBRARY} 
+  ${QT_QTGUI_LIBRARY}
+  ${QT_QTSQL_LIBRARY}
+  ${QT_QTXML_LIBRARY}
+  ${QT_QTXMLPATTERNS_LIBRARY}
+)
+
 IF(APPLE)
   SET (CMAKE_CXX_FLAGS "-mmacosx-version-min=10.5") 
   INSTALL(CODE

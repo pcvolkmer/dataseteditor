@@ -89,10 +89,11 @@ QList< QString > SqlConnector::tables() {
     if (! db.open()) return result;
     foreach (QString tableName, db.tables(QSql::Tables)) {
         QSqlRecord record = db.record(tableName);
-        if (record.count() > 0) {
+        if (record.count() > 0 && !result.contains(tableName)) {
             result.append(tableName);
         }
     }
+    qSort(result);
     return result;
 }
 
