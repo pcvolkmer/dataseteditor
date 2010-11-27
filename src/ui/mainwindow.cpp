@@ -31,6 +31,11 @@ MainWindow::MainWindow ( QWidget* parent, Qt::WFlags fl )
     this->restoreGeometry(this->windowGeometrySettings());
 
     this->_dbSettings = new QList<QString>();
+    this->_dbSettings->append(this->_settings->value("dbName").toString());
+    this->_dbSettings->append(this->_settings->value("dbHost").toString());
+    this->_dbSettings->append(this->_settings->value("dbDriver").toString());
+
+
     this->_dbTablesComboBox = new QComboBox();
     this->_dbTablesComboBox->addItem("Select table to add ...");
     this->_dbTablesComboBox->setEnabled(false);
@@ -429,12 +434,18 @@ void MainWindow::on_actionConnectToDatabase_triggered() {
     DatabaseConnectDialog * dcd = new DatabaseConnectDialog(this->_dbSettings);
     dcd->exec();
     SqlConnector dbConnector = SqlConnector::instance((SqlConnector::Type)this->_dbSettings->at(2).toInt());
-    dbConnector.connect(
-        this->_dbSettings->at(0),
-        this->_dbSettings->at(1),
-        this->_dbSettings->at(4),
-        this->_dbSettings->at(5)
-    );
+    bool connected = dbConnector.connect(
+                         this->_dbSettings->at(0),
+                         this->_dbSettings->at(1),
+                         this->_dbSettings->at(4),
+                         this->_dbSettings->at(5)
+                     );
+
+    if (this->_dbSettings->at(3) == "TRUE" && connected) {
+        this->_settings->setValue("dbName",this->_dbSettings->at(0));
+        this->_settings->setValue("dbHost",this->_dbSettings->at(1));
+        this->_settings->setValue("dbDriver",this->_dbSettings->at(2));
+    }
 
     this->_dbTablesComboBox->setEnabled(true);
 

@@ -29,6 +29,14 @@ DatabaseConnectDialog::DatabaseConnectDialog(
     foreach(SqlConnector::Type driver, SqlConnector::availableDrivers()) {
         this->driverType->addItem(this->dbDriverName(driver));
     }
+    this->dbName->setText(this->_settings->at(0));
+    this->dbHost->setText(this->_settings->at(1));
+    this->driverType->setCurrentIndex(
+        this->driverType->findText(
+            this->dbDriverName((SqlConnector::Type)this->_settings->at(2).toInt())
+        )
+    );
+    this->_settings->clear();
 }
 
 void DatabaseConnectDialog::on_connectButton_clicked() {
