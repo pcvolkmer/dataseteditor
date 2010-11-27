@@ -28,6 +28,7 @@ MainWindow::MainWindow ( QWidget* parent, Qt::WFlags fl )
     this->_settings = new QSettings("DataSetEditor","DataSetEditor");
     this->_actualFileName = new QString();
     this->_highlighter = new XmlSyntaxHighlighter(this->plainXmlEdit->document());
+    this->restoreGeometry(this->windowGeometrySettings());
 
     this->_dbSettings = new QList<QString>();
     this->_dbTablesComboBox = new QComboBox();
@@ -133,6 +134,14 @@ void MainWindow::setWindowState(MainWindow::WindowState state) {
         break;
     }
     this->updateTableToolBar();
+}
+
+void MainWindow::closeEvent( QCloseEvent * event ) {
+    this->_settings->setValue("geometry", this->saveGeometry());
+}
+
+QByteArray MainWindow::windowGeometrySettings() {
+    return this->_settings->value("geometry").toByteArray();
 }
 
 void MainWindow::on_treeWidget_itemClicked ( QTreeWidgetItem * item, int column ) {

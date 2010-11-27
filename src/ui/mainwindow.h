@@ -86,6 +86,8 @@ private:
     void updateTableToolBar();
     void setTableSelected ( bool selected );
     void setWindowState( WindowState state );
+    void closeEvent( QCloseEvent * event );
+    QByteArray windowGeometrySettings();
 };
 
 #endif
