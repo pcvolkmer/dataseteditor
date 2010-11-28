@@ -88,6 +88,7 @@ private:
     void setWindowState( WindowState state );
     void closeEvent( QCloseEvent * event );
     QByteArray windowGeometrySettings();
+    void readDbSettings();
 };
 
 #endif

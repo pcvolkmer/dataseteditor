@@ -35,10 +35,7 @@ MainWindow::MainWindow ( QWidget* parent, Qt::WFlags fl )
         this->tableView->addAction(action);
     }
 
-    this->_dbSettings = new QList<QString>();
-    this->_dbSettings->append(this->_settings->value("dbName").toString());
-    this->_dbSettings->append(this->_settings->value("dbHost").toString());
-    this->_dbSettings->append(this->_settings->value("dbDriver").toString());
+    this->readDbSettings();
 
     this->_dbTablesComboBox = new QComboBox();
     this->_dbTablesComboBox->addItem("Select table to add ...");
@@ -155,6 +152,13 @@ void MainWindow::closeEvent( QCloseEvent * event ) {
 
 QByteArray MainWindow::windowGeometrySettings() {
     return this->_settings->value("geometry").toByteArray();
+}
+
+void MainWindow::readDbSettings() {
+    this->_dbSettings = new QList<QString>();
+    this->_dbSettings->append(this->_settings->value("dbName").toString());
+    this->_dbSettings->append(this->_settings->value("dbHost").toString());
+    this->_dbSettings->append(this->_settings->value("dbDriver").toString());
 }
 
 void MainWindow::on_treeWidget_itemClicked ( QTreeWidgetItem * item, int column ) {
@@ -443,9 +447,10 @@ void MainWindow::on_actionConnectToDatabase_triggered() {
     dcd->exec();
 
     if (this->_dbSettings->empty()) {
+        this->readDbSettings();
         return;
     }
-    
+
     SqlConnector dbConnector = SqlConnector::instance((SqlConnector::Type)this->_dbSettings->at(2).toInt());
     bool connected = dbConnector.connect(
                          this->_dbSettings->at(0),

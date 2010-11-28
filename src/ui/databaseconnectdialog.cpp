@@ -25,7 +25,12 @@ DatabaseConnectDialog::DatabaseConnectDialog(
     Qt::WFlags fl
 ) : QDialog(parent, fl), Ui::DatabaseConnectDialog() {
     setupUi(this);
+    
     this->_settings = settings;
+    if (this->_settings->empty()) {
+        return;
+    }
+    
     foreach(SqlConnector::Type driver, SqlConnector::availableDrivers()) {
         this->driverType->addItem(this->dbDriverName(driver));
     }
