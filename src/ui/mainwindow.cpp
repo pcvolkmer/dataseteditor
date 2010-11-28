@@ -441,6 +441,11 @@ void MainWindow::on_plainXmlEdit_textChanged() {
 void MainWindow::on_actionConnectToDatabase_triggered() {
     DatabaseConnectDialog * dcd = new DatabaseConnectDialog(this->_dbSettings);
     dcd->exec();
+
+    if (this->_dbSettings->empty()) {
+        return;
+    }
+    
     SqlConnector dbConnector = SqlConnector::instance((SqlConnector::Type)this->_dbSettings->at(2).toInt());
     bool connected = dbConnector.connect(
                          this->_dbSettings->at(0),
