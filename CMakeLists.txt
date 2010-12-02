@@ -113,7 +113,7 @@ IF (APPLE)
   SET(CPACK_GENERATOR  "Bundle")
   SET(CPACK_BUNDLE_NAME "dataseteditor")
   SET(CPACK_BUNDLE_PLIST ${CMAKE_CURRENT_BINARY_DIR}/Info.plist)
-  SET(CPACK_BUNDLE_ICON ${CMAKE_CURRENT_BINARY_DIR}/src/resources/dataseteditor.icns)
+  SET(CPACK_BUNDLE_ICON ${CMAKE_CURRENT_BINARY_DIR}/src/resources/images/dataseteditor.icns)
 ENDIF (APPLE)
 INCLUDE(CPack)
 
