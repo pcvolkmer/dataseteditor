@@ -52,6 +52,16 @@ qt4_add_resources(schema_RCC_SRCS ${schema_RCCS})
 qt4_wrap_cpp(dataseteditor_SRCS ${dataseteditor_MOC_SRCS})
 include_directories(${CMAKE_CURRENT_BINARY_DIR})
 
+IF( MINGW )
+  ADD_CUSTOM_COMMAND( OUTPUT dataseteditoricon.rc.obj
+    COMMAND windres.exe -I${CMAKE_CURRENT_SOURCE_DIR} -i${CMAKE_CURRENT_SOURCE_DIR}/resources/dataseteditoricon.rc 
+	-o dataseteditoricon.rc.obj
+  )
+  SET(dataseteditor_SRCS ${dataseteditor_SRCS} ${CMAKE_CURRENT_BINARY_DIR}/dataseteditoricon.rc.obj)
+ELSE( MINGW )
+  SET(dataseteditor_SRCS ${dataseteditor_SRCS} dataseteditoricon.rc)
+ENDIF( MINGW )
+
 add_executable(dataseteditor MACOSX_BUNDLE WIN32
   ${dataseteditor_SRCS} 
   ${dataseteditor_UIS_H} 

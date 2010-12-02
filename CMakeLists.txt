@@ -6,7 +6,7 @@ find_package(Qt4 REQUIRED)
 
 set(VERSION_MAJOR 0)
 set(VERSION_MINOR 3)
-set(VERSION_RELEASE 20101128)
+set(VERSION_RELEASE 20101202)
 
 set(EXECUTABLE_OUTPUT_PATH
   ${CMAKE_CURRENT_BINARY_DIR}/bin
@@ -62,14 +62,14 @@ IF (WIN32)
   )
   SET(WINQTFILES
     # This part should contain DLL files to be included in package e.g.:
-    #${CMAKE_CURRENT_BINARY_DIR}/lib/libgcc_s_dw2-1.dll
-    #${CMAKE_CURRENT_BINARY_DIR}/lib/libstdc++-6.dll
-    #${CMAKE_CURRENT_BINARY_DIR}/lib/mingwm10.dll
-    #${CMAKE_CURRENT_BINARY_DIR}/lib/QtCore4.dll
-    #${CMAKE_CURRENT_BINARY_DIR}/lib/QtGui4.dll
-    #${CMAKE_CURRENT_BINARY_DIR}/lib/QtXml4.dll
-    #${CMAKE_CURRENT_BINARY_DIR}/lib/QtXmlPatterns4.dll
-    #${CMAKE_CURRENT_BINARY_DIR}/lib/QtNetwork4.dll
+    ${CMAKE_CURRENT_BINARY_DIR}/lib/libgcc_s_dw2-1.dll
+    ${CMAKE_CURRENT_BINARY_DIR}/lib/libstdc++-6.dll
+    ${CMAKE_CURRENT_BINARY_DIR}/lib/mingwm10.dll
+    ${CMAKE_CURRENT_BINARY_DIR}/lib/QtCore4.dll
+    ${CMAKE_CURRENT_BINARY_DIR}/lib/QtGui4.dll
+    ${CMAKE_CURRENT_BINARY_DIR}/lib/QtXml4.dll
+    ${CMAKE_CURRENT_BINARY_DIR}/lib/QtXmlPatterns4.dll
+    ${CMAKE_CURRENT_BINARY_DIR}/lib/QtNetwork4.dll
   )
   INSTALL(FILES ${WINQTFILES}
     DESTINATION .
@@ -113,7 +113,7 @@ IF (APPLE)
   SET(CPACK_GENERATOR  "Bundle")
   SET(CPACK_BUNDLE_NAME "dataseteditor")
   SET(CPACK_BUNDLE_PLIST ${CMAKE_CURRENT_BINARY_DIR}/Info.plist)
-  SET(CPACK_BUNDLE_ICON ${CMAKE_CURRENT_BINARY_DIR}/Info.plist)
+  SET(CPACK_BUNDLE_ICON ${CMAKE_CURRENT_BINARY_DIR}/src/resources/dataseteditor.icns)
 ENDIF (APPLE)
 INCLUDE(CPack)
 
