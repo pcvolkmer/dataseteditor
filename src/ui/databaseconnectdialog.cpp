@@ -29,7 +29,6 @@ DatabaseConnectDialog::DatabaseConnectDialog(
     if (this->_settings->empty()) {
         return;
     }
-    
     foreach(SqlConnector::Type driver, SqlConnector::availableDrivers()) {
         this->driverType->addItem(this->dbDriverName(driver));
     }
@@ -67,6 +66,9 @@ QString DatabaseConnectDialog::dbDriverName(SqlConnector::Type type) {
     case SqlConnector::MYSQL:
         return "MySQL 5.0 or greater";
         break;
+    case SqlConnector::MARIADB:
+        return "MariaDB";
+        break;
     case SqlConnector::PSQL:
         return "PostgreSQL 8.0 or greater";
         break;
@@ -82,6 +84,7 @@ QString DatabaseConnectDialog::dbDriverName(SqlConnector::Type type) {
 SqlConnector::Type DatabaseConnectDialog::dbDriverType(QString itemText) {
     if (itemText == "IBM DB2") return SqlConnector::DB2;
     if (itemText == "MySQL 5.0 or greater") return SqlConnector::MYSQL;
+    if (itemText == "MariaDB") return SqlConnector::MARIADB;
     if (itemText == "PostgreSQL 8.0 or greater") return SqlConnector::PSQL;
     if (itemText == "SQLite 3 or greater") return SqlConnector::SQLITE;
     if (itemText == "SQLite 2") return SqlConnector::SQLITE2;

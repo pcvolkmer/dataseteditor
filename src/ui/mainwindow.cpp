@@ -44,10 +44,10 @@ MainWindow::MainWindow ( QWidget* parent )
     this->_dbTablesComboBox->addItem("Select table to add ...");
     this->_dbTablesComboBox->setEnabled(false);
     connect(
-        _dbTablesComboBox,
-        SIGNAL(currentIndexChanged(QString)),
+        this->_dbTablesComboBox,
+        &QComboBox::currentTextChanged,
         this,
-        SLOT(onDbTablesComboBox_currentIndexChanged(QString))
+        &MainWindow::onDbTablesComboBox_currentIndexChanged
     );
     this->_dbTablesComboBox->setMinimumWidth(200);
     this->dbConnectorToolBar->addWidget(this->_dbTablesComboBox);

@@ -24,7 +24,7 @@ SqlConnector * SqlConnector::_instance = 0;
 
 SqlConnector::SqlConnector(SqlConnector::Type type) {
     QSqlDatabase::removeDatabase("default");
-    QSqlDatabase::addDatabase(this->dbQtTypeName(type),"default");
+    this->type = type;
 }
 
 SqlConnector & SqlConnector::instance(SqlConnector::Type type) {
@@ -57,6 +57,9 @@ QString SqlConnector::dbQtTypeName(SqlConnector::Type type) {
     case MYSQL:
         return "QMYSQL";
         break;
+    case MARIADB:
+        return "QMARIADB";
+        break;
     case PSQL:
         return "QPSQL";
         break;
@@ -70,12 +73,22 @@ QString SqlConnector::dbQtTypeName(SqlConnector::Type type) {
 }
 
 bool SqlConnector::connect(QString dbName, QString dbHost, QString dbUser, QString dbPasswd) {
-    QSqlDatabase db = QSqlDatabase::database("default");
+    QSqlDatabase db = QSqlDatabase::addDatabase(this->dbQtTypeName(this->type), "default");
     db.setDatabaseName(dbName);
     db.setHostName(dbHost);
+    if (dbHost.contains(":"))
+    {
+        auto parts = dbHost.split(":");
+        if (parts.size() > 1 && parts.at(1).toInt() > 0)
+        {
+            db.setHostName(parts.at(0));
+            db.setPort(parts.at(1).toInt());
+        }
+    }
     db.setUserName(dbUser);
     db.setPassword(dbPasswd);
     if (db.open()) return true;
+    qDebug() << db.connectOptions();
     return false;
 }
 
@@ -123,6 +136,7 @@ QList< SqlConnector::Type > SqlConnector::availableDrivers() {
     QList<QString> qtDrivers = QSqlDatabase::drivers();
     if (qtDrivers.contains("QDB2")) result.append(SqlConnector::DB2);
     if (qtDrivers.contains("QMYSQL")) result.append(SqlConnector::MYSQL);
+    if (qtDrivers.contains("QMARIADB")) result.append(SqlConnector::MARIADB);
     if (qtDrivers.contains("QPSQL")) result.append(SqlConnector::PSQL);
     // Do not connect to SQLite until connect dialog is able to handle this.
     //if (qtDrivers.contains("QSQLITE")) result.append(SqlConnector::SQLITE);

@@ -18,13 +18,13 @@
  *   along with DataSetEditor.  If not, see <http://www.gnu.org/licenses/>.
  ***************************************************************************/
 
-#include <QtGui>
-
 #include "ui/mainwindow.h"
 
 int main ( int argc, char *argv[] ) {
     QApplication app ( argc, argv );
-    
+
+    qputenv("MARIADB_TLS_DISABLE_PEER_VERIFICATION","1");
+
     Q_INIT_RESOURCE(resources);
 
     MainWindow mainWindow;

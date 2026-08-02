@@ -30,6 +30,7 @@ public:
     enum Type {
         DB2,
         MYSQL,
+        MARIADB,
         PSQL,
         SQLITE,
         SQLITE2
@@ -61,6 +62,8 @@ private:
     bool isDriverAvailable(SqlConnector::Type type);
 
     QString dbQtTypeName(SqlConnector::Type type);
+
+    Type type;
 };
 
 #endif
