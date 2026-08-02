@@ -21,21 +21,18 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
-#include <QMainWindow>
-#include <QtGui>
+#include <QComboBox>
+#include <QFileDialog>
+#include <QMessageBox>
 #include <XmlDataSet>
 #include "ui_mainWindow.h"
 #include "elementnamedialog.h"
-#include "infodialog.h"
-#include "sqlconnector.h"
-#include "databaseconnectdialog.h"
-#include "xmlsyntaxhighlighter.h"
 
 class MainWindow : public QMainWindow, private Ui::MainWindow {
     Q_OBJECT
 
 public:
-    MainWindow ( QWidget* parent = 0, Qt::WFlags fl = 0 );
+    MainWindow ( QWidget* parent = 0 );
     ~MainWindow();
 
     void openFile(QString fileName);
@@ -76,7 +73,6 @@ private:
     QString _activeTableName;
     QAbstractItemModel * _emptyModel;
     bool _datasetChanged;
-    XmlSyntaxHighlighter * _highlighter;
     QSettings * _settings;
     QString * _actualFileName;
     QList<QString> * _dbSettings;

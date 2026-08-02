@@ -1,10 +1,7 @@
-include(${QT_USE_FILE})
-
 set(dataseteditor_SRCS
   ui/elementnamedialog.cpp
   ui/infodialog.cpp
   ui/mainwindow.cpp
-  ui/xmlsyntaxhighlighter.cpp
   ui/databaseconnectdialog.cpp
   main.cpp
 )
@@ -18,8 +15,6 @@ set(dataseteditor_LIBSRCS
   flatxmlwriter.cpp
   xmlreader.cpp 
   xmlwriter.cpp
-  filevalidator.cpp
-  filevalidatormessagehandler.cpp
   sqlconnector.cpp
 )
 
@@ -46,10 +41,8 @@ SET(schema_RCCS
   resources/schema.qrc
 )
 
-qt4_wrap_ui(dataseteditor_UIS_H ${dataseteditor_UIS})
-qt4_add_resources(dataseteditor_RCC_SRCS ${dataseteditor_RCCS})
-qt4_add_resources(schema_RCC_SRCS ${schema_RCCS})
-qt4_wrap_cpp(dataseteditor_SRCS ${dataseteditor_MOC_SRCS})
+qt_add_resources(dataseteditor_RCC_SRCS ${dataseteditor_RCCS})
+
 include_directories(${CMAKE_CURRENT_BINARY_DIR})
 
 IF( WIN32 AND MINGW )
@@ -65,7 +58,7 @@ ENDIF( WIN32 AND NOT MINGW )
 
 add_executable(dataseteditor MACOSX_BUNDLE WIN32
   ${dataseteditor_SRCS} 
-  ${dataseteditor_UIS_H} 
+  ${dataseteditor_UIS_H}
   ${dataseteditor_RCC_SRCS}
 )
 
@@ -75,20 +68,18 @@ add_library(xmldataset STATIC
 )
 
 target_link_libraries(dataseteditor
-  ${QT_QTCORE_LIBRARY} 
-  ${QT_QTGUI_LIBRARY}
-  ${QT_QTSQL_LIBRARY}
-  ${QT_QTXML_LIBRARY}
-  ${QT_QTXMLPATTERNS_LIBRARY}
+  Qt6::Core
+  Qt6::Widgets
+  Qt6::Xml
+  Qt6::Sql
   xmldataset
 )
 
 target_link_libraries(xmldataset
-  ${QT_QTCORE_LIBRARY} 
-  ${QT_QTGUI_LIBRARY}
-  ${QT_QTSQL_LIBRARY}
-  ${QT_QTXML_LIBRARY}
-  ${QT_QTXMLPATTERNS_LIBRARY}
+  Qt6::Core
+  Qt6::Widgets
+  Qt6::Xml
+  Qt6::Sql
 )
 
 IF(APPLE)

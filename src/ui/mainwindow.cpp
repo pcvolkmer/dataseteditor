@@ -20,14 +20,17 @@
 
 #include "mainwindow.h"
 
-MainWindow::MainWindow ( QWidget* parent, Qt::WFlags fl )
-        : QMainWindow ( parent, fl ), Ui::MainWindow() {
+#include "databaseconnectdialog.h"
+#include "infodialog.h"
+#include "sqlconnector.h"
+
+MainWindow::MainWindow ( QWidget* parent )
+        : QMainWindow ( parent ), Ui::MainWindow() {
     setupUi ( this );
     this->_emptyModel = new QStandardItemModel();
     this->_ds = new DataSet();
     this->_settings = new QSettings("DataSetEditor","DataSetEditor");
     this->_actualFileName = new QString();
-    this->_highlighter = new XmlSyntaxHighlighter(this->plainXmlEdit->document());
     this->restoreGeometry(this->windowGeometrySettings());
 
     this->tableView->setContextMenuPolicy(Qt::NoContextMenu);
@@ -54,7 +57,6 @@ MainWindow::~MainWindow() {
     delete this->_emptyModel;
     delete this->_ds;
     delete this->_settings;
-    delete this->_highlighter;
     delete this->_dbSettings;
     SqlConnector::destroy();
 }
@@ -204,7 +206,7 @@ void MainWindow::on_actionSave_triggered() {
     this->tabWidget->setCurrentIndex(0);
     this->tabWidget->setCurrentIndex(tabIndex);
     QString fileName;
-    fileName.append(this->_actualFileName);
+    fileName.append(*this->_actualFileName);
     if (this->_actualFileName->isEmpty()) {
         fileName = QFileDialog::getSaveFileName ( this,
                    tr ( "Save Dataset" ),
@@ -422,19 +424,10 @@ void MainWindow::on_tabWidget_currentChanged(int index) {
 }
 
 void MainWindow::on_plainXmlEdit_textChanged() {
-    if (FileValidator::validateXmlDataset(this->plainXmlEdit->toPlainText().toUtf8())) {
-        QList<QTextEdit::ExtraSelection> extraSelections;
-        this->plainXmlEdit->setExtraSelections(extraSelections);
-        return;
-    }
     QList<QTextEdit::ExtraSelection> extraSelections;
     QTextEdit::ExtraSelection extraSelection;
     extraSelection.cursor = this->plainXmlEdit->textCursor();
-    int errorLine = FileValidator::validateXmlDatasetErrorLine(this->plainXmlEdit->toPlainText().toUtf8());
     extraSelection.cursor.movePosition( QTextCursor::Start );
-    for (int i = 0; i < errorLine; i++) {
-        extraSelection.cursor.movePosition( QTextCursor::Down );
-    }
     extraSelection.cursor.movePosition( QTextCursor::StartOfLine );
     extraSelection.cursor.movePosition( QTextCursor::EndOfLine, QTextCursor::KeepAnchor );
     extraSelection.format.setBackground( QColor::fromRgb(255,220,200) );

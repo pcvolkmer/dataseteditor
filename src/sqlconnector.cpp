@@ -93,7 +93,7 @@ QList< QString > SqlConnector::tables() {
             result.append(tableName);
         }
     }
-    qSort(result);
+    std::sort(result.begin(), result.end());
     return result;
 }
 

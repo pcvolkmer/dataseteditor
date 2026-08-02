@@ -1,0 +1,16 @@
+.idea/
+.qt/
+bin/
+*.cmake
+CMakeFiles/
+Testing/
+
+*_autogen
+*.cpp_parameters
+*.depends
+*_resources.cpp
+version.h
+CMakeCache.txt
+compile_commands.json
+Doxyfile
+Makefile

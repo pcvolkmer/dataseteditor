@@ -26,7 +26,6 @@
 #include "dataset.h"
 #include "datatable.h"
 #include "abstractxmlreader.h"
-#include "filevalidator.h"
 
 /** @brief This class provides a reader for XML dataset files.
  * @author Paul-Christian Volkmer <paul-christian.volkmer@mni.fh-giessen.de>

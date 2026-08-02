@@ -1,8 +1,14 @@
+cmake_minimum_required(VERSION 4.3.0)
 project(dataseteditor)
-cmake_minimum_required(VERSION 2.8)
 
-set(QT_MIN_VERSION 4.6.0)
-find_package(Qt4 REQUIRED)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTOUIC ON)
+set(CMAKE_AUTORCC ON)
+
+find_package(Qt6 REQUIRED COMPONENTS Core Widgets Sql Xml)
+
+qt_standard_project_setup()
 
 set(VERSION_MAJOR 0)
 set(VERSION_MINOR 3)
@@ -20,7 +26,6 @@ CONFIGURE_FILE( version.h.cmake src/version.h )
 CONFIGURE_FILE( Doxyfile.cmake Doxyfile )
 
 include_directories(${QT_INCLUDES})
-
 add_subdirectory(src)
 
 if(TESTS)
@@ -37,7 +42,7 @@ SET(DESKTOP
 SET(FILES
   AUTHORS
   COPYING
-  README
+  README.md
   ./src/resources/images/dataseteditor.svg
 )
 
@@ -80,7 +85,7 @@ ENDIF (WIN32)
 INCLUDE(InstallRequiredSystemLibraries)
 #SET(CPACK_RPM_USER_BINARY_SPECFILE ${CMAKE_CURRENT_BINARY_DIR}/dataseteditor.spec)
 SET(CPACK_RESOURCE_FILE_LICENSE "COPYING")
-SET(CPACK_RESOURCE_FILE_README "README")
+SET(CPACK_RESOURCE_FILE_README "README.md")
 SET(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Editor for xml dataset files")
 SET(CPACK_PACKAGE_VENDOR "Paul-Christian Volkmer <pcvolkmer@users.sourceforge.net>")
 SET(CPACK_PACKAGE_CONTACT "Paul-Christian Volkmer <pcvolkmer@users.sourceforge.net>")
@@ -100,7 +105,7 @@ IF (WIN32)
   SET(CPACK_GENERATOR  "NSIS")
   SET(CPACK_SYSTEM_NAME "win32")
   SET(CPACK_RESOURCE_FILE_LICENSE ${CMAKE_CURRENT_BINARY_DIR}/COPYING)
-  SET(CPACK_RESOURCE_FILE_README ${CMAKE_CURRENT_BINARY_DIR}/README)
+  SET(CPACK_RESOURCE_FILE_README ${CMAKE_CURRENT_BINARY_DIR}/README.md)
   SET(CPACK_NSIS_MODIFY_PATH ON)
   SET(CPACK_NSIS_PACKAGE_NAME "DataSetEditor")
   SET(CPACK_NSIS_DISPLAY_NAME "DataSetEditor")

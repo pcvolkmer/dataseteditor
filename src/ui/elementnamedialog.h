@@ -47,7 +47,7 @@ protected slots:
     void on_abortButton_clicked();
 
 private:
-    ElementNameDialog ( QMap<DialogElement,QString> content , QString * elementName, QWidget* parent = 0, Qt::WFlags fl = 0 );
+    ElementNameDialog ( QMap<DialogElement,QString> content , QString * elementName, QWidget* parent = 0);
     ~ElementNameDialog();
     void setContents ( QMap<DialogElement,QString> content );
 

@@ -23,9 +23,8 @@
 ElementNameDialog::ElementNameDialog (
     QMap<DialogElement,QString> content,
     QString * elementName,
-    QWidget* parent,
-    Qt::WFlags fl
-) : QDialog ( parent, fl ), Ui::ElementNameDialog() {
+    QWidget* parent
+) : QDialog ( parent ), Ui::ElementNameDialog() {
     setupUi ( this );
     this->_elementName = elementName;
     this->setContents ( content );

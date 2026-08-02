@@ -52,7 +52,7 @@ QDomDocument XmlWriter::tableDocument ( DataTable * dt ) {
         QDomElement row = doc.createElement ( "row" );
         int rows = dt->columnCount();
         foreach ( QString val, dt->fetchRow ( i ) ) {
-            if (val == NULL) {
+            if (val == nullptr) {
                 QDomElement nullValue = doc.createElement ( "null" );
                 row.appendChild(nullValue);
             } else {

@@ -18,7 +18,6 @@
  *   along with DataSetEditor.  If not, see <http://www.gnu.org/licenses/>.
  ***************************************************************************/
 
-#include <QApplication>
 #include <QtGui>
 
 #include "ui/mainwindow.h"
@@ -27,8 +26,7 @@ int main ( int argc, char *argv[] ) {
     QApplication app ( argc, argv );
     
     Q_INIT_RESOURCE(resources);
-    Q_INIT_RESOURCE(schema);
-    
+
     MainWindow mainWindow;
     mainWindow.show();
     if (argc >= 2) {

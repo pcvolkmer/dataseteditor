@@ -153,9 +153,6 @@
           <property name="readOnly">
            <bool>false</bool>
           </property>
-          <property name="tabStopWidth">
-           <number>28</number>
-          </property>
          </widget>
         </item>
        </layout>

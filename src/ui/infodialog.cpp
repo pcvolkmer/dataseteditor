@@ -20,8 +20,8 @@
 
 #include "infodialog.h"
 
-InfoDialog::InfoDialog ( QWidget* parent, Qt::WFlags fl )
-        : QDialog ( parent, fl ), Ui::InfoDialog() {
+InfoDialog::InfoDialog ( QWidget* parent)
+        : QDialog ( parent ), Ui::InfoDialog() {
     setupUi ( this );
     QFile license ( ":others/others/license" );
     license.open ( QIODevice::ReadOnly );

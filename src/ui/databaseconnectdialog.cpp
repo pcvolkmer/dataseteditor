@@ -21,9 +21,8 @@
 #include "databaseconnectdialog.h"
 DatabaseConnectDialog::DatabaseConnectDialog(
     QList< QString > * settings,
-    QWidget* parent,
-    Qt::WFlags fl
-) : QDialog(parent, fl), Ui::DatabaseConnectDialog() {
+    QWidget* parent
+) : QDialog(parent), Ui::DatabaseConnectDialog() {
     setupUi(this);
     
     this->_settings = settings;

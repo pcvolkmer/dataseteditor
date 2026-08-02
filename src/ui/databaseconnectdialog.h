@@ -29,7 +29,7 @@ class DatabaseConnectDialog : public QDialog, private Ui::DatabaseConnectDialog 
     Q_OBJECT
 
 public:
-    DatabaseConnectDialog ( QList<QString> * settings,  QWidget* parent = 0, Qt::WFlags fl = 0 );
+    DatabaseConnectDialog ( QList<QString> * settings,  QWidget* parent = 0);
     ~DatabaseConnectDialog() {}
 
 private:
